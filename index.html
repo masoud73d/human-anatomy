@@ -2801,7 +2801,10 @@ button:active{transform:scale(.97)}
                     'breast_l', 'breast_r', 'fallopian_tubes', 'ovary_l',
                     'ovary_r', 'uterus', 'vagina'
                 ]);
-                const explicitNerveKeys = new Set(['cranial_nerves', 'spinal_cord']);
+                const explicitNerveKeys = new Set(['cranial_nerves', 'spinal_cord', 'brain', 'brainstem']);
+                // The male model bundles pelvic arteries/veins in the same visible groin area
+                // that was reported as unwanted. Keep those structures out of every layer.
+                const excludedPelvicVesselKeys = new Set(['arteries_pelvis', 'veins_pelvis']);
 
                 try {
                     const response = await fetch('https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json');
@@ -2848,6 +2851,8 @@ button:active{transform:scale(.97)}
                     let system = ownerInfo?.system ||
                         (explicitNerveKeys.has(normalizedName) ? 'nerves' : '');
                     let excluded = excludedReproductiveKeys.has(normalizedName) ||
+                        excludedPelvicVesselKeys.has(normalizedName) ||
+                        excludedPelvicVesselKeys.has(String(owner?.name || '').trim().toLowerCase()) ||
                         ownerInfo?.category === 'Reproductive' ||
                         catalogEntries.get(objectName)?.category === 'Reproductive' ||
                         excludedReproductivePattern.test(objectName);
@@ -2859,6 +2864,7 @@ button:active{transform:scale(.97)}
                         const parentInfo = catalogEntries.get(parent.name) ||
                             [...catalogEntries.entries()].find(([key]) => key.toLowerCase() === lowerName)?.[1];
                         if (excludedReproductiveKeys.has(lowerName) ||
+                            excludedPelvicVesselKeys.has(lowerName) ||
                             parentInfo?.category === 'Reproductive' ||
                             excludedReproductivePattern.test(name)) excluded = true;
                         if (!system && explicitNerveKeys.has(lowerName)) system = 'nerves';
