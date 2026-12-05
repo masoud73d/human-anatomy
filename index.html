@@ -37,7 +37,8 @@
         }
 
         html {
-            scroll-behavior: smooth;
+            /* Keep direct scrollbar dragging immediate; smooth motion is used only by explicit buttons. */
+            scroll-behavior: auto;
             overflow-x: hidden;
         }
 
@@ -2462,7 +2463,7 @@ button:active{transform:scale(.97)}
         /* ==========================================================================
            ۳. منطق تعاملی برنامه، فیلتر کشویی، جستجو، نمایش تدریجی و مودال
            ========================================================================== */
-        const PAGE_SIZE = 48;
+        const PAGE_SIZE = 24;
         let activeCategory = 'all';
         let searchQuery = '';
         let currentQuickId = 'heart';
@@ -2884,6 +2885,7 @@ button:active{transform:scale(.97)}
                     let parent = obj;
                     let system = ownerInfo?.system ||
                         (explicitNerveKeys.has(normalizedName) ? 'nerves' : '');
+                    let insideNerveGroup = false;
                     let excluded = excludedReproductiveKeys.has(normalizedName) ||
                         excludedPelvicVesselKeys.has(normalizedName) ||
                         excludedPelvicVesselKeys.has(String(owner?.name || '').trim().toLowerCase()) ||
@@ -2901,11 +2903,17 @@ button:active{transform:scale(.97)}
                             excludedPelvicVesselKeys.has(lowerName) ||
                             parentInfo?.category === 'Reproductive' ||
                             excludedReproductivePattern.test(name)) excluded = true;
+                        if (lowerName === 'nerves') insideNerveGroup = true;
                         if (!system && explicitNerveKeys.has(lowerName)) system = 'nerves';
                         if (!system && systemNames.includes(lowerName)) system = lowerName;
                         if (!system && nerveNamePattern.test(name)) system = 'nerves';
                         parent = parent.parent;
                     }
+
+                    // Some GLB builds store the nerve meshes beneath a shared
+                    // "nerves" group without individual catalog metadata.
+                    // Classify every mesh in that group as part of the nerve layer.
+                    if (insideNerveGroup && !excluded) system = 'nerves';
 
                     if (obj.isMesh || system || excluded) {
                         meshSystems.set(obj, system);
@@ -3011,7 +3019,7 @@ button:active{transform:scale(.97)}
 
     <script>
     (() => {
-        // روان‌سازی اسکرول‌بار سفارشی: فقط یک فریم به‌روزرسانی در هر فریم نمایشگر
+        // Fast custom scrollbar: direct dragging stays synchronous with finger movement.
         const rail = document.getElementById('page-scrollbar');
         const thumb = document.getElementById('page-scrollbar-thumb');
         if (!rail || !thumb) return;
