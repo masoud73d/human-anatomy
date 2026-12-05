@@ -2731,13 +2731,18 @@ button:active{transform:scale(.97)}
             new ResizeObserver(resize).observe(host);
             resize();
 
+            let modelCenter = new THREE.Vector3(0, 0.9, 0);
+
             function setView(which) {
                 activeView = which;
                 const sign = which === 'back' ? -1 : 1;
-                camera.position.set(0, 0.9, sign * fitDistance);
-                controls.target.set(0, 0.9, 0);
+                camera.position.copy(modelCenter).add(new THREE.Vector3(0, 0, sign * fitDistance));
+                controls.target.copy(modelCenter);
                 controls.update();
                 document.getElementById('view-front-3d')?.classList.toggle('active', which === 'front');
+                document.getElementById('view-back-3d')?.classList.toggle('active', which === 'back');
+            }
+            document.getElementById('view-front-3d')?.classList.toggle('active', which === 'front');
                 document.getElementById('view-back-3d')?.classList.toggle('active', which === 'back');
             }
             document.getElementById('view-front-3d')?.addEventListener('click', () => setView('front'));
@@ -2761,29 +2766,65 @@ button:active{transform:scale(.97)}
             };
 
             async function applyNaturalColors(root) {
+                const systemPalette = {
+                    muscles: '#bd3548',
+                    skeleton: '#e8d8b8',
+                    organs: '#c86b55',
+                    vessels: '#bd3445',
+                    nerves: '#e2bd43',
+                    joints: '#d8b78f',
+                    skin: '#d9a58f'
+                };
+                const organPalette = ['#b94e4e', '#d17b45', '#9d5a78', '#c49a55', '#8eaa78', '#bd6a62'];
+                let catalogColors = new Map();
+
                 try {
                     const response = await fetch('https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json');
-                    if (!response.ok) return;
-                    const catalog = await response.json();
-                    const colors = new Map(catalog.map(item => [item.key, item.color]));
-                    root.traverse(obj => {
-                        if (!obj.isMesh) return;
-                        const hex = colors.get(obj.name);
-                        if (!hex) return;
-                        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-                        const tinted = mats.map(material => {
-                            const copy = material.clone();
-                            copy.color = new THREE.Color(hex);
-                            copy.vertexColors = false;
-                            copy.roughness = 0.72;
-                            copy.metalness = 0.02;
-                            return copy;
-                        });
-                        obj.material = Array.isArray(obj.material) ? tinted : tinted[0];
-                    });
+                    if (response.ok) {
+                        const raw = await response.json();
+                        const entries = Array.isArray(raw) ? raw
+                            : Array.isArray(raw.structures) ? raw.structures
+                            : Array.isArray(raw.items) ? raw.items
+                            : Object.values(raw).filter(item => item && typeof item === 'object' && (item.key || item.id));
+                        catalogColors = new Map(entries
+                            .filter(item => item && (item.key || item.id) && item.color)
+                            .map(item => [item.key || item.id, item.color]));
+                    }
                 } catch (e) {
-                    console.warn('Anatomy color catalog unavailable; original model materials retained.', e);
+                    console.warn('Anatomy color catalog unavailable; using system palette.', e);
                 }
+
+                const hashColorIndex = (value) => {
+                    let hash = 0;
+                    for (let i = 0; i < value.length; i++) hash = (hash * 31 + value.charCodeAt(i)) | 0;
+                    return Math.abs(hash) % organPalette.length;
+                };
+
+                root.traverse(obj => {
+                    if (!obj.isMesh) return;
+                    let parent = obj;
+                    let system = '';
+                    while (parent && !system) {
+                        if (systemNames.includes(parent.name)) system = parent.name;
+                        parent = parent.parent;
+                    }
+
+                    const catalogColor = catalogColors.get(obj.name);
+                    let color = catalogColor || systemPalette[system];
+                    if (system === 'organs' && !catalogColor) color = organPalette[hashColorIndex(obj.name || 'organ')];
+                    if (!color) return;
+
+                    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                    const tinted = mats.map(material => {
+                        const copy = material.clone();
+                        copy.color.set(color);
+                        copy.vertexColors = false;
+                        copy.roughness = 0.78;
+                        copy.metalness = 0.0;
+                        return copy;
+                    });
+                    obj.material = Array.isArray(obj.material) ? tinted : tinted[0];
+                });
             }
 
             const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -2797,12 +2838,19 @@ button:active{transform:scale(.97)}
                     });
                     await applyNaturalColors(anatomyRoot);
                     const box = new THREE.Box3().setFromObject(anatomyRoot);
-                    const center = box.getCenter(new THREE.Vector3());
+                    modelCenter = box.getCenter(new THREE.Vector3());
                     const size = box.getSize(new THREE.Vector3());
-                    controls.target.copy(center);
-                    const sphere = box.getBoundingSphere(new THREE.Sphere());
-                    fitDistance = Math.max(3.35, sphere.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.10);
-                    controls.maxDistance = fitDistance * 2.1;
+                    const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+                    const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * Math.max(camera.aspect, 0.35));
+                    const fitHeight = size.y / (2 * Math.tan(verticalFov / 2));
+                    const fitWidth = size.x / (2 * Math.tan(horizontalFov / 2));
+                    const fitDepth = size.z / (2 * Math.tan(horizontalFov / 2));
+                    // Extra breathing room so the complete head-to-toe model is visible on phones.
+                    fitDistance = Math.max(fitHeight, fitWidth, fitDepth) * 1.42;
+                    controls.minDistance = Math.max(0.8, fitDistance * 0.42);
+                    controls.maxDistance = fitDistance * 3.2;
+                    camera.far = Math.max(100, fitDistance * 12);
+                    camera.updateProjectionMatrix();
                     setView('front');
                     window.__setAnatomyLayer('all');
                     host.querySelector('.model-loading-note')?.remove();
