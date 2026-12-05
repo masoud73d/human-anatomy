@@ -41,6 +41,40 @@
             overflow-x: hidden;
         }
 
+
+        /* نوار پیمایش همیشه‌نمای موبایل در لبه راست صفحه */
+        #page-scrollbar {
+            position: fixed;
+            z-index: 99999;
+            top: 16%;
+            right: 3px;
+            bottom: 16%;
+            width: 7px;
+            border-radius: 999px;
+            background: rgba(72, 99, 145, .16);
+            border: 1px solid rgba(255,255,255,.55);
+            touch-action: none;
+            opacity: .9;
+            transition: opacity .2s ease;
+        }
+        #page-scrollbar[hidden] { display: none; }
+        #page-scrollbar-thumb {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            min-height: 48px;
+            border-radius: inherit;
+            background: linear-gradient(180deg, #5b65df, #1596b7);
+            box-shadow: 0 1px 6px rgba(40, 90, 150, .28);
+            touch-action: none;
+            cursor: grab;
+        }
+        #page-scrollbar-thumb:active { cursor: grabbing; }
+        @media (min-width: 900px) {
+            #page-scrollbar { right: 7px; width: 8px; }
+        }
+
         body {
             font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
             background-color: var(--bg-canvas);
@@ -2974,5 +3008,66 @@ button:active{transform:scale(.97)}
             }, { once:true });
         })();
     </script>
+
+    <div id="page-scrollbar" aria-label="پیمایش صفحه" role="scrollbar"
+         aria-controls="page-content" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="page-scrollbar-thumb"></div>
+    </div>
+    <script>
+    (() => {
+        const rail = document.getElementById('page-scrollbar');
+        const thumb = document.getElementById('page-scrollbar-thumb');
+        if (!rail || !thumb) return;
+        let dragging = false;
+        let startY = 0;
+        let startTop = 0;
+        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+        function metrics() {
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            const railHeight = rail.clientHeight;
+            const thumbHeight = maxScroll === 0 ? railHeight : Math.max(48, railHeight * window.innerHeight / document.documentElement.scrollHeight);
+            return { maxScroll, railHeight, thumbHeight, maxTop: Math.max(0, railHeight - thumbHeight) };
+        }
+        function refresh() {
+            const m = metrics();
+            rail.hidden = m.maxScroll <= 2;
+            if (rail.hidden) return;
+            const top = m.maxScroll ? (window.scrollY / m.maxScroll) * m.maxTop : 0;
+            thumb.style.height = m.thumbHeight + 'px';
+            thumb.style.transform = 'translateY(' + top + 'px)';
+            rail.setAttribute('aria-valuenow', String(Math.round(m.maxScroll ? window.scrollY / m.maxScroll * 100 : 0)));
+        }
+        function scrollFromTop(top) {
+            const m = metrics();
+            window.scrollTo({ top: m.maxTop ? clamp(top, 0, m.maxTop) / m.maxTop * m.maxScroll : 0, behavior: 'auto' });
+        }
+        thumb.addEventListener('pointerdown', e => {
+            dragging = true;
+            startY = e.clientY;
+            startTop = (window.scrollY / Math.max(1, metrics().maxScroll)) * metrics().maxTop;
+            thumb.setPointerCapture(e.pointerId);
+            e.preventDefault();
+        });
+        thumb.addEventListener('pointermove', e => {
+            if (!dragging) return;
+            scrollFromTop(startTop + e.clientY - startY);
+        });
+        const stopDrag = () => { dragging = false; };
+        thumb.addEventListener('pointerup', stopDrag);
+        thumb.addEventListener('pointercancel', stopDrag);
+        rail.addEventListener('pointerdown', e => {
+            if (e.target === thumb) return;
+            const rect = rail.getBoundingClientRect();
+            const m = metrics();
+            scrollFromTop(e.clientY - rect.top - m.thumbHeight / 2);
+        });
+        window.addEventListener('scroll', refresh, { passive: true });
+        window.addEventListener('resize', refresh);
+        if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(document.body);
+        window.addEventListener('load', refresh, { once: true });
+        refresh();
+    })();
+    </script>
+
 </body>
 </html>
