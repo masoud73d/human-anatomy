@@ -2672,17 +2672,20 @@
 
         function applyBodyLayer(layer) {
             const muscles = document.getElementById('layer-muscles');
+            const backMuscles = document.getElementById('layer-back-muscles');
             const skeleton = document.getElementById('layer-skeleton');
             const organs = document.getElementById('layer-organs');
             const nervous = document.getElementById('layer-nervous');
 
             if (layer === 'all') {
                 muscles.style.opacity = '0.78';
+                backMuscles.style.opacity = '0.96';
                 skeleton.style.opacity = '0.88';
                 organs.style.opacity = '0.96';
                 nervous.style.opacity = '0.88';
             } else {
                 muscles.style.opacity = layer === 'muscles' ? '1' : '0.12';
+                backMuscles.style.opacity = layer === 'muscles' ? '1' : '0.12';
                 skeleton.style.opacity = layer === 'skeleton' ? '1' : '0.12';
                 organs.style.opacity = layer === 'organs' ? '1' : '0.12';
                 nervous.style.opacity = layer === 'nervous' ? '1' : '0.12';
