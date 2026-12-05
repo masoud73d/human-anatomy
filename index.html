@@ -1,0 +1,2747 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>اطلس جامع و تعاملی آناتومی بدن انسان</title>
+    <style>
+        /* ==========================================================================
+           تنظیمات پایه، تایپوگرافی فارسی و قالب شیشه‌ای مدرن روشن (Light Modern Glass UI)
+           ========================================================================== */
+        :root {
+            --bg-canvas: #eef4fb;
+            --bg-surface: rgba(255, 255, 255, 0.78);
+            --bg-surface-strong: rgba(255, 255, 255, 0.94);
+            --bg-input: rgba(255, 255, 255, 0.92);
+            --glass-border: rgba(15, 23, 42, 0.11);
+            --glass-highlight: rgba(255, 255, 255, 0.88);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent-cyan: #0284c7;
+            --accent-blue: #2563eb;
+            --accent-rose: #e11d48;
+            --accent-amber: #d97706;
+            --accent-emerald: #059669;
+            --accent-purple: #7c3aed;
+            --radius-lg: 22px;
+            --radius-md: 15px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.72;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           پس‌زمینه شیشه‌ای روشن و گوی‌های نوری ملایم (Light Ambient Glass Orbs)
+           ========================================================================== */
+        .ambient-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 86% 10%, rgba(14, 165, 233, 0.18) 0%, transparent 46%),
+                radial-gradient(circle at 14% 36%, rgba(139, 92, 246, 0.15) 0%, transparent 48%),
+                radial-gradient(circle at 75% 86%, rgba(16, 185, 129, 0.14) 0%, transparent 46%),
+                linear-gradient(180deg, #f5f9ff 0%, #eaf2fb 52%, #f2f6fc 100%);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.4;
+            animation: floatOrb 16s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 360px;
+            height: 360px;
+            background: #38bdf8;
+            top: -90px;
+            right: -70px;
+        }
+
+        .orb-2 {
+            width: 420px;
+            height: 420px;
+            background: #a78bfa;
+            top: 38%;
+            left: -130px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 340px;
+            height: 340px;
+            background: #34d399;
+            bottom: 4%;
+            right: 12%;
+            animation-delay: -9s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-24px, 28px) scale(1.08); }
+        }
+
+        /* ==========================================================================
+           کانتینر اصلی و پنل‌های شیشه‌ای مدرن روشن (Light Glassmorphism)
+           ========================================================================== */
+        .app-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 14px 14px 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .glass-panel {
+            background: var(--bg-surface);
+            backdrop-filter: blur(22px) saturate(150%);
+            -webkit-backdrop-filter: blur(22px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            box-shadow:
+                0 16px 36px -18px rgba(15, 23, 42, 0.18),
+                inset 0 1px 0 0 var(--glass-highlight);
+            border-radius: var(--radius-lg);
+        }
+
+        /* ==========================================================================
+           نوار جستجو و دسته‌بندی کشویی (غیرثابت - با صفحه اسکرول می‌شود)
+           ========================================================================== */
+        .control-bar {
+            padding: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .select-wrapper {
+            position: relative;
+            flex: 1 1 250px;
+            min-width: 0;
+        }
+
+        .category-select {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid rgba(2, 132, 199, 0.34);
+            border-radius: var(--radius-md);
+            padding: 12px 40px 12px 36px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.22s ease;
+        }
+
+        .category-select:focus,
+        .category-select:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+        }
+
+        .category-select option {
+            background-color: #ffffff;
+            color: #0f172a;
+            padding: 10px;
+        }
+
+        .select-icon-right {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-cyan);
+            pointer-events: none;
+            display: flex;
+        }
+
+        .select-icon-left {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            display: flex;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex: 2 1 310px;
+            min-width: 0;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            border-radius: var(--radius-md);
+            padding: 12px 40px 12px 38px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.22s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            display: flex;
+        }
+
+        .clear-btn {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(225, 29, 72, 0.12);
+            color: #be123c;
+            border: 1px solid rgba(225, 29, 72, 0.28);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .clear-btn.visible {
+            display: flex;
+        }
+
+        .jump-results-btn {
+            flex: 0 1 auto;
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.15), rgba(37, 99, 235, 0.15));
+            border: 1px solid rgba(2, 132, 199, 0.36);
+            color: #0369a1;
+            border-radius: var(--radius-md);
+            padding: 11px 16px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+        }
+
+        .jump-results-btn:hover {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.24), rgba(37, 99, 235, 0.22));
+            transform: translateY(-1px);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+        }
+
+        /* ==========================================================================
+           بخش مدل بصری چندلایه و واقع‌گرایانه بدن انسان
+           ========================================================================== */
+        .viewer-section {
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            align-items: center;
+        }
+
+        @media (min-width: 960px) {
+            .viewer-section {
+                grid-template-columns: 1.12fr 0.88fr;
+                padding: 22px;
+            }
+        }
+
+        .body-stage {
+            position: relative;
+            width: 100%;
+            height: 515px;
+            border-radius: 20px;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(14, 165, 233, 0.16) 0%, rgba(241, 247, 255, 0.92) 64%, rgba(226, 236, 249, 0.98) 100%),
+                linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 26px 26px, 26px 26px;
+            border: 1px solid rgba(2, 132, 199, 0.24);
+            box-shadow: inset 0 0 32px rgba(15, 23, 42, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .body-stage {
+                height: 565px;
+            }
+        }
+
+        .hud-badge {
+            position: absolute;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            color: var(--text-secondary);
+            z-index: 4;
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .hud-top-right {
+            top: 12px;
+            right: 12px;
+            color: #0369a1;
+            font-family: monospace;
+            direction: ltr;
+        }
+
+        .hud-top-left {
+            top: 12px;
+            left: 12px;
+            color: #6d28d9;
+            font-family: monospace;
+            direction: ltr;
+        }
+
+        .hud-bottom {
+            bottom: 12px;
+            right: 12px;
+            left: 12px;
+            text-align: center;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(2, 132, 199, 0.26);
+        }
+
+        .scanner-beam {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #0284c7, #7c3aed, #0284c7, transparent);
+            box-shadow: 0 0 14px rgba(2, 132, 199, 0.65);
+            z-index: 3;
+            pointer-events: none;
+            animation: scanBody 4.5s ease-in-out infinite;
+        }
+
+        .scanner-beam.paused {
+            display: none;
+        }
+
+        @keyframes scanBody {
+            0%, 100% { top: 6%; opacity: 0.4; }
+            50% { top: 92%; opacity: 0.95; }
+        }
+
+        #human-anatomy-svg {
+            width: 100%;
+            height: 92%;
+            max-width: 430px;
+            z-index: 2;
+            filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.16));
+            user-select: none;
+        }
+
+        .svg-layer {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .hotspot-node {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .hotspot-node:hover {
+            transform: scale(1.22);
+        }
+
+        .hotspot-ring {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pulseHotspot 2.2s infinite;
+        }
+
+        @keyframes pulseHotspot {
+            0% { transform: scale(0.85); opacity: 0.85; }
+            70% { transform: scale(1.9); opacity: 0; }
+            100% { transform: scale(1.9); opacity: 0; }
+        }
+
+        /* کنترلرهای لایه‌ها و کارت پیش‌نمایش عضو انتخاب‌شده */
+        .viewer-controls-box {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .layer-label {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .layer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+        }
+
+        @media (min-width: 520px) {
+            .layer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .layer-btn {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            padding: 11px 10px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .layer-btn:hover {
+            background: #ffffff;
+            color: var(--text-primary);
+            border-color: rgba(2, 132, 199, 0.35);
+        }
+
+        .layer-btn.active {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(37, 99, 235, 0.18));
+            border-color: var(--accent-cyan);
+            color: #0369a1;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.18);
+        }
+
+        .quick-preview-card {
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(2, 132, 199, 0.28);
+            border-radius: 18px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.12);
+        }
+
+        .qp-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .qp-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .qp-badge {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: rgba(2, 132, 199, 0.12);
+            color: #0369a1;
+            border: 1px solid rgba(2, 132, 199, 0.28);
+        }
+
+        .qp-name {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .qp-sci {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: monospace;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .qp-body {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.68;
+        }
+
+        .qp-detail-btn {
+            align-self: flex-start;
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 9px 15px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+        }
+
+        .qp-detail-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.38);
+        }
+
+        /* ==========================================================================
+           هدر بخش نتایج و شبکه کارت‌های شیشه‌ای ساختارهای بدن
+           ========================================================================== */
+        .results-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 4px 4px 0;
+        }
+
+        .results-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .results-count-pill {
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(2, 132, 199, 0.12);
+            border: 1px solid rgba(2, 132, 199, 0.28);
+            color: #0369a1;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .anatomy-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            box-shadow:
+                0 12px 28px -14px rgba(15, 23, 42, 0.14),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .anatomy-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(2, 132, 199, 0.45);
+            box-shadow: 0 20px 36px -14px rgba(15, 23, 42, 0.22), 0 0 18px rgba(2, 132, 199, 0.12);
+        }
+
+        .card-visual-box {
+            width: 100%;
+            height: 150px;
+            border-radius: 15px;
+            background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.98), rgba(226, 237, 250, 0.92));
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        .card-visual-box svg {
+            width: 118px;
+            height: 118px;
+            filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.16));
+            transition: transform 0.32s ease;
+        }
+
+        .anatomy-card:hover .card-visual-box svg {
+            transform: scale(1.07);
+        }
+
+        .card-cat-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            backdrop-filter: blur(8px);
+        }
+
+        .card-sci-tag {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            font-weight: 600;
+            color: #1e293b;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            padding: 2px 8px;
+            border-radius: 6px;
+            direction: ltr;
+        }
+
+        .card-title-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .card-main-name {
+            font-size: 1.06rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .card-colloquial {
+            font-size: 0.82rem;
+            color: #0369a1;
+            font-weight: 700;
+        }
+
+        .card-info-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .info-line {
+            background: rgba(241, 245, 249, 0.88);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            border-radius: 11px;
+            padding: 8px 10px;
+        }
+
+        .info-line strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .card-footer-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 8px;
+            border-top: 1px solid rgba(15, 23, 42, 0.08);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #0284c7;
+        }
+
+        .load-more-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        .load-more-btn {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .load-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(2, 132, 199, 0.34);
+        }
+
+        .load-more-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           پنجره بازشو جزئیات کامل (Light Glassmorphic Modal)
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 255, 0.98));
+            border: 1px solid rgba(2, 132, 199, 0.32);
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.28);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: modalPop 0.24s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-close-btn {
+            background: rgba(15, 23, 42, 0.06);
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            color: var(--text-primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(225, 29, 72, 0.14);
+            border-color: #e11d48;
+            color: #be123c;
+        }
+
+        .modal-title-heading {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-top: 6px;
+            color: var(--text-primary);
+        }
+
+        .modal-latin-sub {
+            font-family: monospace;
+            color: #0369a1;
+            font-size: 0.88rem;
+            direction: ltr;
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .modal-illustration {
+            width: 100%;
+            height: 195px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.98), rgba(224, 236, 250, 0.92));
+            border: 1px solid rgba(2, 132, 199, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-illustration svg {
+            width: 158px;
+            height: 158px;
+            filter: drop-shadow(0 12px 20px rgba(15, 23, 42, 0.18));
+        }
+
+        .modal-meta-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 540px) {
+            .modal-meta-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .meta-box {
+            background: rgba(248, 250, 252, 0.92);
+            border: 1px solid rgba(15, 23, 42, 0.09);
+            border-radius: 14px;
+            padding: 11px 13px;
+        }
+
+        .meta-box-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .meta-box-val {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .modal-section-box {
+            background: rgba(248, 250, 252, 0.92);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 15px;
+            padding: 13px 15px;
+        }
+
+        .modal-section-box h4 {
+            font-size: 0.92rem;
+            color: #0369a1;
+            margin-bottom: 6px;
+        }
+
+        .modal-section-box p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        /* ==========================================================================
+           دکمه شناور بازگشت به بالا و جستجو (فقط هنگام اسکرول به پایین ظاهر می‌شود)
+           ========================================================================== */
+        .floating-top-btn {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(2, 132, 199, 0.42);
+            color: #0369a1;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+        }
+
+        .floating-top-btn.show {
+            display: inline-flex;
+        }
+
+        /* کلاس‌های رنگی دسته‌بندی‌ها در قالب روشن */
+        .cat-systems { background: rgba(2, 132, 199, 0.14); color: #0369a1; border: 1px solid rgba(2, 132, 199, 0.32); }
+        .cat-major { background: rgba(225, 29, 72, 0.13); color: #be123c; border: 1px solid rgba(225, 29, 72, 0.3); }
+        .cat-accessory { background: rgba(217, 119, 6, 0.14); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.32); }
+        .cat-bones { background: rgba(71, 85, 105, 0.14); color: #1e293b; border: 1px solid rgba(71, 85, 105, 0.3); }
+        .cat-muscles { background: rgba(190, 24, 93, 0.13); color: #9d174d; border: 1px solid rgba(190, 24, 93, 0.3); }
+        .cat-glands { background: rgba(124, 58, 237, 0.14); color: #6d28d9; border: 1px solid rgba(124, 58, 237, 0.32); }
+        .cat-cells { background: rgba(5, 150, 105, 0.14); color: #047857; border: 1px solid rgba(5, 150, 105, 0.32); }
+    </style>
+</head>
+<body>
+    <!-- پس‌زمینه شیشه‌ای روشن با گوی‌های نوری ملایم -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <!-- نوار جستجو و دسته‌بندی کشویی (غیرثابت - با صفحه اسکرول می‌شود) -->
+        <section class="glass-panel control-bar" aria-label="جستجو و دسته‌بندی ساختارهای بدن">
+            <div class="select-wrapper">
+                <span class="select-icon-right" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                    </svg>
+                </span>
+                <select id="category-dropdown" class="category-select" aria-label="انتخاب دسته‌بندی اعضا و ساختارها"></select>
+                <span class="select-icon-left" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </span>
+            </div>
+
+            <div class="search-wrapper">
+                <span class="search-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </span>
+                <input
+                    type="text"
+                    id="search-box"
+                    class="search-input"
+                    placeholder="جستجوی دستگاه، اندام، استخوان، عضله، رگ، عصب، غده یا اندامک..."
+                    autocomplete="off"
+                >
+                <button type="button" id="clear-search" class="clear-btn" title="پاک کردن جستجو" aria-label="پاک کردن جستجو">×</button>
+            </div>
+
+            <button type="button" id="jump-to-cards" class="jump-results-btn">
+                <span class="pulse-dot"></span>
+                <span id="badge-count-text">مشاهده ساختارها</span>
+            </button>
+        </section>
+
+        <!-- بخش مدل چندلایه و واقع‌گرایانه بدن انسان -->
+        <section class="glass-panel viewer-section" aria-label="مدل چندلایه بافت بدن انسان">
+            <div class="body-stage">
+                <div class="hud-badge hud-top-right">ANATOMY // MULTI-LAYER</div>
+                <div class="hud-badge hud-top-left">3D-SHADED // GLASS-UI</div>
+                <div id="scanner-line" class="scanner-beam"></div>
+
+                <!-- تصویر برداری سایه‌روشن چندلایه از بدن انسان -->
+                <svg id="human-anatomy-svg" viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مدل چندلایه بافت بدن انسان شامل عضلات، استخوان‌ها، اندام‌های داخلی و شبکه عصبی">
+                    <defs>
+                        <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#f3c6a5" stop-opacity="0.88"/>
+                            <stop offset="50%" stop-color="#fad7be" stop-opacity="0.72"/>
+                            <stop offset="100%" stop-color="#e3ad88" stop-opacity="0.9"/>
+                        </linearGradient>
+                        <linearGradient id="muscleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f43f5e"/>
+                            <stop offset="55%" stop-color="#e11d48"/>
+                            <stop offset="100%" stop-color="#9f1239"/>
+                        </linearGradient>
+                        <linearGradient id="boneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="65%" stop-color="#e2e8f0"/>
+                            <stop offset="100%" stop-color="#94a3b8"/>
+                        </linearGradient>
+                        <radialGradient id="heartGrad" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fb7185"/>
+                            <stop offset="65%" stop-color="#e11d48"/>
+                            <stop offset="100%" stop-color="#881337"/>
+                        </radialGradient>
+                        <linearGradient id="lungGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f9a8d4"/>
+                            <stop offset="100%" stop-color="#db2777"/>
+                        </linearGradient>
+                        <linearGradient id="liverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#c2410c"/>
+                            <stop offset="100%" stop-color="#7c2d12"/>
+                        </linearGradient>
+                        <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f472b6"/>
+                            <stop offset="100%" stop-color="#9333ea"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- لایه ۱: کانتور بیرونی بدن و بافت عضلانی با سایه‌روشن حجمی -->
+                    <g id="layer-muscles" class="svg-layer" style="opacity: 0.78;">
+                        <path d="M180,24 C205,24 222,42 222,68 C222,86 212,100 202,108 L204,126 C236,134 264,146 276,168 C290,194 302,248 314,306 C318,324 304,334 292,324 C278,282 266,232 254,196 L246,320 C242,344 236,360 234,376 L242,494 L236,612 C236,622 214,624 210,612 L202,496 L186,396 L174,396 L158,496 L150,612 C146,624 124,622 124,612 L118,494 L126,376 C124,360 118,344 114,320 L106,196 C94,232 82,282 68,324 C56,334 42,324 46,306 C58,248 70,194 84,168 C96,146 124,134 156,126 L158,108 C148,100 138,86 138,68 C138,42 155,24 180,24 Z"
+                              fill="url(#skinGrad)" stroke="#9a6b4c" stroke-width="2"/>
+
+                        <!-- فیبرهای عضلانی سینه، شکم، بازوها و پاها -->
+                        <path d="M126,146 C146,140 166,144 177,154 L175,186 C154,190 132,184 122,168 Z" fill="url(#muscleGrad)" opacity="0.72"/>
+                        <path d="M234,146 C214,140 194,144 183,154 L185,186 C206,190 228,184 238,168 Z" fill="url(#muscleGrad)" opacity="0.72"/>
+                        <rect x="161" y="196" width="16" height="24" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
+                        <rect x="183" y="196" width="16" height="24" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
+                        <rect x="162" y="226" width="15" height="24" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
+                        <rect x="183" y="226" width="15" height="24" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
+                        <rect x="163" y="256" width="14" height="22" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
+                        <rect x="183" y="256" width="14" height="22" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
+                        <path d="M84,172 C104,158 118,176 112,208 L92,204 C86,192 82,182 84,172 Z" fill="url(#muscleGrad)" opacity="0.75"/>
+                        <path d="M276,172 C256,158 242,176 248,208 L268,204 C274,192 278,182 276,172 Z" fill="url(#muscleGrad)" opacity="0.75"/>
+                        <ellipse cx="144" cy="436" rx="16" ry="48" fill="url(#muscleGrad)" opacity="0.68"/>
+                        <ellipse cx="216" cy="436" rx="16" ry="48" fill="url(#muscleGrad)" opacity="0.68"/>
+                        <ellipse cx="138" cy="544" rx="13" ry="42" fill="url(#muscleGrad)" opacity="0.65"/>
+                        <ellipse cx="222" cy="544" rx="13" ry="42" fill="url(#muscleGrad)" opacity="0.65"/>
+                    </g>
+
+                    <!-- لایه ۲: سیستم اسکلتی (جمجمه، ستون فقرات، دنده‌ها، لگن و استخوان‌های اندام‌ها) -->
+                    <g id="layer-skeleton" class="svg-layer" style="opacity: 0.88;">
+                        <ellipse cx="180" cy="62" rx="27" ry="30" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.6"/>
+                        <circle cx="169" cy="60" r="5" fill="#1e293b"/>
+                        <circle cx="191" cy="60" r="5" fill="#1e293b"/>
+                        <path d="M170,82 Q180,92 190,82 L186,95 L174,95 Z" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.4"/>
+
+                        <!-- ستون فقرات و قفسه سینه -->
+                        <line x1="180" y1="96" x2="180" y2="318" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="180" y1="128" x2="180" y2="218" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M180,136 C154,134 134,146 134,160 C134,168 154,164 180,160" fill="none" stroke="#64748b" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M180,136 C206,134 226,146 226,160 C226,168 206,164 180,160" fill="none" stroke="#64748b" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M180,154 C150,152 130,166 130,180 C130,188 152,182 180,178" fill="none" stroke="#64748b" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M180,154 C210,152 230,166 230,180 C230,188 208,182 180,178" fill="none" stroke="#64748b" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M180,172 C152,172 134,186 136,200 C138,208 156,200 180,196" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M180,172 C208,172 226,186 224,200 C222,208 204,200 180,196" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M180,192 C158,194 144,206 148,216" fill="none" stroke="#64748b" stroke-width="3.4" stroke-linecap="round"/>
+                        <path d="M180,192 C202,194 216,206 212,216" fill="none" stroke="#64748b" stroke-width="3.4" stroke-linecap="round"/>
+
+                        <!-- کمربند لگنی -->
+                        <path d="M132,300 C142,286 164,294 180,312 C196,294 218,286 228,300 C236,316 222,340 202,346 L180,362 L158,346 C138,340 124,316 132,300 Z"
+                              fill="url(#boneGrad)" stroke="#64748b" stroke-width="2"/>
+
+                        <!-- استخوان‌های بازو، ساعد، ران و ساق -->
+                        <line x1="94" y1="184" x2="74" y2="252" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/>
+                        <line x1="74" y1="256" x2="58" y2="314" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="266" y1="184" x2="286" y2="252" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/>
+                        <line x1="286" y1="256" x2="302" y2="314" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="150" y1="352" x2="140" y2="486" stroke="#64748b" stroke-width="7.5" stroke-linecap="round"/>
+                        <line x1="138" y1="494" x2="134" y2="604" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+                        <line x1="210" y1="352" x2="220" y2="486" stroke="#64748b" stroke-width="7.5" stroke-linecap="round"/>
+                        <line x1="222" y1="494" x2="226" y2="604" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- لایه ۳: اندام‌های داخلی (مغز، ریه‌ها، قلب، کبد، معده، کلیه‌ها و روده‌ها) -->
+                    <g id="layer-organs" class="svg-layer" style="opacity: 0.96;">
+                        <path d="M160,54 C158,40 170,34 180,36 C190,34 202,40 200,54 C204,64 196,74 180,74 C164,74 156,64 160,54 Z"
+                              fill="url(#brainGrad)" stroke="#fbcfe8" stroke-width="1.2"/>
+                        <path d="M174,142 C154,138 140,154 140,180 C140,194 154,198 172,192 Z"
+                              fill="url(#lungGrad)" stroke="#fbcfe8" stroke-width="1.2"/>
+                        <path d="M186,142 C206,138 220,154 220,180 C220,194 206,198 188,192 Z"
+                              fill="url(#lungGrad)" stroke="#fbcfe8" stroke-width="1.2"/>
+                        <path d="M185,162 C193,156 203,162 201,174 C199,184 185,192 185,192 C185,192 172,184 171,174 C170,162 178,156 185,162 Z"
+                              fill="url(#heartGrad)" stroke="#ffe4e6" stroke-width="1.3"/>
+                        <path d="M144,204 C164,198 186,202 192,212 C182,222 154,224 142,216 Z"
+                              fill="url(#liverGrad)" stroke="#fed7aa" stroke-width="1.1"/>
+                        <path d="M190,210 C208,208 216,220 210,232 C202,240 186,234 184,222 Z"
+                              fill="#fb923c" stroke="#ffedd5" stroke-width="1.1"/>
+                        <ellipse cx="154" cy="242" rx="8" ry="13" fill="#be123c" stroke="#fecdd3" stroke-width="1"/>
+                        <ellipse cx="206" cy="242" rx="8" ry="13" fill="#be123c" stroke="#fecdd3" stroke-width="1"/>
+                        <rect x="152" y="244" width="56" height="44" rx="14" fill="#f59e0b" fill-opacity="0.72" stroke="#fef3c7" stroke-width="1.2"/>
+                        <path d="M158,254 L202,254 M158,265 L202,265 M158,276 L202,276" stroke="#fffbeb" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- لایه ۴: شبکه عصبی (مغز، نخاع و اعصاب محیطی) -->
+                    <g id="layer-nervous" class="svg-layer" style="opacity: 0.88;">
+                        <line x1="180" y1="74" x2="180" y2="306" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="4 2"/>
+                        <path d="M180,150 L118,186 L82,252 L64,312" fill="none" stroke="#0369a1" stroke-width="1.5" opacity="0.8"/>
+                        <path d="M180,150 L242,186 L278,252 L296,312" fill="none" stroke="#0369a1" stroke-width="1.5" opacity="0.8"/>
+                        <path d="M180,296 L150,356 L142,486 L136,600" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.82"/>
+                        <path d="M180,296 L210,356 L218,486 L224,600" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.82"/>
+                    </g>
+
+                    <!-- نقاط تعاملی درخشان روی اندام‌های اصلی بدن -->
+                    <g class="hotspot-node" data-id="brain" transform="translate(180, 54)">
+                        <circle class="hotspot-ring" r="10" fill="none" stroke="#7c3aed" stroke-width="2"/>
+                        <circle r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.8"/>
+                    </g>
+
+                    <g class="hotspot-node" data-id="lungs" transform="translate(154, 166)">
+                        <circle class="hotspot-ring" r="10" fill="none" stroke="#db2777" stroke-width="2"/>
+                        <circle r="5.5" fill="#db2777" stroke="#ffffff" stroke-width="1.8"/>
+                    </g>
+
+                    <g class="hotspot-node" data-id="heart" transform="translate(186, 174)">
+                        <circle class="hotspot-ring" r="11" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+                        <circle r="6" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+                    </g>
+
+                    <g class="hotspot-node" data-id="liver" transform="translate(162, 212)">
+                        <circle class="hotspot-ring" r="10" fill="none" stroke="#c2410c" stroke-width="2"/>
+                        <circle r="5.5" fill="#c2410c" stroke="#ffffff" stroke-width="1.8"/>
+                    </g>
+
+                    <g class="hotspot-node" data-id="stomach" transform="translate(200, 222)">
+                        <circle class="hotspot-ring" r="10" fill="none" stroke="#d97706" stroke-width="2"/>
+                        <circle r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
+                    </g>
+
+                    <g class="hotspot-node" data-id="kidneys" transform="translate(154, 244)">
+                        <circle class="hotspot-ring" r="10" fill="none" stroke="#be123c" stroke-width="2"/>
+                        <circle r="5.5" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
+                    </g>
+
+                    <g class="hotspot-node" data-id="small-intestine" transform="translate(180, 266)">
+                        <circle class="hotspot-ring" r="10" fill="none" stroke="#059669" stroke-width="2"/>
+                        <circle r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
+                    </g>
+                </svg>
+
+                <div class="hud-badge hud-bottom">روی نقاط رنگی بدن کلیک کنید تا مشخصات عضو نمایش داده شود</div>
+            </div>
+
+            <!-- کنترلر لایه‌ها و پیش‌نمایش سریع عضو انتخاب‌شده -->
+            <div class="viewer-controls-box">
+                <div class="layer-label">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <span>لایه‌های بافت و سیستم‌های بدن:</span>
+                </div>
+
+                <div id="layer-buttons-grid" class="layer-grid">
+                    <button type="button" class="layer-btn active" data-layer="all">نمای کامل (همه)</button>
+                    <button type="button" class="layer-btn" data-layer="muscles">بافت عضلانی</button>
+                    <button type="button" class="layer-btn" data-layer="skeleton">سیستم اسکلتی</button>
+                    <button type="button" class="layer-btn" data-layer="organs">اندام‌های داخلی</button>
+                    <button type="button" class="layer-btn" data-layer="nervous">شبکه عصبی</button>
+                    <button type="button" class="layer-btn" id="toggle-scanner-btn">اسکنر زیستی: روشن</button>
+                </div>
+
+                <div class="quick-preview-card" id="quick-preview-card">
+                    <div class="qp-header">
+                        <div class="qp-title-group">
+                            <span id="qp-category" class="qp-badge">اندام اصلی</span>
+                            <h2 id="qp-name" class="qp-name">قلب</h2>
+                        </div>
+                        <span id="qp-sci" class="qp-sci">Cor / Heart</span>
+                    </div>
+                    <p id="qp-desc" class="qp-body">در حال بارگذاری اطلاعات عضو...</p>
+                    <button type="button" id="qp-open-modal" class="qp-detail-btn">مشاهده جزئیات کامل و تصویر اختصاصی ←</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- هدر لیست ساختارها -->
+        <div id="cards-section" class="results-header">
+            <h2 id="active-category-heading" class="results-title">همه ساختارهای آناتومی بدن انسان</h2>
+            <span id="results-counter" class="results-count-pill">در حال شمارش...</span>
+        </div>
+
+        <!-- شبکه کارت‌های شیشه‌ای -->
+        <section id="anatomy-cards-grid" class="cards-grid" aria-live="polite"></section>
+
+        <!-- نوار نمایش تدریجی موارد بیشتر برای روانی کامل در موبایل و دسکتاپ -->
+        <div id="load-more-container" class="glass-panel load-more-bar" style="display: none;">
+            <div id="load-more-meta" class="load-more-meta"></div>
+            <button type="button" id="load-more-btn" class="load-more-btn">نمایش موارد بیشتر (+۴۸ مورد)</button>
+        </div>
+    </div>
+
+    <!-- دکمه شناور بازگشت به بالا -->
+    <button type="button" id="scroll-top-btn" class="floating-top-btn" aria-label="بازگشت به بالای صفحه">
+        <span>↑</span>
+        <span>جستجو و بالا</span>
+    </button>
+
+    <!-- پنجره مودال جزئیات کامل هر ساختار -->
+    <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-dialog">
+            <div class="modal-top">
+                <div>
+                    <span id="modal-cat-badge" class="qp-badge">دسته‌بندی</span>
+                    <h3 id="modal-title" class="modal-title-heading">عنوان ساختار</h3>
+                    <div id="modal-latin" class="modal-latin-sub">Scientific Name</div>
+                </div>
+                <button type="button" id="close-modal-btn" class="modal-close-btn" aria-label="بستن پنجره">×</button>
+            </div>
+
+            <div id="modal-svg-container" class="modal-illustration"></div>
+
+            <div class="modal-meta-grid">
+                <div class="meta-box">
+                    <div class="meta-box-label">نام محاوره‌ای / رایج</div>
+                    <div id="modal-colloquial" class="meta-box-val">-</div>
+                </div>
+                <div class="meta-box">
+                    <div class="meta-box-label">نام علمی (لاتین / آناتومیک)</div>
+                    <div id="modal-scientific" class="meta-box-val" style="font-family: monospace; direction: ltr; text-align: right;">-</div>
+                </div>
+            </div>
+
+            <div class="modal-section-box">
+                <h4>📍 محل قرارگیری در بدن</h4>
+                <p id="modal-location">-</p>
+            </div>
+
+            <div class="modal-section-box">
+                <h4>⚙️ وظیفه و نقش زیستی</h4>
+                <p id="modal-function">-</p>
+            </div>
+
+            <div class="modal-section-box">
+                <h4>🔬 نکات تکمیلی، بافت‌شناسی و بالینی</h4>
+                <p id="modal-details">-</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           ۱. تولیدکننده تصاویر برداری علمی اختصاصی (بدون وابستگی به تصویر بیرونی)
+           ========================================================================== */
+        function getAnatomyIllustration(visualType) {
+            const artMap = {
+                heart: `<svg viewBox="0 0 140 140"><defs><radialGradient id="hGrad" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#fb7185"/><stop offset="60%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></radialGradient></defs><path d="M54,42 L54,20 M66,44 L68,18" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/><path d="M76,44 L84,22" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/><path d="M70,46 C52,32 24,42 26,68 C28,92 56,108 70,122 C84,108 112,92 114,68 C116,42 88,32 70,46 Z" fill="url(#hGrad)" stroke="#fda4af" stroke-width="2"/><path d="M70,50 L70,116" stroke="#4c0519" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.65"/></svg>`,
+                brain: `<svg viewBox="0 0 140 140"><defs><linearGradient id="bGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f472b6"/><stop offset="55%" stop-color="#a855f7"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient></defs><path d="M36,74 C24,70 22,52 34,44 C36,28 54,22 68,28 C82,22 102,28 106,44 C118,52 116,70 104,74 C106,90 92,102 76,100 L74,118 L60,118 L58,98 C42,100 32,88 36,74 Z" fill="url(#bGrad)" stroke="#f5d0fe" stroke-width="2"/><path d="M70,30 L70,96 M44,50 Q56,42 66,52 M96,50 Q84,42 74,52 M42,72 Q56,64 66,74 M98,72 Q84,64 74,74" stroke="#fae8ff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+                lungs: `<svg viewBox="0 0 140 140"><path d="M70,18 L70,54 M70,46 L48,60 M70,46 L92,60" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/><path d="M64,54 C42,50 24,68 24,96 C24,110 38,116 54,110 C62,106 65,96 65,84 Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="1.8"/><path d="M76,54 C98,50 116,68 116,96 C116,110 102,116 86,110 C78,106 75,96 75,84 Z" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.8"/></svg>`,
+                liver: `<svg viewBox="0 0 140 140"><path d="M24,68 C26,44 62,38 106,48 C118,52 118,68 104,78 C84,92 48,96 30,86 C22,82 22,74 24,68 Z" fill="#c2410c" stroke="#fed7aa" stroke-width="2"/><ellipse cx="82" cy="82" rx="11" ry="7" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.5"/></svg>`,
+                stomach: `<svg viewBox="0 0 140 140"><path d="M58,20 L58,44 C38,48 28,66 34,86 C40,106 68,114 90,104 C106,96 110,78 98,68 C88,60 76,64 72,54 L72,20" fill="#fb923c" stroke="#ffedd5" stroke-width="2" stroke-linejoin="round"/><path d="M46,66 Q66,76 88,68 M48,84 Q68,94 86,86" stroke="#fef3c7" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/></svg>`,
+                kidney: `<svg viewBox="0 0 140 140"><path d="M56,30 C34,30 24,50 28,74 C32,96 46,110 60,106 C70,102 68,84 62,74 C58,66 66,54 66,42 C66,34 62,30 56,30 Z" fill="#be123c" stroke="#fecdd3" stroke-width="1.8"/><path d="M84,30 C106,30 116,50 112,74 C108,96 94,110 80,106 C70,102 72,84 78,74 C82,66 74,54 74,42 C74,34 78,30 84,30 Z" fill="#e11d48" stroke="#fecdd3" stroke-width="1.8"/></svg>`,
+                intestine: `<svg viewBox="0 0 140 140"><rect x="26" y="34" width="88" height="72" rx="22" fill="none" stroke="#ea580c" stroke-width="11" stroke-linejoin="round"/><path d="M44,52 L96,52 L44,70 L96,70 L44,88 L92,88" fill="none" stroke="#f59e0b" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                gallbladder: `<svg viewBox="0 0 140 140"><path d="M70,22 L70,46" stroke="#15803d" stroke-width="5" stroke-linecap="round"/><path d="M70,46 C50,52 42,76 48,98 C52,112 64,118 72,118 C82,118 92,108 92,90 C92,68 84,52 70,46 Z" fill="#22c55e" stroke="#dcfce7" stroke-width="2"/></svg>`,
+                pancreas: `<svg viewBox="0 0 140 140"><path d="M24,72 C24,58 44,54 68,58 C92,62 114,68 116,78 C118,88 102,94 82,88 C62,82 44,88 30,84 C25,82 24,76 24,72 Z" fill="#eab308" stroke="#fef9c3" stroke-width="2"/><path d="M32,72 L106,78" stroke="#fef08a" stroke-width="2" stroke-dasharray="4 3"/></svg>`,
+                spleen: `<svg viewBox="0 0 140 140"><path d="M42,36 C74,28 104,48 102,78 C100,102 72,112 46,98 C32,90 30,44 42,36 Z" fill="#9f1239" stroke="#fecdd3" stroke-width="2"/></svg>`,
+                skin: `<svg viewBox="0 0 140 140"><rect x="18" y="28" width="104" height="20" rx="6" fill="#f4a261" stroke="#fed7aa" stroke-width="1.5"/><rect x="18" y="48" width="104" height="44" fill="#e76f51" opacity="0.88"/><rect x="18" y="92" width="104" height="22" rx="8" fill="#facc15" opacity="0.82"/><path d="M70,28 L70,104" stroke="#7c2d12" stroke-width="3.5" fill="none"/></svg>`,
+                skull: `<svg viewBox="0 0 140 140"><ellipse cx="70" cy="62" rx="38" ry="40" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><circle cx="55" cy="60" r="10" fill="#1e293b"/><circle cx="85" cy="60" r="10" fill="#1e293b"/><polygon points="70,68 64,80 76,80" fill="#334155"/><path d="M52,96 L52,116 L88,116 L88,96" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><line x1="62" y1="104" x2="62" y2="116" stroke="#475569" stroke-width="2"/><line x1="70" y1="104" x2="70" y2="116" stroke="#475569" stroke-width="2"/><line x1="78" y1="104" x2="78" y2="116" stroke="#475569" stroke-width="2"/></svg>`,
+                spine: `<svg viewBox="0 0 140 140"><rect x="56" y="20" width="28" height="14" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/><rect x="54" y="38" width="32" height="15" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/><rect x="52" y="57" width="36" height="16" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/><rect x="50" y="77" width="40" height="17" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.6"/><path d="M48,100 L92,100 L82,122 L58,122 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/></svg>`,
+                ribcage: `<svg viewBox="0 0 140 140"><rect x="65" y="24" width="10" height="86" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/><path d="M65,36 C38,34 24,48 26,60 C42,56 54,52 65,50" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><path d="M75,36 C102,34 116,48 114,60 C98,56 86,52 75,50" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><path d="M65,58 C34,58 22,72 26,84 C42,78 54,74 65,72" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><path d="M75,58 C106,58 118,72 114,84 C98,78 86,74 75,72" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/></svg>`,
+                pelvis: `<svg viewBox="0 0 140 140"><path d="M32,46 C44,30 62,42 70,58 C78,42 96,30 108,46 C116,62 104,88 84,96 L70,114 L56,96 C36,88 24,62 32,46 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><ellipse cx="48" cy="72" rx="10" ry="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/><ellipse cx="92" cy="72" rx="10" ry="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/></svg>`,
+                bone: `<svg viewBox="0 0 140 140"><path d="M36,36 C26,26 42,16 50,28 L92,90 C104,84 114,100 104,110 C94,120 80,108 86,98 L44,36 C38,42 28,44 36,36 Z" fill="#f8fafc" stroke="#475569" stroke-width="2"/></svg>`,
+                muscle: `<svg viewBox="0 0 140 140"><path d="M24,72 C34,42 64,34 96,42 C112,46 118,62 114,76 C108,94 84,104 54,98 C34,94 20,86 24,72 Z" fill="#e11d48" stroke="#fda4af" stroke-width="2"/><path d="M36,62 Q70,52 102,60 M34,76 Q70,68 104,74 M38,88 Q70,82 98,86" stroke="#fecdd3" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+                gland: `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="36" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/><path d="M66,52 C48,46 30,58 34,82 C36,96 52,98 62,86 L68,72 L72,72 L78,86 C88,98 104,96 106,82 C110,58 92,46 74,52 Z" fill="#8b5cf6" stroke="#ede9fe" stroke-width="2"/></svg>`,
+                cell: `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="46" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="3"/><circle cx="66" cy="66" r="18" fill="#047857" stroke="#d1fae5" stroke-width="2"/><circle cx="63" cy="63" r="6" fill="#a7f3d0"/><ellipse cx="98" cy="48" rx="10" ry="5" transform="rotate(28 98 48)" fill="#0284c7" stroke="#e0f2fe" stroke-width="1.2"/><ellipse cx="42" cy="96" rx="10" ry="5" transform="rotate(-24 42 96)" fill="#0284c7" stroke="#e0f2fe" stroke-width="1.2"/></svg>`,
+                mitochondria: `<svg viewBox="0 0 140 140"><ellipse cx="70" cy="70" rx="46" ry="28" fill="#ea580c" stroke="#ffedd5" stroke-width="2.2"/><path d="M36,70 L46,56 L56,84 L66,56 L76,84 L86,56 L96,84 L104,70" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                neuron: `<svg viewBox="0 0 140 140"><circle cx="44" cy="70" r="18" fill="#0284c7" stroke="#0369a1" stroke-width="2"/><circle cx="44" cy="70" r="6" fill="#e0f2fe"/><path d="M44,52 L32,32 M28,64 L14,54 M28,78 L14,90 M44,88 L32,108" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><path d="M62,70 L114,70 M114,70 L126,56 M114,70 L126,84" stroke="#0369a1" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+                vessel: `<svg viewBox="0 0 140 140"><path d="M24,44 C56,28 84,60 116,42" stroke="#e11d48" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M24,96 C56,112 84,80 116,98" stroke="#2563eb" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M70,44 L54,22 M70,96 L86,118" stroke="#f43f5e" stroke-width="5" stroke-linecap="round"/></svg>`,
+                molecule: `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="16" fill="#059669" stroke="#064e3b" stroke-width="2"/><circle cx="34" cy="40" r="11" fill="#0284c7" stroke="#0369a1" stroke-width="1.5"/><circle cx="106" cy="42" r="11" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/><circle cx="38" cy="102" r="11" fill="#d97706" stroke="#78350f" stroke-width="1.5"/><circle cx="104" cy="100" r="11" fill="#e11d48" stroke="#881337" stroke-width="1.5"/><path d="M58,58 L42,46 M82,58 L98,48 M58,82 L45,95 M82,82 L96,94" stroke="#334155" stroke-width="3"/></svg>`,
+                blood: `<svg viewBox="0 0 140 140"><circle cx="52" cy="56" r="24" fill="#e11d48" stroke="#881337" stroke-width="2"/><circle cx="52" cy="56" r="10" fill="#fda4af"/><circle cx="92" cy="84" r="22" fill="#be123c" stroke="#4c0519" stroke-width="2"/><circle cx="92" cy="84" r="9" fill="#fecdd3"/></svg>`,
+                system: `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="46" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6 4"/><circle cx="70" cy="34" r="10" fill="#0284c7"/><circle cx="102" cy="88" r="10" fill="#e11d48"/><circle cx="38" cy="88" r="10" fill="#7c3aed"/><path d="M70,44 L96,80 M70,44 L44,80 M48,88 L92,88" stroke="#475569" stroke-width="2.5"/></svg>`
+            };
+            return artMap[visualType] || artMap.system;
+        }
+
+        /* ==========================================================================
+           ۲. پایگاه داده جامع آناتومی بدن انسان (دستگاه‌ها، اندام‌ها، زیرشاخه‌ها،
+              عروق و اعصاب فرعی، ۲۰۶ استخوان، صدها عضله، غدد و اجزای سلولی/مولکولی)
+           ========================================================================== */
+        const CATEGORIES = [
+            { id: 'all', label: 'همه ساختارها', badgeClass: '' },
+            { id: 'systems', label: 'دستگاه‌های بدن', badgeClass: 'cat-systems' },
+            { id: 'major', label: 'اندام‌های اصلی و زیرشاخه‌ها', badgeClass: 'cat-major' },
+            { id: 'accessory', label: 'اندام‌های فرعی، عروق و اعصاب', badgeClass: 'cat-accessory' },
+            { id: 'bones', label: 'استخوان‌ها (۲۰۶ استخوان)', badgeClass: 'cat-bones' },
+            { id: 'muscles', label: 'عضلات اسکلتی و نواحی', badgeClass: 'cat-muscles' },
+            { id: 'glands', label: 'غدد درون‌ریز و برون‌ریز', badgeClass: 'cat-glands' },
+            { id: 'cells', label: 'اجزای سلولی، بافت‌ها و مولکول‌ها', badgeClass: 'cat-cells' }
+        ];
+
+        const BASE_ANATOMY_DATA = [
+            // --- دستگاه‌های بدن و زیرسیستم‌ها ---
+            {
+                id: 'sys-circulatory', category: 'systems', visual: 'heart',
+                name: 'دستگاه گردش خون', colloquial: 'سیستم قلب و رگ‌ها', scientific: 'Cardiovascular System',
+                location: 'سراسر بدن با مرکزیت حفره میانی قفسه سینه (قلب) و شبکه گسترده سرخرگ‌ها، سیاهرگ‌ها و مویرگ‌ها.',
+                func: 'انتقال اکسیژن، مواد غذایی، الکترولیت‌ها و هورمون‌ها به تمام سلول‌ها و جمع‌آوری دی‌اکسیدکربن و مواد زائد متابولیک.',
+                details: 'طول کل رگ‌های خونی یک انسان بالغ حدود ۱۰۰ هزار کیلومتر است و از مدار ششی و مدار عمومی تشکیل شده است.'
+            },
+            {
+                id: 'sys-pulmonary-circ', category: 'systems', visual: 'lungs',
+                name: 'گردش خون ششی (کوچک)', colloquial: 'مدار خون‌رسانی بین قلب و شش‌ها', scientific: 'Pulmonary Circulation',
+                location: 'از بطن راست قلب و سرخرگ ششی تا مویرگ‌های دور کیسه‌های هوایی ریه‌ها و بازگشت از سیاهرگ‌های ششی به دهلیز چپ.',
+                func: 'تخلیه دی‌اکسیدکربن خون تیره در ریه‌ها و بارگیری اکسیژن تازه برای بازگرداندن خون روشن به قلب.',
+                details: 'فشار خون در گردش ششی بسیار پایین‌تر از گردش عمومی است تا دیواره ظریف کیسه‌های هوایی آسیب نبیند.'
+            },
+            {
+                id: 'sys-systemic-circ', category: 'systems', visual: 'blood',
+                name: 'گردش خون عمومی (بزرگ)', colloquial: 'مدار خون‌رسانی کل بدن', scientific: 'Systemic Circulation',
+                location: 'از بطن چپ و سرخرگ آئورت تا تمام بافت‌های سر، گردن، تنه، اندام‌ها و بازگشت از طریق بزرگ‌سیاهرگ‌ها به دهلیز راست.',
+                func: 'تأمین اکسیژن و گلوکز برای اندام‌ها و تخلیه مواد زائد و دی‌اکسیدکربن به سمت مسیرهای دفع و ریه‌ها.',
+                details: 'شامل شاخه‌های کرونری برای تغذیه خود قلب و گردش پورتال کبدی برای تصفیه خون گوارشی است.'
+            },
+            {
+                id: 'sys-respiratory', category: 'systems', visual: 'lungs',
+                name: 'دستگاه تنفس', colloquial: 'دستگاه نفس کشیدن و ریه', scientific: 'Respiratory System',
+                location: 'از حفره بینی و حلق در سر و گردن آغاز شده و تا نای، نایژه‌ها و ریه‌ها در قفسه سینه ادامه دارد.',
+                func: 'تبادل گازهای تنفسی (جذب اکسیژن هوا به خون و دفع دی‌اکسیدکربن) و تنظیم تعادل اسید و باز خون.',
+                details: 'در ریه‌ها بیش از ۳۰۰ میلیون کیسه هوایی (آلوئول) وجود دارد که سطح تماس بسیار وسیعی برای تبادل سریع گازها فراهم می‌کنند.'
+            },
+            {
+                id: 'sys-digestive', category: 'systems', visual: 'stomach',
+                name: 'دستگاه گوارش', colloquial: 'دستگاه هاضمه و معده و روده', scientific: 'Digestive System',
+                location: 'از دهان و مری در ناحیه سر و قفسه سینه شروع شده و بخش عمده آن در حفره شکم و لگن قرار گرفته است.',
+                func: 'خرد کردن مکانیکی و تجزیه شیمیایی غذا، جذب ریزمغذی‌ها و آب به جریان خون و دفع پسماندهای جامد.',
+                details: 'لوله گوارش حدود ۹ متر طول دارد و دارای شبکه عصبی اختصاصی به نام سیستم عصبی روده‌ای است.'
+            },
+            {
+                id: 'sys-cns', category: 'systems', visual: 'brain',
+                name: 'دستگاه عصبی مرکزی (CNS)', colloquial: 'مغز و نخاع (مرکز فرماندهی)', scientific: 'Central Nervous System',
+                location: 'درون حفره جمجمه (مغز) و کانال مهره‌ای ستون فقرات (نخاع).',
+                func: 'دریافت، ادغام و پردازش اطلاعات حسی، ایجاد افکار و تصمیم‌گیری و صدور فرمان حرکتی و خودمختار.',
+                details: 'توسط پرده‌های مننژ (سخت‌شامه، عنکبوتیه، نرم‌شامه) و مایع مغزی-نخاعی محافظت می‌شود.'
+            },
+            {
+                id: 'sys-pns', category: 'systems', visual: 'neuron',
+                name: 'دستگاه عصبی محیطی (PNS)', colloquial: 'اعصاب مغزی و نخاعی سراسر بدن', scientific: 'Peripheral Nervous System',
+                location: '۱۲ جفت عصب مغزی، ۳۱ جفت عصب نخاعی و گانگلیون‌های پراکنده در سراسر تنه و اندام‌ها.',
+                func: 'برقراری ارتباط دوطرفه بین مغز و نخاع با گیرنده‌های حسی و عضلات و غدد سراسر بدن.',
+                details: 'شامل بخش حسی (آوران) و بخش حرکتی (وابران: پیکری و خودمختار) است.'
+            },
+            {
+                id: 'sys-autonomic', category: 'systems', visual: 'neuron',
+                name: 'دستگاه عصبی خودمختار (سمپاتیک و پاراسمپاتیک)', colloquial: 'اعصاب غیرارادی و تنظیم‌کننده بدن', scientific: 'Autonomic Nervous System',
+                location: 'مسیرهای عصبی مرکزی و محیطی متصل به قلب، رگ‌ها، ریه، گوارش، مثانه و غدد.',
+                func: 'تنظیم غیرارادی ضربان قلب، فشار خون، گوارش، قطر مردمک و پاسخ استرس (سمپاتیک) و آرامش/بازیابی (پاراسمپاتیک).',
+                details: 'اعصاب سمپاتیک عمدتاً از بخش سینه‌ای-کمری نخاع خارج می‌شوند و پاراسمپاتیک از اعصاب مغزی (به‌ویژه عصب واگ) و خاجی منشأ می‌گیرند.'
+            },
+            {
+                id: 'sys-skeletal', category: 'systems', visual: 'skull',
+                name: 'دستگاه اسکلتی (۲۰۶ استخوان بالغ)', colloquial: 'اسکلت و استخوان‌بندی بدن', scientific: 'Skeletal System',
+                location: 'چارچوب داخلی کل بدن از جمجمه تا نوک انگشتان دست و پا.',
+                func: 'حفظ فرم بدن، محافظت از اندام‌های حیاتی (مغز، قلب، ریه)، ایجاد اهرم حرکتی، تولید سلول‌های خونی و ذخیره کلسیم.',
+                details: 'اسکلت بالغ از ۲۰۶ استخوان مجزا تشکیل شده و به دو بخش محوری (۸۰ استخوان) و ضمیمه‌ای (۱۲۶ استخوان) تقسیم می‌شود.'
+            },
+            {
+                id: 'sys-muscular', category: 'systems', visual: 'muscle',
+                name: 'دستگاه عضلانی (بیش از ۶۰۰ عضله اسکلتی)', colloquial: 'ماهیچه‌های بدن', scientific: 'Muscular System',
+                location: 'متصل به استخوان‌ها در سراسر تنه و اندام‌ها، دیواره قلب و دیواره اندام‌های توخالی مانند معده و رگ‌ها.',
+                func: 'ایجاد حرکت، حفظ وضعیت ایستاده بدن، پمپاژ خون، حرکت غذا در لوله گوارش و تولید گرمای بدن.',
+                details: 'در آناتومی انسانی بیش از ۶۰۰ عضله اسکلتی نام‌گذاری و توصیف می‌شوند که حدود ۴۰ درصد وزن بدن را می‌سازند.'
+            },
+            {
+                id: 'sys-endocrine', category: 'systems', visual: 'gland',
+                name: 'دستگاه غدد درون‌ریز', colloquial: 'سیستم هورمونی بدن', scientific: 'Endocrine System',
+                location: 'پراکنده در مغز (هیپوفیز، اپی‌فیز)، گردن (تیروئید، پاراتیروئید)، قفسه سینه (تیموس) و حفره شکمی (پانکراس، آدرنال، گنادها).',
+                func: 'ترشح هورمون‌ها به جریان خون برای تنظیم رشد، سوخت‌وساز (متابولیسم)، خواب، استرس و تولیدمثل.',
+                details: 'این دستگاه در هماهنگی نزدیک با دستگاه عصبی، پایداری محیط داخلی بدن (همئوستازی) را حفظ می‌کند.'
+            },
+            {
+                id: 'sys-immune', category: 'systems', visual: 'system',
+                name: 'دستگاه ایمنی و لنفاوی', colloquial: 'سیستم دفاعی بدن', scientific: 'Immune & Lymphatic System',
+                location: 'مغز استخوان، تیموس، طحال، لوزه‌ها، گره‌های لنفاوی (در گردن، زیر بغل و کشاله ران) و عروق لنفی.',
+                func: 'شناسایی و نابودی ویروس‌ها، باکتری‌ها و سلول‌های سرطانی و بازگرداندن مایع میان‌بافتی به خون.',
+                details: 'سلول‌های ایمنی دارای حافظه زیستی هستند که پایه و اساس مصونیت پس از بیماری یا واکسیناسیون است.'
+            },
+            {
+                id: 'sys-urinary', category: 'systems', visual: 'kidney',
+                name: 'دستگاه ادراری', colloquial: 'دستگاه کلیه و مجاری ادرار', scientific: 'Urinary System',
+                location: 'در بخش پشتی حفره شکم (کلیه‌ها و حالب‌ها) و حفره لگن (مثانه و مجرای ادرار).',
+                func: 'تصفیه خون، دفع اوره و سموم محلول در آب، تنظیم حجم آب بدن، فشار خون و الکترولیت‌ها.',
+                details: 'کلیه‌ها روزانه حدود ۱۸۰ لیتر مایع را فیلتر می‌کنند که در نهایت حدود ۱.۵ تا ۲ لیتر آن به صورت ادرار دفع می‌شود.'
+            },
+            {
+                id: 'sys-integumentary', category: 'systems', visual: 'skin',
+                name: 'دستگاه پوششی', colloquial: 'پوست، مو و ناخن', scientific: 'Integumentary System',
+                location: 'سطح خارجی کل بدن را از سر تا پا می‌پوشاند.',
+                func: 'نخستین سد دفاعی در برابر میکروب‌ها و اشعه فرابنفش، تنظیم دمای بدن با تعریق، حس لامسه و سنتز ویتامین D.',
+                details: 'پوست بزرگ‌ترین اندام بدن انسان است و مساحتی حدود ۱.۵ تا ۲ متر مربع دارد.'
+            },
+            {
+                id: 'sys-reproductive', category: 'systems', visual: 'system',
+                name: 'دستگاه تولیدمثل', colloquial: 'سیستم باروری بدن', scientific: 'Reproductive System',
+                location: 'در بخش تحتانی حفره لگن و ناحیه تناسلی همراه با غدد جنسی درونی و بیرونی.',
+                func: 'تولید گامت‌ها (اسپرم و تخمک)، ترشح هورمون‌های جنسی و باروری و تداوم نسل.',
+                details: 'تحت کنترل محور هیپوتالاموس-هیپوفیز-گناد قرار دارد و در دوران بلوغ به تکامل عملکردی می‌رسد.'
+            },
+
+            // --- اندام‌های اصلی و زیرشاخه‌های ریز اندام‌ها ---
+            {
+                id: 'brain', category: 'major', visual: 'brain',
+                name: 'مغز', colloquial: 'مغز و مخچه', scientific: 'Encephalon / Brain',
+                location: 'درون حفره جمجمه، احاطه‌شده توسط سه لایه پرده مننژ و مایع مغزی-نخاعی.',
+                func: 'مرکز فرماندهی کل بدن، پردازش حواس پنج‌گانه، تفکر، احساسات، زبان، حافظه و تنظیم ضربان قلب و تنفس.',
+                details: 'مغز انسان حدود ۱.۳ تا ۱.۴ کیلوگرم وزن دارد و شامل حدود ۸۶ میلیارد نورون است.'
+            },
+            {
+                id: 'cerebrum', category: 'major', visual: 'brain',
+                name: 'مخ و نیمکره‌های مغزی', colloquial: 'بخش اصلی و هوشمند مغز', scientific: 'Cerebrum / Telencephalon',
+                location: 'بزرگ‌ترین بخش مغز در سقف و جلوی حفره جمجمه، شامل نیمکره چپ و راست.',
+                func: 'مسئول ادراک حسی، حرکات ارادی، زبان، استدلال، حافظه بلندمدت، شخصیت و پردازش بینایی و شنوایی.',
+                details: 'قشر خاکستری بیرونی آن با چین‌خوردگی‌های شکنج (Gyri) و شیار (Sulci) سطح وسیعی ایجاد می‌کند.'
+            },
+            {
+                id: 'lobe-frontal', category: 'major', visual: 'brain',
+                name: 'لوب پیشانی مخ', colloquial: 'بخش جلویی مغز / مرکز تصمیم‌گیری', scientific: 'Lobus Frontalis',
+                location: 'بخش قدامی هر نیمکره مغزی در پشت استخوان پیشانی.',
+                func: 'کنترل حرکات ارادی (قشر حرکتی اولیه)، برنامه‌ریزی، تصمیم‌گیری، قضاوت، توجه و بیان گفتار (ناحیه بروکا).',
+                details: 'قشر پیش‌پیشانی (Prefrontal Cortex) آخرین بخشی است که در رشد عصبی کامل می‌شود.'
+            },
+            {
+                id: 'lobe-parietal', category: 'major', visual: 'brain',
+                name: 'لوب آهیانه‌ای مخ', colloquial: 'بخش بالایی و حسی مغز', scientific: 'Lobus Parietalis',
+                location: 'بخش فوقانی و میانی هر نیمکره مغزی، پشت شیار مرکزی.',
+                func: 'دریافت و پردازش حس لامسه، درد، دما، حس عمقی و آگاهی فضایی بدن.',
+                details: 'قشر پیکری-حسی اولیه در شیار پس‌مرکزی این لوب قرار دارد.'
+            },
+            {
+                id: 'lobe-temporal', category: 'major', visual: 'brain',
+                name: 'لوب گیجگاهی مخ', colloquial: 'بخش کناری مغز / شنوایی و حافظه', scientific: 'Lobus Temporalis',
+                location: 'بخش جانبی و تحتانی هر نیمکره مغزی در زیر شیار جانبی.',
+                func: 'پردازش شنوایی، درک زبان (ناحیه ورنیکه)، حافظه و شناسایی چهره‌ها و اشیا.',
+                details: 'هیپوکامپ و آمیگدال در بخش داخلی لوب گیجگاهی قرار دارند.'
+            },
+            {
+                id: 'lobe-occipital', category: 'major', visual: 'brain',
+                name: 'لوب پس‌سری مخ', colloquial: 'مرکز بینایی مغز', scientific: 'Lobus Occipitalis',
+                location: 'انتهایی‌ترین بخش خلفی هر نیمکره مغزی، بالای مخچه.',
+                func: 'دریافت و تحلیل اولیه اطلاعات بینایی، رنگ، حرکت و عمق تصویر.',
+                details: 'قشر بینایی اولیه در اطراف شیار کالکارین این لوب جای گرفته است.'
+            },
+            {
+                id: 'thalamus-limbic', category: 'major', visual: 'brain',
+                name: 'تالاموس و سیستم لیمبیک (هیپوکامپ و آمیگدال)', colloquial: 'ایستگاه تقویتی و مرکز هیجان و حافظه', scientific: 'Thalamus & Systema Limbicum',
+                location: 'در بخش مرکزی و عمیق مغز، اطراف بطن سوم و بخش میانی گیجگاهی.',
+                func: 'مرتب‌سازی پیام‌های حسی به قشر مخ (تالاموس)، شکل‌گیری حافظه جدید (هیپوکامپ) و پردازش هیجان و ترس (آمیگدال).',
+                details: 'سیستم لیمبیک نقش کلیدی در انگیزه، هیجان و یادگیری دارد.'
+            },
+            {
+                id: 'cerebellum', category: 'major', visual: 'brain',
+                name: 'مخچه', colloquial: 'مغز کوچک پشت سر', scientific: 'Cerebellum',
+                location: 'در بخش پس‌سری و زیرین حفره جمجمه، پشت ساقه مغز و زیر لوب پس‌سری مخ.',
+                func: 'هماهنگی دقیق حرکات ارادی، حفظ تعادل بدن، تنظیم تونوس عضلانی و یادگیری مهارت‌های حرکتی.',
+                details: 'با وجود حجم کمتر از مخ، تراکم بسیار بالایی از نورون‌ها (سلول‌های پورکینژه) دارد.'
+            },
+            {
+                id: 'brainstem', category: 'major', visual: 'neuron',
+                name: 'ساقه مغز (مغز میانی، پل و بصل‌النخاع)', colloquial: 'ساقه مغز و مرکز حیات', scientific: 'Truncus Encephali / Brainstem',
+                location: 'در قاعده مغز بین مخ/دیانسفالون در بالا و نخاع در پایین.',
+                func: 'کنترل عملکردهای حیاتی مانند ضربان قلب، فشار خون، ریتم تنفس، بلع، هوشیاری و عبور مسیرهای عصبی.',
+                details: 'از سه بخش مغز میانی (Midbrain)، پل مغزی (Pons) و بصل‌النخاع (Medulla Oblongata) تشکیل شده است.'
+            },
+            {
+                id: 'spinal-cord', category: 'major', visual: 'neuron',
+                name: 'نخاع', colloquial: 'طناب نخاعی / مغز کمر', scientific: 'Medulla Spinalis / Spinal Cord',
+                location: 'درون کانال مهره‌ای ستون فقرات، از قاعده مغز تا مهره اول یا دوم کمری.',
+                func: 'انتقال سریع پیام‌های عصبی بین مغز و بدن و کنترل بازتاب‌های (رفلکس‌های) نخاعی.',
+                details: 'از نخاع ۳۱ جفت عصب نخاعی منشعب می‌شوند و بخش خاکستری مرکزی آن به شکل پروانه است.'
+            },
+            {
+                id: 'heart', category: 'major', visual: 'heart',
+                name: 'قلب', colloquial: 'دِل', scientific: 'Cor / Heart',
+                location: 'در مرکز قفسه سینه (فضای مدیاستن) کمی متمایل به سمت چپ و پشت استخوان جناغ.',
+                func: 'پمپاژ مداوم خون اکسیژن‌دار به تمام بافت‌ها و هدایت خون کم‌اکسیژن به ریه‌ها برای تصفیه گازی.',
+                details: 'قلب دارای چهار حفره و چهار دریچه اصلی است و در هر دقیقه حدود ۷۰ بار می‌تپد.'
+            },
+            {
+                id: 'heart-atria-ventricles', category: 'major', visual: 'heart',
+                name: 'دهلیزها و بطن‌های قلب', colloquial: 'حفره‌های دریافت و پمپاژ قلب', scientific: 'Atria et Ventriculi Cordis',
+                location: 'درون ساختار عضلانی قلب (دهلیز راست و چپ در بالا، بطن راست و چپ در پایین).',
+                func: 'دهلیزها خون ورودی را جمع‌آوری می‌کنند؛ بطن راست خون را به ریه و بطن چپ خون را به آئورت پمپاژ می‌کند.',
+                details: 'دیواره بطن چپ به دلیل پمپاژ خون به کل بدن بسیار ضخیم‌تر از بطن راست است.'
+            },
+            {
+                id: 'heart-valves-conduction', category: 'major', visual: 'heart',
+                name: 'دریچه‌ها و سیستم هدایت الکتریکی قلب', colloquial: 'دریچه‌های قلب و گره سینوسی-دهلیزی (SA)', scientific: 'Valvae Cordis & Systema Conductionis',
+                location: 'بین دهلیزها و بطن‌ها و در مبدأ عروق بزرگ، همراه با شبکه‌های هادی درون دیواره قلب.',
+                func: 'جلوگیری از بازگشت خون با دریچه‌های میترال، سه‌لختی، آئورت و ششی و ایجاد ضربان منظم توسط گره SA، گره AV و دسته‌های هیس-پورکینژه.',
+                details: 'گره سینوسی-دهلیزی (SA) ضربان‌ساز طبیعی قلب است.'
+            },
+            {
+                id: 'lungs', category: 'major', visual: 'lungs',
+                name: 'ریه‌ها', colloquial: 'شش‌ها', scientific: 'Pulmones / Lungs',
+                location: 'در دو طرف حفره قفسه سینه، بالای عضله دیافراگم و محافظت‌شده توسط دنده‌ها.',
+                func: 'وارد کردن اکسیژن هوای دمی به جریان خون و خارج کردن دی‌اکسیدکربن حاصل از سوخت‌وساز سلول‌ها.',
+                details: 'ریه راست دارای سه لوب (فوقانی، میانی، تحتانی) و ریه چپ دارای دو لوب (فوقانی و تحتانی) است.'
+            },
+            {
+                id: 'lung-lobes-alveoli', category: 'major', visual: 'lungs',
+                name: 'لوب‌ها، برونشیول‌ها و کیسه‌های هوایی (آلوئول)', colloquial: 'واحدهای تبادل گاز ریه', scientific: 'Lobi Pulmonis & Alveoli Pulmonales',
+                location: 'درون بافت اسفنجی ریه‌ها در انتهای شاخه‌های نایژه‌ای.',
+                func: 'انجام تبادل سریع O2 و CO2 از میان غشای بسیار نازک آلوئولی-مویرگی با کمک ماده سورفاکتانت.',
+                details: 'سورفاکتانت کشش سطحی کیسه‌های هوایی را کاهش می‌دهد و از کلاپس آن‌ها جلوگیری می‌کند.'
+            },
+            {
+                id: 'liver', category: 'major', visual: 'liver',
+                name: 'کبد', colloquial: 'جگر سیاه', scientific: 'Hepar / Liver',
+                location: 'در بخش بالایی و سمت راست حفره شکم، بلافاصله زیر عضله دیافراگم.',
+                func: 'سم‌زدایی داروها و مواد شیمیایی، تولید صفرا برای هضم چربی‌ها، ذخیره گلیکوژن و ساخت پروتئین‌های خون.',
+                details: 'از لوب‌های راست و چپ و واحدهای شش‌ضلعی لوبول کبدی با سلول‌های هپاتوسیت و کوپفر تشکیل شده است.'
+            },
+            {
+                id: 'stomach', category: 'major', visual: 'stomach',
+                name: 'معده', colloquial: 'شکم / معده', scientific: 'Gaster / Stomach',
+                location: 'در قسمت بالایی و متمایل به چپ حفره شکم، بین مری و ابتدای روده باریک (دوازدهه).',
+                func: 'مخلوط کردن غذا با اسید کلریدریک و آنزیم پپسین برای آغاز هضم پروتئین‌ها و ضدعفونی کردن غذا.',
+                details: 'شامل بخش‌های کاردیا، فوندوس، تنه و آنتروم/پیلور است.'
+            },
+            {
+                id: 'kidneys', category: 'major', visual: 'kidney',
+                name: 'کلیه‌ها', colloquial: 'قلوه‌ها', scientific: 'Renes / Kidneys',
+                location: 'در بخش پشتی حفره شکم، در دو طرف ستون فقرات کمری.',
+                func: 'تصفیه مواد زائد از خون، تولید ادرار، تنظیم فشار خون و ترشح هورمون اریتروپویتین برای گلبول‌سازی.',
+                details: 'از قشر کلیه، مدولا/اهرام کلیوی، لگنچه و میلیون‌ها واحد تصفیه‌کننده نفرون تشکیل شده‌اند.'
+            },
+            {
+                id: 'small-intestine', category: 'major', visual: 'intestine',
+                name: 'روده باریک (دوازدهه، تهی‌روده، درازروی)', colloquial: 'روده کوچک', scientific: 'Intestinum Tenue / Small Intestine',
+                location: 'در بخش مرکزی و میانی حفره شکم، محصورشده توسط قوس روده بزرگ.',
+                func: 'تکمیل گوارش شیمیایی غذاها و جذب بیش از ۹۰ درصد مواد مغذی (قندها، آمینواسیدها، چربی‌ها و ویتامین‌ها).',
+                details: 'دارای پرزها و ریزپرزها است که سطح جذب را صدها برابر افزایش می‌دهند.'
+            },
+            {
+                id: 'large-intestine', category: 'major', visual: 'intestine',
+                name: 'روده بزرگ (کولون و راست‌روده)', colloquial: 'کولون و رکتوم / روده گنده', scientific: 'Intestinum Crassum & Rectum',
+                location: 'به صورت یک قاب چهارگوش در اطراف روده باریک در حفره شکم و لگن.',
+                func: 'بازجذب آب و املاح معدنی از باقی‌مانده غذا، تولید برخی ویتامین‌ها توسط باکتری‌های مفید و شکل‌دهی مدفوع.',
+                details: 'شامل سکوم، کولون بالارونده، عرضی، پایین‌رونده، سیگموئید و راست‌روده است.'
+            },
+            {
+                id: 'spleen-major', category: 'major', visual: 'spleen',
+                name: 'طحال', colloquial: 'اِسپُرز', scientific: 'Lien / Spleen',
+                location: 'در بخش فوقانی و سمت چپ حفره شکم، زیر دنده‌های پایینی و کنار معده.',
+                func: 'تصفیه خون، تخریب گلبول‌های قرمز پیر و فرسوده، ذخیره پلاکت‌ها و تولید لنفوسیت‌های دفاعی.',
+                details: 'دارای پالپ سفید (ایمنی) و پالپ قرمز (تصفیه خون و ذخیره گلبول قرمز) است.'
+            },
+            {
+                id: 'bladder-major', category: 'major', visual: 'kidney',
+                name: 'مثانه', colloquial: 'آبدان / کیسه ادرار', scientific: 'Vesica Urinaria / Urinary Bladder',
+                location: 'در بخش قدامی و کف حفره لگن، پشت استخوان شرمگاهی.',
+                func: 'ذخیره موقت ادرار واردشده از کلیه‌ها و تخلیه ارادی آن از طریق مجرای ادرار.',
+                details: 'دیواره عضلانی آن عضله دترسور نام دارد.'
+            },
+            {
+                id: 'skin-major', category: 'major', visual: 'skin',
+                name: 'پوست (اپیدرم، درم و هیپودرم)', colloquial: 'چرم / پوست بدن', scientific: 'Cutis / Skin',
+                location: 'پوشاننده تمام سطح بیرونی بدن انسان.',
+                func: 'حفاظت مکانیکی و میکروبی، تنظیم دمای بدن، دریافت حس‌های لمس، درد و دما و تولید ویتامین D.',
+                details: 'شامل لایه‌های اپیدرم با کراتینوسیت‌ها و ملانوسیت‌ها، درم حاوی کلاژن و عروق و هیپودرم چربی است.'
+            },
+            {
+                id: 'uterus-ovaries', category: 'major', visual: 'system',
+                name: 'رحم و لوله‌های رحمی', colloquial: 'زهدان و لوله‌های فالوپ', scientific: 'Uterus & Tubae Uterinae',
+                location: 'در بخش میانی حفره لگن، بین مثانه در جلو و راست‌روده در عقب.',
+                func: 'محل لانه‌گزینی تخمک بارورشده، رشد و تغذیه جنین تا زمان تولد و انقباض هنگام زایمان.',
+                details: 'دارای لایه‌های اندومتر، میومتر و پری‌متر است.'
+            },
+
+            // --- اندام‌های فرعی، عروق و اعصاب فرعی ---
+            {
+                id: 'gallbladder', category: 'accessory', visual: 'gallbladder',
+                name: 'کیسه صفرا', colloquial: 'زهره / کیسه زرداب', scientific: 'Vesica Biliaris / Gallbladder',
+                location: 'در سطح زیرین لوب راست کبد در بخش فوقانی راست شکم.',
+                func: 'ذخیره و تغلیظ صفرای تولیدشده توسط کبد و تخلیه آن به روده باریک هنگام خوردن غذاهای چرب.',
+                details: 'صفرا چربی‌های درشت را به قطرات ریز تبدیل می‌کند تا آنزیم لیپاز بتواند آن‌ها را هضم کند.'
+            },
+            {
+                id: 'pancreas', category: 'accessory', visual: 'pancreas',
+                name: 'لوزالمعده', colloquial: 'پانکراس / خوش‌گوشت', scientific: 'Pancreas',
+                location: 'در قسمت پشتی بخش بالایی شکم، دقیقاً در پشت معده و در قوس ابتدای روده باریک.',
+                func: 'ترشح آنزیم‌های گوارشی قوی به روده و ترشح هورمون‌های انسولین و گلوکاگون به خون.',
+                details: 'اختلال در ترشح یا عملکرد انسولین از جزایر لانگرهانس لوزالمعده عامل اصلی بیماری دیابت است.'
+            },
+            {
+                id: 'appendix', category: 'accessory', visual: 'intestine',
+                name: 'آپاندیس', colloquial: 'زائده کرمی روده', scientific: 'Appendix Vermiformis',
+                location: 'متصل به ابتدای روده بزرگ (سکوم) در بخش پایینی و سمت راست شکم.',
+                func: 'مشارکت در سیستم ایمنی مخاطی و نگهداری ذخیره‌ای از باکتری‌های مفید روده برای بازسازی فلور میکروبی.',
+                details: 'انسداد دهانه این زائده می‌تواند منجر به التهاب حاد (آپاندیسیت) شود.'
+            },
+            {
+                id: 'tongue', category: 'accessory', visual: 'muscle',
+                name: 'زبان', colloquial: 'زبان دهان', scientific: 'Lingua',
+                location: 'در کف حفره دهان، متصل به استخوان لامی، فک پایین و کف دهان.',
+                func: 'چشیدن طعم‌ها با پرزهای چشایی، مخلوط کردن غذا، تشکیل لقمه و تولید صداهای گفتاری.',
+                details: 'از مجموعه‌ای از عضلات داخلی و خارجی تشکیل شده و تحرک و انعطاف بالایی دارد.'
+            },
+            {
+                id: 'teeth-gums', category: 'accessory', visual: 'bone',
+                name: 'دندان‌ها و لثه‌ها', colloquial: 'دندان و بن‌دندان', scientific: 'Dentes & Gingivae',
+                location: 'در حفره‌های آلوئولی فک بالا و پایین، احاطه‌شده توسط بافت لثه.',
+                func: 'بریدن، پاره کردن و آسیاب کردن غذا برای آغاز گوارش.',
+                details: 'مینای دندان سخت‌ترین بافت معدنی بدن انسان است و روی عاج و پالپ قرار دارد.'
+            },
+            {
+                id: 'pharynx', category: 'accessory', visual: 'lungs',
+                name: 'حلق', colloquial: 'گلو / مسیر مشترک هوا و غذا', scientific: 'Pharynx',
+                location: 'در پشت حفره‌های بینی و دهان و بالای حنجره و مری در گردن.',
+                func: 'هدایت هوا از بینی/دهان به حنجره و نای و هدایت لقمه غذا از دهان به مری با بلع هماهنگ.',
+                details: 'دارای سه بخش حلقی-بینی، حلقی-دهانی و حلقی-حنجره‌ای است.'
+            },
+            {
+                id: 'larynx', category: 'accessory', visual: 'lungs',
+                name: 'حنجره', colloquial: 'جعبه صدا و سیب آدم', scientific: 'Larynx',
+                location: 'در بخش جلویی گردن، بین حلق و ابتدای نای.',
+                func: 'تولید صدا به کمک تارهای صوتی و محافظت از مسیر هوایی در برابر ورود غذا هنگام بلع.',
+                details: 'دارای غضروف تیروئید، کریکوئید و اپی‌گلوت است.'
+            },
+            {
+                id: 'trachea', category: 'accessory', visual: 'lungs',
+                name: 'نای', colloquial: 'لوله هوا', scientific: 'Trachea',
+                location: 'از انتهای حنجره در گردن پایین می‌آید و در قفسه سینه به دو نایژه اصلی تقسیم می‌شود.',
+                func: 'انتقال هوا به ریه‌ها، گرم کردن و مرطوب‌سازی هوا و دفع ذرات با حرکت مژک‌ها و ترشح مخاط.',
+                details: 'حدود ۱۶ تا ۲۰ حلقه غضروفی نعل‌اسبی شکل از روی هم افتادن دیواره نای جلوگیری می‌کنند.'
+            },
+            {
+                id: 'bronchi-bronchioles', category: 'accessory', visual: 'lungs',
+                name: 'نایژه‌ها و نایژک‌ها', colloquial: 'شاخه‌های لوله هوا در ریه', scientific: 'Bronchi & Bronchioli',
+                location: 'درون دو ریه، از انشعاب نای تا کیسه‌های هوایی.',
+                func: 'توزیع هوا به تمام لوب‌ها و بخش‌های ریه‌ها و تنظیم جریان هوا با تغییر قطر عضلات صاف دیواره.',
+                details: 'نایژک‌های انتهایی غضروف ندارند و به آلوئول‌ها ختم می‌شوند.'
+            },
+            {
+                id: 'esophagus', category: 'accessory', visual: 'stomach',
+                name: 'مری', colloquial: 'لوله غذا بر', scientific: 'Esophagus',
+                location: 'لوله عضلانی حدود ۲۵ سانتی‌متری در پشت نای و قلب که از گردن و قفسه سینه عبور کرده و به معده می‌رسد.',
+                func: 'انتقال غذا و مایعات از حلق به معده از طریق حرکات دودی (پریستالسیس) عضلات دیواره.',
+                details: 'دارای اسفنکتر فوقانی و تحتانی مری برای جلوگیری از برگشت اسید معده به مری است.'
+            },
+            {
+                id: 'ureters', category: 'accessory', visual: 'kidney',
+                name: 'حالب‌ها', colloquial: 'لوله‌های ادراربر', scientific: 'Ureteres',
+                location: 'دو لوله باریک عضلانی در پشت حفره شکم و لگن که از لگنچه هر کلیه به مثانه متصل‌اند.',
+                func: 'انتقال مداوم ادرار از کلیه‌ها به مثانه با حرکات موجی عضلات صاف دیواره.',
+                details: 'ورود مایل حالب‌ها به دیواره مثانه مانع از برگشت ادرار به سمت کلیه‌ها می‌شود.'
+            },
+            {
+                id: 'urethra', category: 'accessory', visual: 'kidney',
+                name: 'مجرای ادرار', colloquial: 'لوله خروج ادرار', scientific: 'Urethra',
+                location: 'از کف مثانه آغاز شده و ادرار را به خارج از بدن هدایت می‌کند.',
+                func: 'تخلیه ادرار از مثانه به خارج با کنترل اسفنکترهای ارادی و غیرارادی.',
+                details: 'در مردان بلندتر است و علاوه بر ادرار، مسیر خروج مایع منی نیز محسوب می‌شود.'
+            },
+            {
+                id: 'cornea-iris-pupil', category: 'accessory', visual: 'system',
+                name: 'قرنیه، عنبیه و مردمک چشم', colloquial: 'پنجره شفاف و دریچه نور چشم', scientific: 'Cornea, Iris & Pupilla',
+                location: 'بخش جلویی کره چشم در کاسه چشم.',
+                func: 'شکست اولیه نور توسط قرنیه و تنظیم مقدار نور ورودی به چشم با انقباض و انبساط عنبیه و مردمک.',
+                details: 'رنگ چشم به میزان ملانین و ساختار عنبیه بستگی دارد.'
+            },
+            {
+                id: 'eye-structures', category: 'accessory', visual: 'system',
+                name: 'عدسی و شبکیه چشم', colloquial: 'لنز و پرده حساس به نور چشم', scientific: 'Lens & Retina',
+                location: 'درون کره چشم در حفره کاسه چشم.',
+                func: 'عدسی نور را روی شبکیه متمرکز می‌کند و شبکیه با سلول‌های مخروطی و استوانه‌ای تصویر را به پیام عصبی تبدیل می‌کند.',
+                details: 'تغییر ضخامت عدسی برای دیدن اجسام دور و نزدیک را تطابق می‌نامند.'
+            },
+            {
+                id: 'ear-structures', category: 'accessory', visual: 'system',
+                name: 'پرده گوش و حلزون گوش', colloquial: 'صماخ و عضو شنوایی و تعادل', scientific: 'Tympanic Membrane & Cochlea',
+                location: 'مرز گوش میانی (پرده گوش) و گوش داخلی (حلزون و مجاری نیم‌دایره‌ای در استخوان گیجگاهی).',
+                func: 'پرده گوش امواج صوتی را مرتعش می‌کند و حلزون ارتعاشات را به سیگنال شنوایی تبدیل می‌کند؛ مجاری نیم‌دایره‌ای تعادل را می‌سنجند.',
+                details: 'درون حلزون مایع اندولنف و پری‌لنف و سلول‌های مویی حساس قرار دارند.'
+            },
+            {
+                id: 'lymph-nodes-vessels', category: 'accessory', visual: 'system',
+                name: 'گره‌ها و عروق لنفاوی', colloquial: 'شبکه تصفیه لنف و دفاع موضعی', scientific: 'Nodi & Vasa Lymphatica',
+                location: 'در سراسر بدن با تراکم بیشتر در گردن، زیر بغل، کشاله ران، قفسه سینه و حفره شکم.',
+                func: 'جمع‌آوری مایع میان‌بافتی اضافی، چربی‌های جذب‌شده از روده و فیلتر کردن عوامل بیماری‌زا توسط لنفوسیت‌ها و ماکروفاژها.',
+                details: 'لنف در نهایت از طریق مجرای سینه‌ای به گردش خون وریدی بازگردانده می‌شود.'
+            },
+            {
+                id: 'nails-hair', category: 'accessory', visual: 'skin',
+                name: 'ناخن و فولیکول مو', colloquial: 'ناخن و ریشه مو', scientific: 'Ungues & Folliculi Pili',
+                location: 'ناخن در پشت نوک انگشتان دست و پا؛ فولیکول مو در لایه درم و زیرپوست.',
+                func: 'محافظت از نوک انگشتان و کمک به ظرافت لمس (ناخن) و حفاظت حرارتی، حسی و زیبایی (مو).',
+                details: 'هر دو عمدتاً از پروتئین مقاوم کراتین ساخته شده‌اند.'
+            },
+
+            // --- عروق و اعصاب فرعی مهم ---
+            {
+                id: 'vessel-aorta-arch', category: 'accessory', visual: 'vessel',
+                name: 'آئورت و قوس آئورت (صعودی، قوس و نزولی)', colloquial: 'بزرگ‌ترین سرخرگ بدن', scientific: 'Aorta & Arcus Aortae',
+                location: 'از بطن چپ قلب خارج شده، به صورت قوس در سینه می‌چرخد و به صورت آئورت سینه‌ای و شکمی پایین می‌آید.',
+                func: 'توزیع خون سرشار از اکسیژن از قلب به تمام سر، گردن، اندام‌های فوقانی، تنه و اندام‌های تحتانی.',
+                details: 'از قوس آئورت شاخه‌های براکیوسفالیک، کاروتید مشترک چپ و ساب‌کلاوین چپ منشعب می‌شوند.'
+            },
+            {
+                id: 'vessel-carotid', category: 'accessory', visual: 'vessel',
+                name: 'سرخرگ کاروتید (داخلی و خارجی)', colloquial: 'شاهرگ گردن و مغز', scientific: 'Arteria Carotis Interna & Externa',
+                location: 'در دو طرف گردن در غلاف کاروتید، منشعب از کاروتید مشترک.',
+                func: 'کاروتید داخلی خون مغز و چشم را تأمین می‌کند؛ کاروتید خارجی خون صورت، زبان، تیروئید و پوست سر را می‌رساند.',
+                details: 'نبض کاروتید در شیار جانبی گردن به راحتی لمس می‌شود.'
+            },
+            {
+                id: 'vessel-coronary', category: 'accessory', visual: 'vessel',
+                name: 'سرخرگ‌های کرونری (چپ و راست)', colloquial: 'رگ‌های تغذیه‌کننده عضله قلب', scientific: 'Arteriae Coronariae Cordis',
+                location: 'در سطح بیرونی عضله قلب، منشعب از قاعده آئورت درست بالای دریچه آئورت.',
+                func: 'رساندن اکسیژن و مواد غذایی به خود عضله میوکارد برای حفظ پمپاژ پیوسته قلب.',
+                details: 'شامل شریان نزولی قدامی چپ (LAD)، سیرکومفلکس و کرونری راست (RCA) است.'
+            },
+            {
+                id: 'vessel-subclavian-axillary-brachial', category: 'accessory', visual: 'vessel',
+                name: 'سرخرگ‌های زیرترقوه‌ای، زیربغلی و بازویی', colloquial: 'شاخه‌های اصلی سرخرگی دست', scientific: 'Aa. Subclavia, Axillaris & Brachialis',
+                location: 'از زیر ترقوه تا زیر بغل و سطح داخلی بازو تا حفره آرنج.',
+                func: 'خون‌رسانی به شانه، بازو و ادامه یافتن در آرنج به سرخرگ‌های رادیال و اولنار برای ساعد و کف دست.',
+                details: 'سرخرگ بازویی در جلوی آرنج محل رایج شنیدن صدای نبض در فشارسنجی است.'
+            },
+            {
+                id: 'vessel-celiac-mesenteric', category: 'accessory', visual: 'vessel',
+                name: 'تنه سلیاک و سرخرگ‌های مزانتریک فوقانی و تحتانی', colloquial: 'سرخرگ‌های گوارشی، کبدی و طحالی', scientific: 'Truncus Celiacus & Aa. Mesentericae',
+                location: 'شاخه‌های قدامی آئورت شکمی در حفره شکم.',
+                func: 'تغذیه خونی معده، کبد، کیسه صفرا، طحال، لوزالمعده، روده باریک و روده بزرگ.',
+                details: 'تنه سلیاک به سرخرگ‌های معدی چپ، طحالی و کبدی مشترک تقسیم می‌شود.'
+            },
+            {
+                id: 'vessel-renal-iliac-femoral', category: 'accessory', visual: 'vessel',
+                name: 'سرخرگ‌های کلیوی، خاصره‌ای و رانی', colloquial: 'سرخرگ‌های کلیه، لگن و پا', scientific: 'Aa. Renales, Iliacae & Femoralis',
+                location: 'کلیوی‌ها به سمت کلیه‌ها؛ خاصره‌ای‌ها در لگن و رانی از کشاله ران تا زانو.',
+                func: 'خون‌رسانی کلیه‌ها برای تصفیه خون و تأمین خون لگن، ران، ساق و کف پا.',
+                details: 'سرخرگ رانی در کشاله ران سطحی است و نبض آن قابل لمس است.'
+            },
+            {
+                id: 'vessel-venae-cavae-portal', category: 'accessory', visual: 'vessel',
+                name: 'بزرگ‌سیاهرگ‌های زبرین، زیرین و سیاهرگ باب (پورتال)', colloquial: 'سیاهرگ‌های اصلی بازگشت خون و باب کبد', scientific: 'Venae Cavae & Vena Portae Hepatis',
+                location: 'بزرگ‌سیاهرگ‌ها در قفسه سینه و شکم به دهلیز راست؛ سیاهرگ باب در مسیر گوارش به کبد.',
+                func: 'بازگرداندن خون کم‌اکسیژن کل بدن به قلب و هدایت خون جذب‌شده از روده به کبد برای سم‌زدایی و تنظیم قند.',
+                details: 'سیاهرگ ژوگولار داخلی و ساب‌کلاوین در تشکیل بزرگ‌سیاهرگ زبرین نقش دارند.'
+            },
+            {
+                id: 'nerve-vagus-cn10', category: 'accessory', visual: 'neuron',
+                name: 'عصب واگ (عصب مغزی دهم - CN X)', colloquial: 'عصب سرگردان / تنظیم‌کننده قلب، ریه و گوارش', scientific: 'Nervus Vagus (CN X)',
+                location: 'از بصل‌النخاع خارج شده و در گردن، قفسه سینه و شکم تا کولون پیش می‌رود.',
+                func: 'مسیر اصلی پاراسمپاتیک برای کاهش ضربان قلب، تنظیم حرکات گوارش، ترشح اسید و آنزیم و عصب‌دهی حنجره.',
+                details: 'عصب حنجره‌ای راجعه شاخه‌ای مهم از عصب واگ در کنترل تارهای صوتی است.'
+            },
+            {
+                id: 'nerve-trigeminal-cn5', category: 'accessory', visual: 'neuron',
+                name: 'عصب سه‌قلو (عصب مغزی پنجم - CN V)', colloquial: 'عصب حسی اصلی صورت و حرکتی جویدن', scientific: 'Nervus Trigeminus (CN V)',
+                location: 'در پل مغزی با سه شاخه چشمی، فک بالایی و فک پایینی در صورت و فک.',
+                func: 'انتقال حس لامسه، درد و دما از پوست صورت، سینوس‌ها و دندان‌ها و عصب‌دهی حرکتی عضلات جونده.',
+                details: 'بزرگ‌ترین عصب مغزی از نظر قلمرو حسی در سر و صورت است.'
+            },
+            {
+                id: 'nerve-facial-cn7', category: 'accessory', visual: 'neuron',
+                name: 'عصب چهره‌ای (عصب مغزی هفتم - CN VII)', colloquial: 'عصب حالت‌های چهره و چشایی جلوی زبان', scientific: 'Nervus Facialis (CN VII)',
+                location: 'از پل مغزی و استخوان گیجگاهی عبور کرده و به صورت و غدد اشکی و بزاقی منشعب می‌شود.',
+                func: 'کنترل عضلات حالت چهره، انتقال چشایی دو سوم جلویی زبان و ترشح اشک و بزاق.',
+                details: 'دارای پنج شاخه انتهایی در صورت است.'
+            },
+            {
+                id: 'nerve-optic-vestibulocochlear', category: 'accessory', visual: 'neuron',
+                name: 'اعصاب بینایی (CN II) و دهلیزی-حلزونی (CN VIII)', colloquial: 'اعصاب بینایی و شنوایی و تعادل', scientific: 'Nervus Opticus & Nervus Vestibulocochlearis',
+                location: 'عصب بینایی از شبکیه چشم به کیاسمای نوری و مغز؛ عصب هشتم از گوش داخلی به ساقه مغز.',
+                func: 'انتقال پیام‌های بینایی به قشر پس‌سری و انتقال امواج شنوایی و تعادلی به مغز.',
+                details: 'در کیاسمای نوری بخشی از فیبرهای بینایی نیمه داخلی متقاطع می‌شوند.'
+            },
+            {
+                id: 'nerve-brachial-plexus', category: 'accessory', visual: 'neuron',
+                name: 'شبکه بازویی و اعصاب مدیان، اولنار و رادیال', colloquial: 'اعصاب اصلی شانه، بازو، ساعد و دست', scientific: 'Plexus Brachialis (Nn. Medianus, Ulnaris, Radialis)',
+                location: 'از ریشه‌های عصبی گردنی-سینه‌ای (C5–T1) در گردن و زیر بغل تا نوک انگشتان دست.',
+                func: 'عصب رادیال بازکننده‌ها را فعال می‌کند؛ عصب مدیان خم‌کننده‌ها و شست را کنترل می‌کند و عصب اولنار عضلات ظریف دست را عصب می‌دهد.',
+                details: 'آسیب یا فشردگی هر یک از این اعصاب الگوی حسی و حرکتی مشخصی در دست ایجاد می‌کند.'
+            },
+            {
+                id: 'nerve-sciatic-femoral-tibial', category: 'accessory', visual: 'neuron',
+                name: 'عصب سیاتیک، عصب رانی (فمورال) و اعصاب درشت‌نئی و نازک‌نئی', colloquial: 'عصاب اصلی لگن، ران، ساق و کف پا', scientific: 'Nervus Ischiadicus, Femoralis, Tibialis & Fibularis',
+                location: 'عصب سیاتیک از شبکه خاجی در عمق باسن به پشت ران و در زانو به عصب تیبیال و فیبولار مشترک تقسیم می‌شود.',
+                func: 'عصب رانی عضله چهارسر ران را فعال می‌کند؛ عصب سیاتیک و شاخه‌هایش حرکت و حس پشت ران، ساق و کف پا را تأمین می‌کنند.',
+                details: 'عصب سیاتیک ضخیم‌ترین و طولانی‌ترین عصب در بدن انسان است.'
+            },
+
+            // --- غدد درون‌ریز و برون‌ریز ---
+            {
+                id: 'gland-hypothalamus', category: 'glands', visual: 'gland',
+                name: 'هیپوتالاموس', colloquial: 'مرکز تنظیم هورمونی و دمایی مغز', scientific: 'Hypothalamus',
+                location: 'در بخش زیرین تالاموس و قاعده مغز، متصل به غده هیپوفیز.',
+                func: 'تنظیم دمای بدن، گرسنگی، تشنگی، چرخه خواب و کنترل ترشح هورمون‌های هیپوفیز با هورمون‌های آزادکننده و مهارکننده.',
+                details: 'پل ارتباطی کلیدی بین دستگاه عصبی مرکزی و دستگاه غدد درون‌ریز است.'
+            },
+            {
+                id: 'gland-pituitary', category: 'glands', visual: 'gland',
+                name: 'غده هیپوفیز (آدنوهیپوفیز و نوروهیپوفیز)', colloquial: 'رهبر غدد بدن', scientific: 'Hypophysis / Pituitary Gland',
+                location: 'در قاعده مغز، درون حفره زین ترکی استخوان شب‌پره‌ای و زیر هیپوتالاموس.',
+                func: 'ترشح هورمون رشد (GH)، پرولاکتین، TSH، ACTH، LH، FSH و ذخیره اکسی‌توسین و هورمون ضدادراری (ADH).',
+                details: 'دارای لوب قدامی (غددی) و لوب خلفی (عصبی) است.'
+            },
+            {
+                id: 'gland-thyroid', category: 'glands', visual: 'gland',
+                name: 'غده تیروئید', colloquial: 'غده پروانه‌ای گلو', scientific: 'Glandula Thyroidea / Thyroid Gland',
+                location: 'در بخش جلویی و پایینی گردن، زیر حنجره و جلوی نای.',
+                func: 'ترشح هورمون‌های T3 و T4 برای تنظیم سرعت سوخت‌وساز، دمای بدن و رشد و ترشح کلسی‌تونین.',
+                details: 'برای ساخت هورمون‌های خود نیازمند عنصر ید است.'
+            },
+            {
+                id: 'gland-parathyroid', category: 'glands', visual: 'gland',
+                name: 'غدد پاراتیروئید', colloquial: 'غدد تنظیم کلسیم', scientific: 'Glandulae Parathyroideae',
+                location: 'چهار غده کوچک چسبیده به سطح پشتی غده تیروئید در گردن.',
+                func: 'ترشح هورمون پاراتورمون (PTH) برای تنظیم دقیق سطح کلسیم و فسفر خون.',
+                details: 'در حفظ سلامت استخوان، انقباض عضلانی و هدایت عصبی نقش حیاتی دارد.'
+            },
+            {
+                id: 'gland-adrenal-cortex', category: 'glands', visual: 'gland',
+                name: 'قشر غده فوق کلیوی', colloquial: 'بخش بیرونی غده آدرنال', scientific: 'Cortex Glandulae Suprarenalis',
+                location: 'لایه بیرونی هر یک از دو غده فوق کلیوی در بالای کلیه‌ها.',
+                func: 'ترشح کورتیزول، آلدوسترون و آندروژن‌های ضعیف.',
+                details: 'از سه لایه گلومرولوزا، فاسیکولاتا و رتیکولاریس تشکیل شده است.'
+            },
+            {
+                id: 'gland-adrenal-medulla', category: 'glands', visual: 'gland',
+                name: 'مرکز غده فوق کلیوی', colloquial: 'بخش درونی غده آدرنال', scientific: 'Medulla Glandulae Suprarenalis',
+                location: 'هسته مرکزی هر غده فوق کلیوی در بالای کلیه‌ها.',
+                func: 'ترشح سریع آدرنالین (اپی‌نفرین) و نورآدرنالین در واکنش جنگ یا گریز.',
+                details: 'از نظر تکاملی و عملکردی با سیستم عصبی سمپاتیک مرتبط است.'
+            },
+            {
+                id: 'gland-pineal', category: 'glands', visual: 'gland',
+                name: 'غده اپی‌فیز', colloquial: 'غده صنوبری / تنظیم خواب', scientific: 'Glandula Pinealis / Pineal Gland',
+                location: 'در عمق مرکز مغز، بین دو نیمکره و پشت تالاموس.',
+                func: 'ترشح هورمون ملاتونین در پاسخ به تاریکی برای تنظیم ساعت زیستی و چرخه خواب و بیداری.',
+                details: 'نور محیطی شبانه ترشح ملاتونین از آن را مهار می‌کند.'
+            },
+            {
+                id: 'gland-thymus', category: 'glands', visual: 'gland',
+                name: 'غده تیموس', colloquial: 'غده آموزش ایمنی', scientific: 'Thymus',
+                location: 'در بخش بالایی قفسه سینه، پشت استخوان جناغ و جلوی قلب.',
+                func: 'بلوغ و آموزش لنفوسیت‌های T برای تشخیص عوامل بیماری‌زا از سلول‌های خودی.',
+                details: 'در کودکی و نوجوانی بزرگ‌تر و فعال‌تر است و پس از بلوغ به تدریج کوچک می‌شود.'
+            },
+            {
+                id: 'gland-pancreatic-islets', category: 'glands', visual: 'pancreas',
+                name: 'جزایر لانگرهانس لوزالمعده', colloquial: 'بخش هورمونی پانکراس', scientific: 'Insulae Pancreaticae',
+                location: 'پراکنده در بافت لوزالمعده در پشت معده.',
+                func: 'ترشح انسولین (کاهش قند خون) توسط سلول‌های بتا و گلوکاگون (افزایش قند خون) توسط سلول‌های آلفا.',
+                details: 'نقش محوری در تنظیم سطح گلوکز خون و پیشگیری از دیابت دارد.'
+            },
+            {
+                id: 'gland-gonads', category: 'glands', visual: 'gland',
+                name: 'غدد جنسی (تخمدان‌ها و بیضه‌ها)', colloquial: 'غدد تولیدکننده هورمون و گامت', scientific: 'Ovaria & Testes',
+                location: 'تخمدان‌ها در حفره لگن در دو طرف رحم؛ بیضه‌ها در کیسه بیضه خارج از حفره شکم.',
+                func: 'تولید سلول‌های جنسی (تخمک و اسپرم) و ترشح هورمون‌های استروژن، پروژسترون و تستوسترون.',
+                details: 'تعیین‌کننده صفات جنسی ثانویه و سلامت باروری هستند.'
+            },
+            {
+                id: 'gland-salivary', category: 'glands', visual: 'gland',
+                name: 'غدد بزاقی (بناگوشی، زیرآرواره‌ای، زیرزبانی)', colloquial: 'غدد ترشح‌کننده آب دهان', scientific: 'Glandulae Salivariae Majores',
+                location: 'در اطراف دهان و فک؛ بناگوشی جلوی گوش، زیرآرواره‌ای و زیرزبانی در کف دهان.',
+                func: 'ترشح بزاق حاوی آنزیم آمیلاز، لیزوزیم و موسین برای مرطوب کردن، هضم نشاسته و محافظت دهان.',
+                details: 'روزانه حدود ۱ تا ۱.۵ لیتر بزاق ترشح می‌شود.'
+            },
+            {
+                id: 'gland-sweat', category: 'glands', visual: 'skin',
+                name: 'غدد عرق (اکرین و آپوکرین)', colloquial: 'غدد عرق‌ساز پوست', scientific: 'Glandulae Sudoriferae',
+                location: 'در لایه درم و زیرپوست سراسر پوست بدن.',
+                func: 'ترشح عرق برای خنک کردن بدن از طریق تبخیر و دفع مقادیر جزئی آب و املاح.',
+                details: 'غدد اکرین در اکثر نقاط پوست فراوان‌اند و غدد آپوکرین عمدتاً در زیر بغل و کشاله ران قرار دارند.'
+            },
+            {
+                id: 'gland-sebaceous', category: 'glands', visual: 'skin',
+                name: 'غدد چربی (سباسه)', colloquial: 'غدد چرب‌کننده پوست و مو', scientific: 'Glandulae Sebaceae',
+                location: 'در لایه درم پوست، معمولاً متصل به فولیکول‌های مو.',
+                func: 'ترشح ماده چرب سبوم برای نرم نگه داشتن پوست و مو و کاهش تبخیر آب از سطح پوست.',
+                details: 'در پوست صورت، پیشانی و پوست سر به وفور یافت می‌شوند.'
+            },
+            {
+                id: 'gland-lacrimal', category: 'glands', visual: 'gland',
+                name: 'غدد اشکی', colloquial: 'غدد تولیدکننده اشک', scientific: 'Glandulae Lacrimales',
+                location: 'در بخش فوقانی و بیرونی هر کاسه چشم، زیر پلک بالا.',
+                func: 'تولید اشک برای مرطوب کردن، تغذیه سطح قرنیه و شست‌وشوی گردوغبار و میکروب‌ها از چشم.',
+                details: 'اشک از طریق مجاری اشکی به حفره بینی تخلیه می‌شود.'
+            },
+            {
+                id: 'gland-ceruminous', category: 'glands', visual: 'gland',
+                name: 'غدد ترشح‌کننده موم گوش (سرومینوس)', colloquial: 'غدد جرم‌ساز مجرای گوش', scientific: 'Glandulae Ceruminosae',
+                location: 'در دیواره پوستی مجرای شنوایی خارجی گوش.',
+                func: 'ترشح سرومن (جرم گوش) برای به دام انداختن گردوغبار، حشرات ریز و میکروب‌ها و چرب نگه داشتن مجرا.',
+                details: 'نوعی غده عرق تغییریافته در مجرای گوش است.'
+            },
+            {
+                id: 'gland-mammary', category: 'glands', visual: 'gland',
+                name: 'غدد پستانی', colloquial: 'غدد شیرده', scientific: 'Glandulae Mammariae',
+                location: 'در بافت پستانی روی عضله سینه‌ای بزرگ در قفسه سینه.',
+                func: 'ترشح شیر پس از زایمان تحت اثر هورمون‌های پرولاکتین و اکسی‌توسین برای تغذیه نوزاد.',
+                details: 'نوعی غده برون‌ریز تخصصی‌شده پوستی محسوب می‌شوند.'
+            },
+            {
+                id: 'gland-gastric-intestinal', category: 'glands', visual: 'stomach',
+                name: 'غدد معدی و روده‌ای', colloquial: 'غدد ترشح‌کننده شیره گوارش', scientific: 'Glandulae Gastricae et Intestinales',
+                location: 'در دیواره مخاطی معده و روده باریک و بزرگ.',
+                func: 'ترشح اسید معده، پپسینوژن، فاکتور داخلی، مخاط محافظ و آنزیم‌های گوارشی و هورمون‌های گوارشی.',
+                details: 'سلول‌های جداری معده اسید هیدروکلریک و فاکتور داخلی جذب ویتامین B12 را می‌سازند.'
+            },
+            {
+                id: 'gland-prostate', category: 'glands', visual: 'gland',
+                name: 'غده پروستات', colloquial: 'غده پروستات', scientific: 'Prostata',
+                location: 'در کف لگن مردان، درست در زیر مثانه و در اطراف بخش ابتدایی مجرای ادرار.',
+                func: 'ترشح بخشی از مایع منی که به تغذیه، تحرک و بقای اسپرم‌ها کمک می‌کند.',
+                details: 'اندازه طبیعی آن در جوانی به اندازه یک گردوی کوچک است.'
+            },
+
+            // --- اجزای سلولی، بافت‌ها و ساختارهای مولکولی ---
+            {
+                id: 'cell-membrane', category: 'cells', visual: 'cell',
+                name: 'غشای پلاسمایی', colloquial: 'پوسته و مرز هوشمند سلول', scientific: 'Membrana Plasmatica / Plasma Membrane',
+                location: 'لایه بیرونی احاطه‌کننده تمام سلول‌های بدن.',
+                func: 'حفاظت از سلول، کنترل انتخابی ورود و خروج مواد و یون‌ها و دریافت پیام‌های شیمیایی و هورمونی.',
+                details: 'از دولایه فسفولیپیدی، کلسترول، پروتئین‌های کانالی و ناقل و گلیکوپروتئین‌ها ساخته شده است.'
+            },
+            {
+                id: 'cell-cytoplasm', category: 'cells', visual: 'cell',
+                name: 'سیتوپلاسم و سیتوزول', colloquial: 'مایع و محیط درون سلول', scientific: 'Cytoplasma & Cytosol',
+                location: 'فضای بین غشای پلاسمایی و غشای هسته در درون سلول.',
+                func: 'محیط انجام بسیاری از واکنش‌های متابولیک پایه، گلیکولیز و نگهداری اندامک‌های سلولی.',
+                details: 'بخش مایع ژلاتینی آن سیتوزول نام دارد و عمدتاً از آب، یون‌ها، آنزیم‌ها و مولکول‌های زیستی تشکیل شده است.'
+            },
+            {
+                id: 'cell-nucleus', category: 'cells', visual: 'cell',
+                name: 'هسته سلول', colloquial: 'مرکز فرماندهی سلول', scientific: 'Nucleus',
+                location: 'درون سلول‌های یوکاریوتی (به‌جز گلبول قرمز بالغ که بی‌هسته است).',
+                func: 'نگهداری ژنوم (DNA)، کنترل رونویسی و بیان ژن‌ها، همانندسازی DNA و تنظیم تقسیم سلولی.',
+                details: 'توسط پوشش دوغشایی هسته با منافذ هسته‌ای احاطه شده است.'
+            },
+            {
+                id: 'cell-nuclear-pores', category: 'cells', visual: 'cell',
+                name: 'پوشش هسته و کمپلکس منافذ هسته‌ای', colloquial: 'دروازه‌های تبادل هسته و سیتوپلاسم', scientific: 'Involucrum Nucleare & Pori Nucleares',
+                location: 'در غشای دوگانه‌ای که هسته سلول را در بر می‌گیرد.',
+                func: 'تنظیم عبور انتخابی مولکول‌های RNA، پروتئین‌های تنظیمی و زیرواحدهای ریبوزومی بین هسته و سیتوپلاسم.',
+                details: 'از مجموعه‌های پروتئینی بسیار بزرگ و منظم به نام نوکلئوپورین تشکیل شده‌اند.'
+            },
+            {
+                id: 'cell-nucleolus', category: 'cells', visual: 'cell',
+                name: 'هستک', colloquial: 'مرکز ساخت ریبوزوم در هسته', scientific: 'Nucleolus',
+                location: 'درون هسته سلول، بدون غشای جداکننده.',
+                func: 'رونویسی RNA ریبوزومی (rRNA) و سرهم‌بندی زیرواحدهای ریبوزوم.',
+                details: 'در سلول‌هایی که پروتئین‌سازی فعالی دارند بزرگ‌تر و پررنگ‌تر است.'
+            },
+            {
+                id: 'cell-dna-chromatin', category: 'cells', visual: 'cell',
+                name: 'کروماتین و DNA', colloquial: 'ماده وراثتی و کد ژنتیکی', scientific: 'Chromatinum & DNA',
+                location: 'درون هسته سلول (و مقدار بسیار کمی در میتوکندری).',
+                func: 'ذخیره اطلاعات ژنتیکی لازم برای ساخت پروتئین‌ها و انتقال صفات وراثتی به نسل بعد.',
+                details: 'مولکول DNA به دور پروتئین‌های هیستون پیچیده و کروماتین را تشکیل می‌دهد.'
+            },
+            {
+                id: 'cell-mitochondria', category: 'cells', visual: 'mitochondria',
+                name: 'میتوکندری', colloquial: 'نیروگاه تولید انرژی سلول', scientific: 'Mitochondrion',
+                location: 'پراکنده در سیتوپلاسم سلول‌ها، به ویژه در قلب، عضلات، کبد و مغز.',
+                func: 'تولید انرژی سلولی به شکل ATP از طریق چرخه کربس و زنجیره انتقال الکترون و مشارکت در آپوپتوز.',
+                details: 'دارای غشای خارجی صاف، غشای داخلی چین‌خورده و DNA اختصاصی است.'
+            },
+            {
+                id: 'cell-rer', category: 'cells', visual: 'cell',
+                name: 'شبکه آندوپلاسمی زبر (RER)', colloquial: 'شبکه پروتئین‌ساز درون سلول', scientific: 'Reticulum Endoplasmaticum Rugosum',
+                location: 'در سیتوپلاسم مجاور هسته، پوشیده از ریبوزوم‌ها.',
+                func: 'ساخت، تاخوردگی و آغاز اصلاح پروتئین‌های ترشحی، غشایی و لیزوزومی.',
+                details: 'به دلیل وجود ریبوزوم‌های متصل به سطح آن در میکروسکوپ الکترونی زبر به نظر می‌رسد.'
+            },
+            {
+                id: 'cell-ser', category: 'cells', visual: 'cell',
+                name: 'شبکه آندوپلاسمی صاف (SER)', colloquial: 'شبکه چربی‌ساز و سم‌زدای سلول', scientific: 'Reticulum Endoplasmaticum Levigatum',
+                location: 'در سیتوپلاسم، فاقد ریبوزوم روی سطح غشا.',
+                func: 'سنتز فسفولیپیدها و هورمون‌های استروئیدی، سم‌زدایی داروها و ذخیره یون کلسیم.',
+                details: 'در سلول‌های کبدی و غدد سازنده هورمون‌های استروئیدی بسیار توسعه‌یافته است.'
+            },
+            {
+                id: 'cell-golgi', category: 'cells', visual: 'cell',
+                name: 'دستگاه گلژی', colloquial: 'مرکز بسته‌بندی و ارسال سلول', scientific: 'Complexus Golgensis / Golgi Apparatus',
+                location: 'در سیتوپلاسم، معمولاً نزدیک هسته و شبکه آندوپلاسمی.',
+                func: 'اصلاح نهایی، مرتب‌سازی، بسته‌بندی پروتئین‌ها و چربی‌ها در وزیکول‌ها و ارسال به مقصد.',
+                details: 'از کیسه‌های غشایی پهن و روی‌هم‌قرارگرفته تشکیل شده است.'
+            },
+            {
+                id: 'cell-lysosome', category: 'cells', visual: 'cell',
+                name: 'لیزوزوم', colloquial: 'مرکز بازیافت و هضم درون‌سلولی', scientific: 'Lysosoma / Lysosome',
+                location: 'در سیتوپلاسم سلول‌های جانوری.',
+                func: 'تجزیه مواد زائد، باکتری‌های بلعیده‌شده و اندامک‌های فرسوده با کمک آنزیم‌های هیدرولازی اسیدی.',
+                details: 'در سلول‌های بیگانه‌خوار ایمنی مانند ماکروفاژها بسیار فراوان است.'
+            },
+            {
+                id: 'cell-peroxisome', category: 'cells', visual: 'cell',
+                name: 'پراکسی‌زوم', colloquial: 'اندامک اکسیدکننده و سم‌زدای سلول', scientific: 'Peroxisoma / Peroxisome',
+                location: 'در سیتوپلاسم بسیاری از سلول‌ها، به ویژه در کبد و کلیه.',
+                func: 'تجزیه اسیدهای چرب با زنجیره بسیار بلند و خنثی‌سازی پراکسید هیدروژن و ترکیبات سمی.',
+                details: 'حاوی آنزیم کاتالاز برای تجزیه ایمن پراکسید هیدروژن به آب و اکسیژن است.'
+            },
+            {
+                id: 'cell-proteasome', category: 'cells', visual: 'cell',
+                name: 'پروتئازوم', colloquial: 'بازیافت‌کننده پروتئین‌های آسیب‌دیده', scientific: 'Proteasoma / Proteasome',
+                location: 'در سیتوزول و هسته سلول‌های یوکاریوتی.',
+                func: 'تخریب کنترل‌شده پروتئین‌های نشان‌دارشده با یوبیکیتین برای حفظ کیفیت پروتئین‌ها و تنظیم چرخه سلولی.',
+                details: 'پروتئین‌ها را به پپتیدهای کوتاه تجزیه می‌کند تا قابل بازیافت باشند.'
+            },
+            {
+                id: 'cell-ribosome', category: 'cells', visual: 'cell',
+                name: 'ریبوزوم', colloquial: 'کارخانه پروتئین‌سازی سلول', scientific: 'Ribosoma / Ribosome',
+                location: 'آزاد در سیتوزول یا متصل به شبکه آندوپلاسمی زبر.',
+                func: 'خواندن توالی mRNA و پیوند زدن آمینواسیدها برای ساخت زنجیره پلی‌پپتیدی (پروتئین).',
+                details: 'از دو زیرواحد بزرگ و کوچک ساخته شده است.'
+            },
+            {
+                id: 'cell-centrosome', category: 'cells', visual: 'cell',
+                name: 'سانتروزوم و سانتریول‌ها', colloquial: 'سازمان‌دهنده تقسیم سلولی', scientific: 'Centrosoma & Centrioli',
+                location: 'در سیتوپلاسم سلول‌های جانوری، نزدیک هسته.',
+                func: 'سازماندهی میکروتوبول‌ها و تشکیل دوک تقسیم برای جداسازی منظم کروموزوم‌ها هنگام تقسیم سلول.',
+                details: 'هر سانتریول از نه سه‌تایی میکروتوبول استوانه‌ای تشکیل شده است.'
+            },
+            {
+                id: 'cell-cytoskeleton', category: 'cells', visual: 'cell',
+                name: 'اسکلت سلولی (میکروتوبول، اکتین، فیلامنت میانی)', colloquial: 'داربست و ریل‌های حرکتی درون سلول', scientific: 'Cytoskeleton',
+                location: 'در سرتاسر سیتوپلاسم سلول.',
+                func: 'حفظ شکل سلول، جابه‌جایی وزیکول‌ها و اندامک‌ها، انقباض عضلانی و حرکت کروموزوم‌ها.',
+                details: 'شامل میکروتوبول‌ها، رشته‌های اکتین و فیلامنت‌های حدواسط است.'
+            },
+            {
+                id: 'cell-junctions', category: 'cells', visual: 'cell',
+                name: 'اتصالات بین‌سلولی (محکم، چسبنده، دسموزوم، شکاف‌دار)', colloquial: 'پیوندهای اتصال سلول‌ها به هم', scientific: 'Junctiones Cellulares',
+                location: 'در غشای سلول‌های مجاور، به‌ویژه در بافت پوششی، عضله قلبی و عصبی.',
+                func: 'ایجاد مانع نفوذناپذیر، اتصال مکانیکی مقاوم و تبادل مستقیم یون و پیام.',
+                details: 'اتصالات شکاف‌دار امکان عبور سریع جریان الکتریکی بین سلول‌های عضله قلب را فراهم می‌کنند.'
+            },
+            {
+                id: 'cell-cilia-flagella', category: 'cells', visual: 'cell',
+                name: 'مژک‌ها و تاژک‌ها', colloquial: 'زوائد حرکتی سطح سلول', scientific: 'Cilia & Flagella',
+                location: 'بر سطح برخی سلول‌ها (مانند مژک‌های مجاری تنفسی و لوله رحم و تاژک اسپرم).',
+                func: 'ایجاد جریان مایع یا مخاط در سطح بافت‌ها و ایجاد حرکت شناوری در سلول.',
+                details: 'ساختار مرکزی آن‌ها آرایش ۹+۲ میکروتوبولی دارد.'
+            },
+            {
+                id: 'mol-atp-nadph', category: 'cells', visual: 'molecule',
+                name: 'آدنوزین تری‌فسفات (ATP) و کوآنزیم‌ها (NADH/NADPH)', colloquial: 'ارز انرژی سلول و ناقل الکترون', scientific: 'Adenosine Triphosphate (ATP)',
+                location: 'در سیتوزول، میتوکندری و سراسر سلول‌های زنده.',
+                func: 'تأمین انرژی فوری برای انقباض عضلانی، انتقال فعال، ساخت پروتئین و واکنش‌های بیوشیمیایی.',
+                details: 'شکستن پیوند فسفات پرانرژی ATP انرژی لازم برای کار سلولی را آزاد می‌کند.'
+            },
+            {
+                id: 'mol-mrna-trna-rrna', category: 'cells', visual: 'molecule',
+                name: 'انواع RNA (mRNA، tRNA و rRNA)', colloquial: 'پیام‌رسان‌ها و ناقل‌های کد ژنتیکی', scientific: 'Ribonucleic Acid (RNA)',
+                location: 'در هسته و سیتوپلاسم سلول طی رونویسی و ترجمه.',
+                func: 'mRNA پیام ژنتیکی را از DNA می‌آورد، tRNA آمینواسیدها را حمل می‌کند و rRNA ساختار ریبوزوم را می‌سازد.',
+                details: 'همراه با microRNA و lncRNA در تنظیم بیان ژن‌ها نیز نقش دارند.'
+            },
+            {
+                id: 'mol-proteins-enzymes', category: 'cells', visual: 'molecule',
+                name: 'پروتئین‌ها و آنزیم‌ها', colloquial: 'ماشین‌های مولکولی و تسریع‌کننده‌های زیستی', scientific: 'Proteina & Enzyma',
+                location: 'در غشاها، سیتوپلاسم، اندامک‌ها، خون و ماتریکس خارج‌سلولی.',
+                func: 'کاتالیز واکنش‌های شیمیایی، انتقال اکسیژن، ایمنی و استحکام.',
+                details: 'از زنجیره‌های تاخورده ۲۰ نوع آمینواسید استاندارد تشکیل شده‌اند.'
+            },
+            {
+                id: 'mol-lipids-steroids-glycogen', category: 'cells', visual: 'molecule',
+                name: 'لیپیدها، کلسترول و گلیکوژن', colloquial: 'ذخایر انرژی، ساختار غشا و قند ذخیره‌ای', scientific: 'Lipida, Cholesterolum & Glycogenum',
+                location: 'در غشای سلول‌ها، بافت چربی، کبد و عضلات اسکلتی.',
+                func: 'ذخیره پرچگالی انرژی، سیالیت غشا و پیش‌ساز هورمون‌های استروئیدی.',
+                details: 'گلیکوژن زنجیره منشعب گلوکز است که در کبد و عضلات ذخیره می‌شود.'
+            },
+            {
+                id: 'mol-ecm-collagen-elastin', category: 'cells', visual: 'molecule',
+                name: 'ماتریکس خارج‌سلولی، کلاژن و الاستین', colloquial: 'داربست پروتئینی بیرونی سلول‌ها', scientific: 'Matrix Extracellalaris, Collagenum & Elastinum',
+                location: 'در فضای بین‌سلولی بافت‌های همبند، پوست، استخوان، غضروف و دیواره رگ‌ها.',
+                func: 'ایجاد استحکام کششی، خاصیت کشسانی و تنظیم ارتباط و مهاجرت سلول‌ها.',
+                details: 'کلاژن فراوان‌ترین پروتئین در بدن پستانداران است.'
+            },
+            {
+                id: 'tissue-epithelial', category: 'cells', visual: 'skin',
+                name: 'بافت پوششی (اپی‌تلیال)', colloquial: 'بافت روکش و پوشش سطوح بدن', scientific: 'Textus Epithelialis / Epithelial Tissue',
+                location: 'پوست سطحی، دیواره داخلی لوله گوارش، رگ‌ها، مجاری تنفسی و غدد.',
+                func: 'پوشش و حفاظت، جذب مواد مغذی، ترشح آنزیم و مخاط و تبادل گازی.',
+                details: 'سلول‌های آن به هم فشرده و بر روی غشای پایه قرار دارند.'
+            },
+            {
+                id: 'tissue-connective', category: 'cells', visual: 'bone',
+                name: 'بافت همبند (پیوندی)', colloquial: 'بافت نگهدارنده، استخوان، چربی و خون', scientific: 'Textus Connectivus / Connective Tissue',
+                location: 'در سراسر بدن؛ زیر پوست، اطراف اندام‌ها، تاندون‌ها، رباط‌ها، غضروف، استخوان، چربی و خون.',
+                func: 'اتصال و پشتیبانی ساختارها، ذخیره انرژی، انتقال مواد و استحکام و دفاع.',
+                details: 'دارای سلول‌های پراکنده در ماده زمینه‌ای فراوان و رشته‌های کلاژن و الاستین است.'
+            },
+            {
+                id: 'tissue-muscular', category: 'cells', visual: 'muscle',
+                name: 'بافت عضلانی (اسکلتی، قلبی، صاف)', colloquial: 'بافت انقباض‌دهنده بدن', scientific: 'Textus Muscularis / Muscle Tissue',
+                location: 'متصل به اسکلت، در دیواره قلب و در دیواره اندام‌های داخلی و رگ‌ها.',
+                func: 'تولید نیرو و انقباض برای حرکت بدن، پمپاژ خون و حرکت محتویات اندام‌های توخالی.',
+                details: 'دارای پروتئین‌های انقباضی اکتین و میوزین است.'
+            },
+            {
+                id: 'tissue-nervous', category: 'cells', visual: 'neuron',
+                name: 'بافت عصبی (نورون‌ها و نوروگلیا)', colloquial: 'بافت پیام‌رسان و پشتیبان اعصاب', scientific: 'Textus Nervosus / Nervous Tissue',
+                location: 'مغز، نخاع و اعصاب محیطی در سراسر بدن.',
+                func: 'دریافت، پردازش و انتقال سریع اطلاعات عصبی و تغذیه، عایق‌بندی و حمایت از نورون‌ها.',
+                details: 'شامل نورون‌ها و سلول‌های پشتیبان گلیا است.'
+            }
+        ];
+
+        /* ==========================================================================
+           مولدهای تکمیل‌کننده ۲۰۶ استخوان و عضلات اسکلتی سراسر بدن
+           ========================================================================== */
+        function buildComplete206Bones(existingIds) {
+            const extraBones = [];
+            const addBone = (id, name, colloquial, scientific, visual, location, func, details) => {
+                if (!existingIds.has(id)) {
+                    existingIds.add(id);
+                    extraBones.push({
+                        id, category: 'bones', visual, name, colloquial, scientific,
+                        location, func, details
+                    });
+                }
+            };
+
+            for (let i = 1; i <= 12; i++) {
+                addBone(
+                    `bone-t${i}`,
+                    `مهره سینه‌ای شماره ${i} (T${i})`,
+                    `مهره پشتی ${i} قفسه سینه`,
+                    `Vertebra Thoracica ${i} (T${i})`,
+                    'spine',
+                    `بخش سینه‌ای ستون فقرات در پشت قفسه سینه (سطح مهره‌ای ${i}).`,
+                    `مفصل شدن با دنده شماره ${i}، حفاظت از نخاع سینه‌ای و ایجاد ثبات قفسه سینه.`,
+                    `مهره سینه‌ای ${i} از ستون فقرات محوری در حفظ ساختار قفسه سینه نقش دارد.`
+                );
+            }
+
+            for (let i = 1; i <= 5; i++) {
+                addBone(
+                    `bone-l${i}`,
+                    `مهره کمری شماره ${i} (L${i})`,
+                    `مهره کمر ${i}`,
+                    `Vertebra Lumbalis ${i} (L${i})`,
+                    'spine',
+                    `بخش کمری ستون فقرات در ناحیه کمر (مهره ${i}).`,
+                    `تحمل وزن بالاتنه، امکان خم و راست شدن کمر و محافظت از ریشه‌های عصبی کمری.`,
+                    `مهره‌های کمری دارای تنه بزرگ و ضخیم برای تحمل بارهای مکانیکی بالا هستند.`
+                );
+            }
+
+            const ribKind = (n) => n <= 7 ? 'دنده حقیقی' : (n <= 10 ? 'دنده کاذب' : 'دنده شناور');
+            for (const side of ['l', 'r']) {
+                const sideFa = side === 'l' ? 'چپ' : 'راست';
+                const sideLat = side === 'l' ? 'Sinistra' : 'Dextra';
+                for (let n = 1; n <= 12; n++) {
+                    const kindFa = ribKind(n);
+                    addBone(
+                        `bone-rib-${side}-${n}`,
+                        `دنده شماره ${n} ${sideFa} (${kindFa})`,
+                        `دنده ${n} ${sideFa} قفسه سینه`,
+                        `Costa ${n} ${sideLat}`,
+                        'ribcage',
+                        `دیواره ${sideFa} قفسه سینه، متصل به مهره سینه‌ای ${n} در عقب.`,
+                        `محافظت از اندام‌های سینه‌ای و فوقانی شکم و کمک به حرکت تنفسی قفسه سینه.`,
+                        `دنده شماره ${n} در سمت ${sideFa} جزو گروه ${kindFa}‌ها طبقه‌بندی می‌شود.`
+                    );
+                }
+            }
+
+            const fingerNames = ['شست', 'اشاره', 'میانی', 'حلقه', 'کوچک'];
+            for (const side of ['l', 'r']) {
+                const sideFa = side === 'l' ? 'چپ' : 'راست';
+                const sideLat = side === 'l' ? 'Sinistrum' : 'Dextrum';
+                const roman = ['I', 'II', 'III', 'IV', 'V'];
+                for (let i = 0; i < 5; i++) {
+                    addBone(
+                        `bone-mc-${side}-${i + 1}`,
+                        `استخوان کف‌دستی ${i + 1} (${fingerNames[i]}) دست ${sideFa}`,
+                        `استخوان کف دست ${fingerNames[i]} ${sideFa}`,
+                        `Os Metacarpi ${roman[i]} ${sideLat}`,
+                        'bone',
+                        `کف دست ${sideFa}، بین ردیف دیستال مچ و بند اول انگشت ${fingerNames[i]}.`,
+                        `ایجاد ساختار کف دست ${sideFa} و انتقال نیرو بین انگشت ${fingerNames[i]} و مچ دست.`,
+                        `استخوان کف‌دستی شماره ${i + 1} از ۵ استخوان بلند کف دست ${sideFa} است.`
+                    );
+                }
+            }
+
+            for (const side of ['l', 'r']) {
+                const sideFa = side === 'l' ? 'چپ' : 'راست';
+                const sideLat = side === 'l' ? 'Sinistrae' : 'Dextrae';
+                for (let i = 0; i < 5; i++) {
+                    const fName = fingerNames[i];
+                    const phalanxCount = i === 0 ? 2 : 3;
+                    const levels = i === 0
+                        ? ['پروگزیمال (پایه)', 'دیستال (نوک)']
+                        : ['پروگزیمال (پایه)', 'میانی', 'دیستال (نوک)'];
+                    for (let p = 0; p < phalanxCount; p++) {
+                        addBone(
+                            `bone-ph-hand-${side}-${i + 1}-${p + 1}`,
+                            `بند ${levels[p]} انگشت ${fName} دست ${sideFa}`,
+                            `بند انگشت ${fName} ${sideFa}`,
+                            `Phalanx ${p + 1} Digiti ${fName} Manus ${sideLat}`,
+                            'bone',
+                            `انگشت ${fName} در دست ${sideFa}.`,
+                            `فراهم کردن خم و راست شدن دقیق انگشت ${fName} و انجام حرکات ظریف دست.`,
+                            `این بند جزو ۲۸ بند انگشتان دست در اسکلت انسان است.`
+                        );
+                    }
+                }
+            }
+
+            const toeNames = ['شست پا (هالوکس)', 'انگشت دوم پا', 'انگشت سوم پا', 'انگشت چهارم پا', 'انگشت کوچک پا'];
+            for (const side of ['l', 'r']) {
+                const sideFa = side === 'l' ? 'چپ' : 'راست';
+                const sideLat = side === 'l' ? 'Sinistrum' : 'Dextrum';
+                const roman = ['I', 'II', 'III', 'IV', 'V'];
+                for (let i = 0; i < 5; i++) {
+                    addBone(
+                        `bone-mt-${side}-${i + 1}`,
+                        `استخوان کف‌پایی ${i + 1} (${toeNames[i]}) پای ${sideFa}`,
+                        `استخوان کف پای ${toeNames[i]} ${sideFa}`,
+                        `Os Metatarsi ${roman[i]} ${sideLat}`,
+                        'bone',
+                        `کف پای ${sideFa}، بین استخوان‌های میخی/مکعبی و بند اول انگشت ${toeNames[i]}.`,
+                        `حمایت از قوس کف پای ${sideFa}، تحمل وزن و انتقال نیروی رانش به انگشتان پا.`,
+                        `استخوان کف‌پایی اول ضخیم‌تر است و نقش عمده‌ای در تحمل وزن دارد.`
+                    );
+                }
+            }
+
+            for (const side of ['l', 'r']) {
+                const sideFa = side === 'l' ? 'چپ' : 'راست';
+                const sideLat = side === 'l' ? 'Sinistrae' : 'Dextrae';
+                for (let i = 0; i < 5; i++) {
+                    const tName = toeNames[i];
+                    const phalanxCount = i === 0 ? 2 : 3;
+                    const levels = i === 0
+                        ? ['پروگزیمال (پایه)', 'دیستال (نوک)']
+                        : ['پروگزیمال (پایه)', 'میانی', 'دیستال (نوک)'];
+                    for (let p = 0; p < phalanxCount; p++) {
+                        addBone(
+                            `bone-ph-foot-${side}-${i + 1}-${p + 1}`,
+                            `بند ${levels[p]} ${tName} پای ${sideFa}`,
+                            `بند انگشت پای ${sideFa} (${tName})`,
+                            `Phalanx ${p + 1} Digiti Pedis ${sideLat}`,
+                            'bone',
+                            `انگشت پای ${sideFa} (${tName}).`,
+                            `کمک به تعادل، تطابق کف پا با ناهمواری سطح و رانش نهایی هنگام راه رفتن یا دویدن.`,
+                            `این بند جزو ۲۸ بند انگشتان پا در اسکلت انسان است.`
+                        );
+                    }
+                }
+            }
+
+            return extraBones;
+        }
+
+        function buildExpandedSkeletalMuscles(existingIds) {
+            const extraMuscles = [];
+            const addMuscle = (id, name, colloquial, scientific, location, func, details) => {
+                if (!existingIds.has(id)) {
+                    existingIds.add(id);
+                    extraMuscles.push({
+                        id, category: 'muscles', visual: 'muscle',
+                        name, colloquial, scientific, location, func, details
+                    });
+                }
+            };
+
+            const headMuscles = [
+                ['occipitalis', 'عضله پس‌سری (اکسیپیتال)', 'ماهیچه پشت سر', 'Musculus Occipitalis', 'پشت سر روی استخوان پس‌سری', 'کشیدن پوست سر به عقب و کمک به حرکت عضله پیشانی', 'بخش خلفی عضله پس‌سری-پیشانی است.'],
+                ['levator-labii-sup', 'عضله بالابرنده لب بالا', 'ماهیچه بالا برنده لب بالا', 'Musculus Levator Labii Superioris', 'زیر حفره چشم تا لب بالا', 'بالا بردن لب بالا و گشاد کردن سوراخ بینی', 'در حالت اخم یا ناراحتی فعال می‌شود.'],
+                ['risorius', 'عضله خنده (ریزوریوس)', 'ماهیچه کشنده گوشه لب به بیرون', 'Musculus Risorius', 'روی غده بناگوشی تا گوشه دهان', 'کشیدن گوشه لب‌ها به سمت بیرون و عقب', 'در لبخند و پوزخند نقش دارد.'],
+                ['depressor-anguli-oris', 'عضله پایین‌برنده گوشه دهان', 'ماهیچه پایین کشنده گوشه لب', 'Musculus Depressor Anguli Oris', 'پایین فک تا گوشه دهان', 'کشیدن گوشه دهان به پایین در غم و ناراحتی', 'در بیان حالت‌های منفی چهره مؤثر است.'],
+                ['depressor-labii-inf', 'عضله پایین‌برنده لب پایین', 'ماهیچه پایین برنده لب پایین', 'Musculus Depressor Labii Inferioris', 'پایین فک تا لب پایین', 'کشیدن لب پایین به پایین و کمی به بیرون', 'در جویدن و بیان حالت‌ها دخیل است.'],
+                ['mentalis', 'عضله چانه‌ای (منتالیس)', 'ماهیچه برجستگی چانه', 'Musculus Mentalis', 'پوست چانه در جلوی فک پایین', 'بالا بردن پوست چانه و جلو آوردن لب پایین', 'ایجاد چروک چانه هنگام ناراحتی یا تردید.'],
+                ['nasalis', 'عضله بینی (نازالئیس)', 'ماهیچه پره‌های بینی', 'Musculus Nasalis', 'پشت و کناره بینی', 'گشاد کردن یا جمع کردن پره‌های بینی هنگام تنفس', 'دارای بخش عرضی و بالی است.'],
+                ['procerus', 'عضله هرمی بینی (پروسروس)', 'ماهیچه پل بینی', 'Musculus Procerus', 'بین ابروها تا پوست ریشه بینی', 'کشیدن گوشه داخلی ابرو به پایین و ایجاد چروک افقی پل بینی', 'در برابر نور شدید یا اخم منقبض می‌شود.'],
+                ['levator-palpebrae', 'عضله بالابرنده پلک بالا', 'ماهیچه بازکننده پلک بالا', 'Musculus Levator Palpebrae Superioris', 'در سقف حفره چشم تا پلک بالا', 'بالا بردن پلک بالا و باز نگه داشتن چشم', 'توسط عصب حرکتی چشم (CN III) عصب‌دهی می‌شود.'],
+                ['superior-rectus', 'عضله راست بالایی چشم', 'ماهیچه چرخاننده چشم به بالا', 'Musculus Rectus Superior', 'در حفره چشم متصل به بالای کره چشم', 'چرخش کره چشم به بالا و کمی به داخل', 'یکی از ۶ عضله بیرونی حرکت‌دهنده چشم است.'],
+                ['inferior-rectus', 'عضله راست پایینی چشم', 'ماهیچه چرخاننده چشم به پایین', 'Musculus Rectus Inferior', 'در حفره چشم متصل به پایین کره چشم', 'چرخش کره چشم به پایین و کمی به داخل', 'در نگاه کردن به پایین فعال می‌شود.'],
+                ['medial-rectus', 'عضله راست داخلی چشم', 'ماهیچه چرخاننده چشم به داخل', 'Musculus Rectus Medialis', 'سمت داخلی کره چشم در کاسه چشم', 'چرخش کره چشم به سمت داخل (نزدیک به بینی)', 'در همگرایی چشم‌ها برای دیدن اشیای نزدیک نقش دارد.'],
+                ['lateral-rectus', 'عضله راست بیرونی چشم', 'ماهیچه چرخاننده چشم به بیرون', 'Musculus Rectus Lateralis', 'سمت بیرونی کره چشم در کاسه چشم', 'چرخش کره چشم به سمت بیرون', 'توسط عصب ابدوسنس (CN VI) عصب‌دهی می‌شود.'],
+                ['superior-oblique', 'عضله مایل بالایی چشم', 'ماهیچه مایل فوقانی چشم', 'Musculus Obliquus Superior', 'حفره چشم از طریق قرقره تروکلئا تا بالای چشم', 'چرخش چشم به پایین و بیرون و چرخش محوری', 'توسط عصب تروکلئار (CN IV) عصب‌دهی می‌شود.'],
+                ['inferior-oblique', 'عضله مایل پایینی چشم', 'ماهیچه مایل تحتانی چشم', 'Musculus Obliquus Inferior', 'کف قدامی حفره چشم تا بخش خارجی چشم', 'چرخش چشم به بالا و بیرون و چرخش محوری', 'تنها عضله بیرونی چشم که از جلوی کاسه چشم منشأ می‌گیرد.'],
+                ['digastric', 'عضله دوشکمه‌ای (دیگاستریک)', 'ماهیچه زیرفکی بازکننده فک', 'Musculus Digastricus', 'زیر فک پایین و استخوان لامی', 'بالا بردن استخوان لامی و کمک به باز کردن فک پایین هنگام بلع', 'دارای شکم قدامی و خلفی است.'],
+                ['mylohyoid', 'عضله ضربی-لامی (میلوهیوئید)', 'ماهیچه کف دهان', 'Musculus Mylohyoideus', 'در کف حفره دهان از فک پایین تا استخوان لامی', 'تشکیل دیافراگم کف دهان و بالا بردن زبان و لامی هنگام بلع', 'پایه عضلانی کف دهان را می‌سازد.'],
+                ['geniohyoid', 'عضله چانه‌ای-لامی', 'ماهیچه زیرزبانی کشنده لامی', 'Musculus Geniohyoideus', 'در کف دهان از چانه تا استخوان لامی', 'کشیدن استخوان لامی به جلو و بالا و کمک به بلع', 'بالای عضله میلوهیوئید قرار دارد.'],
+                ['stylohyoid', 'عضله نیزه‌ای-لامی', 'ماهیچه بالایی لامی', 'Musculus Stylohyoideus', 'از زائده نیزه‌ای گیجگاهی تا استخوان لامی', 'کشیدن استخوان لامی به بالا و عقب', 'در هماهنگی بلع نقش دارد.'],
+                ['genioglossus', 'عضله چانه‌ای-زبانی', 'ماهیچه اصلی بیرون‌آورنده زبان', 'Musculus Genioglossus', 'از سطح داخلی چانه تا بدنه زبان', 'بیرون آوردن زبان، صاف کردن و کشیدن آن به پایین', 'بخش عمده عضله بیرونی زبان را تشکیل می‌دهد.'],
+                ['hyoglossus', 'عضله لامی-زبانی', 'ماهیچه پایین‌برنده کنار زبان', 'Musculus Hyoglossus', 'از استخوان لامی تا کنار زبان', 'کشیدن کناره‌های زبان به پایین و عقب', 'در شکل‌دهی زبان هنگام تکلم و بلع نقش دارد.'],
+                ['styloglossus', 'عضله نیزه‌ای-زبانی', 'ماهیچه بالا و عقب‌برنده زبان', 'Musculus Styloglossus', 'از زائده نیزه‌ای تا کنار زبان', 'کشیدن زبان به بالا و عقب', 'در شروع بلع و تکلم فعال است.']
+            ];
+
+            for (const side of ['l', 'r']) {
+                const sideFa = side === 'l' ? 'چپ' : 'راست';
+                const sideLat = side === 'l' ? 'Sinister' : 'Dexter';
+                for (const [slug, faName, colName, sciName, loc, fn, det] of headMuscles) {
+                    addMuscle(
+                        `mus-${slug}-${side}`,
+                        `${faName} ${sideFa}`,
+                        `${colName} ${sideFa}`,
+                        `${sciName} ${sideLat}`,
+                        `${loc} (${sideFa}).`,
+                        `${fn} در سمت ${sideFa}.`,
+                        det
+                    );
+                }
+            }
+
+            const trunkMuscles = [
+                ['subclavius', 'عضله زیرترقوه‌ای (ساب‌کلاویوس)', 'ماهیچه زیر استخوان ترقوه', 'Musculus Subclavius', 'بین دنده اول و سطح زیرین ترقوه', 'کشیدن ترقوه به پایین و جلو و پایداری مفصل جناغی-ترقوه‌ای', 'عضله کوچک افقی زیر ترقوه است.'],
+                ['levator-scapulae', 'عضله بالابرنده کتف', 'ماهیچه بالا برنده شانه و کتف', 'Musculus Levator Scapulae', 'از مهره‌های گردنی C1–C4 تا زاویه بالایی کتف', 'بالا بردن استخوان کتف و چرخش پایین‌سوی آن؛ خم کردن گردن', 'در خشکی و درد بالای کتف و گردن زیاد درگیر می‌شود.'],
+                ['serratus-post-sup', 'عضله دندانه‌ای پسین بالایی', 'ماهیچه کمکی دم در بالای پشت', 'Musculus Serratus Posterior Superior', 'از مهره‌های گردنی/سینه‌ای تا دنده‌های ۲ تا ۵', 'بالا کشیدن دنده‌های بالایی برای کمک به دم عمیق', 'زیر عضلات رومبوئید قرار دارد.'],
+                ['serratus-post-inf', 'عضله دندانه‌ای پسین پایینی', 'ماهیچه کمکی بازدم در پایین پشت', 'Musculus Serratus Posterior Inferior', 'از مهره‌های سینه‌ای/کمری تا دنده‌های ۹ تا ۱۲', 'کشیدن دنده‌های پایینی به پایین و خارج و تثبیت آن‌ها', 'در انتهای قفسه سینه و بالای کمر قرار دارد.'],
+                ['iliocostalis', 'عضله خاصره‌ای-دنده‌ای (ایلیوکوستالیس)', 'ستون بیرونی عضلات صاف‌کننده ستون فقرات', 'Musculus Iliocostalis', 'ستون جانبی پشت از لگن و دنده‌ها تا گردن', 'صاف نگه داشتن و باز کردن ستون فقرات و خم شدن جانبی', 'شامل بخش‌های کمری، سینه‌ای و گردنی است.'],
+                ['longissimus', 'عضله دراز پشت (لانژیسیموس)', 'ستون میانی عضلات طولی پشت', 'Musculus Longissimus', 'ستون میانی پشت از خاجی تا جمجمه', 'باز کردن ستون فقرات، خم کردن جانبی و چرخش سر', 'طولانی‌ترین بخش گروه راست‌کننده ستون فقرات است.'],
+                ['spinalis', 'عضله خاری (اسپاینالیس)', 'ستون داخلی عضلات طولی پشت', 'Musculus Spinalis', 'نزدیک زوائد خاری مهره‌ها در پشت و گردن', 'کمک به راست نگه داشتن و باز کردن ستون فقرات', 'داخلی‌ترین بخش گروه ارکتور اسپاینا است.'],
+                ['transversospinalis', 'عضلات عرضی-خاری (مولتیفیدوس و روتاتورها)', 'عضلات عمقی تثبیت‌کننده مهره‌ها', 'Musculi Transversospinales', 'در عمق بین زوائد عرضی و خاری مهره‌ها', 'پایداری دقیق بین‌مهره‌ای، چرخش و باز کردن ستون فقرات', 'نقش کلیدی در ثبات ستون فقرات هنگام حرکت دارند.'],
+                ['psoas-major', 'عضله سوئز بزرگ (پسواس ماژور)', 'ماهیچه عمقی خم‌کننده ران از کمر', 'Musculus Psoas Major', 'کنار مهره‌های کمری T12–L5 تا ران', 'خم کردن قوی مفصل ران به جلو و ثبات ستون فقرات کمری', 'همراه با عضله خاصره‌ای ایلیوپسواس را می‌سازد.'],
+                ['iliacus', 'عضله خاصره‌ای (ایلیاکوس)', 'ماهیچه حفره داخلی لگن', 'Musculus Iliacus', 'در حفره داخلی استخوان تهیگاه تا استخوان ران', 'خم کردن مفصل ران به جلو و همکاری با عضله سوئز بزرگ', 'در لگن به عضله سوئز بزرگ می‌پیوندد.'],
+                ['cremaster', 'عضله کرماستر', 'ماهیچه بالا برنده بیضه', 'Musculus Cremaster', 'در طناب منوی و اطراف بیضه', 'بالا کشیدن بیضه در پاسخ به سرما یا بازتاب کرماستر', 'از فیبرهای عضله مایل داخلی و عرضی شکم منشأ می‌گیرد.']
+            ];
+
+            for (const side of ['l', 'r']) {
+                const sideFa = side === 'l' ? 'چپ' : 'راست';
+                const sideLat = side === 'l' ? 'Sinister' : 'Dexter';
+                for (const [slug, faName, colName, sciName, loc, fn, det] of trunkMuscles) {
+                    addMuscle(
+                        `mus-${slug}-${side}`,
+                        `${faName} ${sideFa}`,
+                        `${colName} ${sideFa}`,
+                        `${sciName} ${sideLat}`,
+                        `${loc} (${sideFa}).`,
+                        `${fn} در سمت ${sideFa}.`,
+                        det
+                    );
+                }
+            }
+
+            const upperLimbMuscles = [
+                ['teres-major', 'عضله گرد بزرگ (ترس ماژور)', 'ماهیچه پایین و عقب‌برنده بازو', 'Musculus Teres Major', 'لبه پایینی کتف تا بالای استخوان بازو', 'نزدیک کردن بازو، چرخش داخلی و باز کردن شانه', 'عملکردی شبیه پشتی بزرگ دارد و زیر آن قرار می‌گیرد.'],
+                ['biceps-long-head', 'سر بلند عضله دوسر بازویی', 'سر بیرونی جلو بازو', 'Caput Longum Musculi Bicipitis Brachii', 'از بالای حفره گلنوئید کتف در شیار بین‌حدبه‌ای تا ساعد', 'خم کردن آرنج، سوپینیشن ساعد و کمک به خم کردن شانه', 'تاندون آن از درون کپسول مفصل شانه عبور می‌کند.'],
+                ['biceps-short-head', 'سر کوتاه عضله دوسر بازویی', 'سر داخلی جلو بازو', 'Caput Breve Musculi Bicipitis Brachii', 'از زائده غرابی کتف تا استخوان زند زبرین در ساعد', 'خم کردن آرنج و سوپینیشن ساعد و کمک به نزدیک کردن بازو', 'همراه با سر بلند تاندون مشترک دوسر را می‌سازد.'],
+                ['triceps-long-head', 'سر بلند عضله سه‌سر بازویی', 'سر کتف‌پایه پشت بازو', 'Caput Longum Musculi Tricipitis Brachii', 'از زیر حفره گلنوئید کتف تا اولکرانون آرنج', 'باز کردن آرنج و کمک به کشیدن بازو به عقب و نزدیک شدن آن', 'تنها سر سه‌سر که از استخوان کتف منشأ می‌گیرد.'],
+                ['triceps-lat-head', 'سر جانبی عضله سه‌سر بازویی', 'سر بیرونی پشت بازو', 'Caput Laterale Musculi Tricipitis Brachii', 'سطح خلفی-جانبی استخوان بازو تا اولکرانون', 'باز کردن قدرتی مفصل آرنج به ویژه در برابر مقاومت', 'برجستگی بیرونی پشت بازو را ایجاد می‌کند.'],
+                ['triceps-med-head', 'سر داخلی عضله سه‌سر بازویی', 'سر عمقی و داخلی پشت بازو', 'Caput Mediale Musculi Tricipitis Brachii', 'سطح خلفی-داخلی استخوان بازو تا اولکرانون', 'باز کردن مداوم آرنج در تمام زوایا و حرکات', 'در عمق زیر دو سر دیگر قرار دارد.'],
+                ['pronator-teres', 'عضله گرد برگرداننده (پروناتور ترس)', 'ماهیچه برگرداننده کف دست به پایین', 'Musculus Pronator Teres', 'از انتهای پایین بازو و اولنا تا میانه رادیوس', 'چرخش ساعد به داخل (برگرداندن کف دست به سمت پایین)', 'در بخش فوقانی جلوی ساعد قرار دارد.'],
+                ['flexor-carpi-radialis', 'عضله خم‌کننده زند زبرین مچ دست', 'ماهیچه خم‌کننده مچ در سمت شست', 'Musculus Flexor Carpi Radialis', 'از اپی‌کندیل داخلی بازو تا پایه کف‌دستی دوم و سوم', 'خم کردن مچ دست و دور کردن مچ به سمت شست', 'تاندون آن در مچ دست به راحتی لمس می‌شود.'],
+                ['palmaris-longus', 'عضله کف‌دستی دراز (پالماریس لونگوس)', 'ماهیچه تاندون‌دار جلوی مچ دست', 'Musculus Palmaris Longus', 'از اپی‌کندیل داخلی بازو تا نیام کف دست', 'کشش نیام کف دست و کمک به خم کردن مچ دست', 'در حدود ۱۰ تا ۱۵ درصد افراد به صورت طبیعی وجود ندارد.'],
+                ['flexor-carpi-ulnaris', 'عضله خم‌کننده زند زیرین مچ دست', 'ماهیچه خم‌کننده مچ در سمت انگشت کوچک', 'Musculus Flexor Carpi Ulnaris', 'از اپی‌کندیل داخلی بازو و اولنا تا نخودی و کف‌دستی پنجم', 'خم کردن مچ دست و انحراف مچ به سمت انگشت کوچک', 'به استخوان نخودی متصل می‌شود.'],
+                ['flexor-digitorum-sup', 'عضله خم‌کننده سطحی انگشتان دست', 'ماهیچه خم‌کننده بند میانی انگشتان دست', 'Musculus Flexor Digitorum Superficialis', 'ساعد تا بند میانی چهار انگشت دست', 'خم کردن مچ دست و بند میانی انگشتان اشاره تا کوچک', 'تاندون‌های آن در انگشتان دو شاخه می‌شوند.'],
+                ['flexor-digitorum-prof', 'عضله خم‌کننده عمقی انگشتان دست', 'ماهیچه خم‌کننده بند انتهایی انگشتان دست', 'Musculus Flexor Digitorum Profundus', 'سطح قدامی اولنا و غشای بین‌استخوانی تا بند انتهایی انگشتان', 'خم کردن بند دیستال انگشتان دست و کمک به مشت کردن', 'تنها عضله‌ای است که بند انتهایی انگشتان را خم می‌کند.'],
+                ['flexor-pollicis-longus', 'عضله خم‌کننده دراز شست دست', 'ماهیچه خم‌کننده بند انتهایی شست', 'Musculus Flexor Pollicis Longus', 'سطح قدامی رادیوس تا بند دیستال شست دست', 'خم کردن بند انتهایی و مفاصل شست دست', 'برای گرفتن اشیا بین شست و سایر انگشتان ضروری است.'],
+                ['extensor-carpi-rad-long', 'عضله بازکننده دراز زند زبرین مچ دست', 'ماهیچه بازکننده مچ در سمت شست', 'Musculus Extensor Carpi Radialis Longus', 'کناره بیرونی پایین بازو تا پایه کف‌دستی دوم', 'باز کردن مچ دست و انحراف به سمت شست', 'در ثبات مچ هنگام کار با دست نقش کلیدی دارد.'],
+                ['extensor-carpi-rad-brev', 'عضله بازکننده کوتاه زند زبرین مچ دست', 'ماهیچه کوتاه بازکننده مچ دست', 'Musculus Extensor Carpi Radialis Brevis', 'اپی‌کندیل خارجی بازو تا پایه کف‌دستی سوم', 'باز کردن مفصل مچ دست و تثبیت مچ', 'یکی از عضلات درگیر در آرنج تنیس‌بازان است.'],
+                ['extensor-digitorum-hand', 'عضله بازکننده انگشتان دست', 'ماهیچه صاف‌کننده انگشتان دست', 'Musculus Extensor Digitorum', 'اپی‌کندیل خارجی بازو تا پشت انگشتان دست', 'باز کردن انگشتان دست و کمک به باز کردن مچ دست', 'تاندون‌های آن در پشت دست دیده می‌شوند.'],
+                ['extensor-carpi-ulnaris', 'عضله بازکننده زند زیرین مچ دست', 'ماهیچه بازکننده و کج‌کننده مچ به سمت انگشت کوچک', 'Musculus Extensor Carpi Ulnaris', 'اپی‌کندیل خارجی بازو و اولنا تا پایه کف‌دستی پنجم', 'باز کردن مچ دست و انحراف به سمت انگشت کوچک', 'در پشت و سمت داخلی ساعد قرار دارد.'],
+                ['supinator-hand', 'عضله برگرداننده به بیرون ساعد (سوپیناتور)', 'ماهیچه برگرداننده کف دست به بالا', 'Musculus Supinator', 'اپی‌کندیل خارجی بازو و اولنا تا بخش بالایی رادیوس', 'چرخاندن ساعد به سمت بیرون (کف دست به بالا)', 'در عمق بخش بالایی ساعد قرار دارد.'],
+                ['abductor-pollicis-long', 'عضله دورکننده دراز شست دست', 'ماهیچه دورکننده و بازکننده شست', 'Musculus Abductor Pollicis Longus', 'پشت ساعد تا پایه استخوان کف‌دستی اول', 'دور کردن شست از کف دست و کمک به باز کردن مچ', 'مرز جلویی جعبه تنباکو را می‌سازد.'],
+                ['extensor-pollicis-brev', 'عضله بازکننده کوتاه شست دست', 'ماهیچه صاف‌کننده بند اول شست', 'Musculus Extensor Pollicis Brevis', 'پشت رادیوس تا بند پروگزیمال شست دست', 'باز کردن بند اول و کف‌دستی شست دست', 'موازی با دورکننده دراز شست حرکت می‌کند.'],
+                ['extensor-pollicis-long', 'عضله بازکننده دراز شست دست', 'ماهیچه صاف‌کننده بند انتهایی شست', 'Musculus Extensor Pollicis Longus', 'پشت اولنا تا بند دیستال شست دست', 'باز کردن بند انتهایی شست و کمک به باز کردن مچ', 'تاندون آن به دور برجستگی لیستر می‌پیچد.'],
+                ['abductor-pollicis-brev', 'عضله دورکننده کوتاه شست دست', 'ماهیچه برجستگی شست (تنار)', 'Musculus Abductor Pollicis Brevis', 'استخوان‌های مچ و رتیناکولوم تا پایه شست', 'دور کردن شست به صورت عمود بر کف دست', 'در برجستگی تنار کف دست قرار دارد.'],
+                ['opponens-pollicis', 'عضله مقابل‌کننده شست دست (اپوننس)', 'ماهیچه تقابل شست با سایر انگشتان', 'Musculus Opponens Pollicis', 'تراپزیوم و رتیناکولوم تا استخوان کف‌دستی اول', 'چرخاندن و نزدیک کردن شست به سمت کف دست و سایر انگشتان', 'مهم‌ترین عضله برای گرفتن دقیق اشیا با انگشتان است.'],
+                ['adductor-pollicis', 'عضله نزدیک‌کننده شست دست', 'ماهیچه جمع‌کننده شست به کف دست', 'Musculus Adductor Pollicis', 'کف‌دستی دوم و سوم و کله‌اسبی تا پایه شست', 'نزدیک کردن شست به سمت کف دست و انگشت اشاره', 'دارای سر عرضی و سر مایل است.'],
+                ['lumbricals-hand', 'عضلات کرمی کف دست (۴ عدد)', 'ماهیچه‌های ظریف خم‌کننده مفصل پایه و صاف‌کننده انگشتان', 'Musculi Lumbricales Manus', 'متصل به تاندون‌های خم‌کننده عمقی در کف دست', 'خم کردن مفاصل متاکارپوفالانژیال و صاف کردن مفاصل بین‌فالانژی انگشتان', 'در ظرافت حرکات انگشتان نقش ویژه دارند.'],
+                ['interossei-hand', 'عضلات بین‌استخوانی کف دست (دورسال و پالمار)', 'عضلات دور و نزدیک‌کننده انگشتان دست', 'Musculi Interossei Dorsales & Palmares', 'بین استخوان‌های کف‌دستی در کف و پشت دست', 'دور کردن و نزدیک کردن انگشتان نسبت به خط میانی انگشت میانی', 'در باز و بسته کردن انگشتان و ثبات آن‌ها نقش دارند.']
+            ];
+
+            for (const side of ['l', 'r']) {
+                const sideFa = side === 'l' ? 'چپ' : 'راست';
+                const sideLat = side === 'l' ? 'Sinister' : 'Dexter';
+                for (const [slug, faName, colName, sciName, loc, fn, det] of upperLimbMuscles) {
+                    addMuscle(
+                        `mus-${slug}-${side}`,
+                        `${faName} ${sideFa}`,
+                        `${colName} ${sideFa}`,
+                        `${sciName} ${sideLat}`,
+                        `${loc} (${sideFa}).`,
+                        `${fn} در دست ${sideFa}.`,
+                        det
+                    );
+                }
+            }
+
+            const lowerLimbMuscles = [
+                ['rectus-femoris', 'عضله راست رانی (رکتوس فموریس)', 'سر میانی و بلند چهارسر جلوی ران', 'Musculus Rectus Femoris', 'از خار خاصره‌ای قدامی-تحتانی تا کشکک زانو', 'صاف کردن زانو و کمک به خم کردن مفصل ران', 'تنها عضله چهارسر که از لگن عبور می‌کند و روی دو مفصل اثر دارد.'],
+                ['vastus-lateralis', 'عضله پهن بیرونی ران (واستوس لترالیس)', 'بخش بیرونی عضله چهارسر ران', 'Musculus Vastus Lateralis', 'بخش بیرونی استخوان ران تا زردپی کشکک', 'صاف کردن قدرتی مفصل زانو و هدایت کشکک', 'بزرگ‌ترین بخش عضله چهارسر ران است.'],
+                ['vastus-medialis', 'عضله پهن داخلی ران (واستوس مدیالیس)', 'بخش داخلی پایین ران بالای زانو', 'Musculus Vastus Medialis', 'بخش داخلی استخوان ران تا زردپی کشکک', 'صاف کردن زانو و پایداری کشکک به سمت داخل', 'در ثبات نهایی صاف شدن زانو بسیار مهم است.'],
+                ['vastus-intermedius', 'عضله پهن میانی ران (واستوس اینترمدیوس)', 'بخش عمقی چهارسر ران زیر راست رانی', 'Musculus Vastus Intermedius', 'سطح قدامی و جانبی تنه استخوان ران تا زردپی کشکک', 'صاف کردن مفصل زانو', 'مستقیماً در عمق زیر راست رانی قرار می‌گیرد.'],
+                ['biceps-femoris', 'عضله دوسر رانی (پشت ران بیرونی)', 'ماهیچه بیرونی گروه همسترینگ پشت ران', 'Musculus Biceps Femoris', 'نشیمنگاهی و پشت ران تا سر نازک‌نی و درشت‌نی', 'خم کردن زانو، باز کردن ران و چرخش خارجی ساق/ران', 'دارای سر بلند و سر کوتاه است.'],
+                ['semitendinosus', 'عضله نیم‌وتری (پشت ران داخلی)', 'ماهیچه تاندون‌دار داخلی پشت ران', 'Musculus Semitendinosus', 'برجستگی نشیمنگاهی تا سطح داخلی بالای درشت‌نی', 'خم کردن زانو، باز کردن ران و چرخش داخلی ساق', 'در بخش پشتی و داخلی ران قرار دارد.'],
+                ['semimembranosus', 'عضله نیم‌غشایی (پشت ران عمقی-داخلی)', 'ماهیچه عمقی داخلی پشت ران', 'Musculus Semimembranosus', 'برجستگی نشیمنگاهی تا کندیل داخلی درشت‌نی', 'خم کردن زانو، باز کردن ران و چرخش داخلی ساق', 'زیر نیم‌وتری قرار می‌گیرد و به کپسول مفصل زانو نیز فیبر می‌دهد.'],
+                ['gracilis', 'عضله باریک ران (گراسیلیس)', 'ماهیچه سطحی و باریک داخل ران', 'Musculus Gracilis', 'شاخ شرمگاهی تا سطح داخلی بالای درشت‌نی', 'نزدیک کردن ران، خم کردن زانو و چرخش داخلی ساق', 'عضله سطحی و کشیده در بخش داخلی ران است.'],
+                ['pectineus', 'عضله شرمگاهی (پکتینئوس)', 'ماهیچه بالایی داخل ران', 'Musculus Pectineus', 'خط شرمگاهی لگن تا زیر تروکانتر کوچک ران', 'خم کردن و نزدیک کردن مفصل ران', 'در کف مثلث رانی قرار دارد.'],
+                ['adductor-longus', 'عضله نزدیک‌کننده دراز ران', 'ماهیچه بلند داخل ران', 'Musculus Adductor Longus', 'جلوی استخوان شرمگاهی تا خط خشن ران', 'نزدیک کردن ران به خط میانی و کمک به خم کردن ران', 'در بخش فوقانی و داخلی ران لمس می‌شود.'],
+                ['adductor-brevis', 'عضله نزدیک‌کننده کوتاه ران', 'ماهیچه کوتاه داخل ران', 'Musculus Adductor Brevis', 'شاخ شرمگاهی تا بخش بالایی خط خشن ران', 'نزدیک کردن ران و کمک به خم کردن آن', 'پشت نزدیک‌کننده دراز و جلو نزدیک‌کننده بزرگ قرار دارد.'],
+                ['adductor-magnus', 'عضله نزدیک‌کننده بزرگ ران', 'بزرگ‌ترین عضله نزدیک‌کننده داخل ران', 'Musculus Adductor Magnus', 'شاخ شرمگاهی و نشیمنگاهی تا خط خشن و توبرکول ادکتور ران', 'نزدیک کردن قوی ران، باز کردن ران و خم کردن آن', 'حجم زیادی از توده عضلانی بخش داخلی ران را می‌سازد.'],
+                ['extensor-digitorum-long-foot', 'عضله بازکننده دراز انگشتان پا', 'ماهیچه صاف‌کننده انگشتان پا در جلوی ساق', 'Musculus Extensor Digitorum Longus', 'درشت‌نی، نازک‌نی و غشای بین‌استخوانی تا انگشتان ۲ تا ۵ پا', 'صاف کردن انگشتان دوم تا پنجم پا و بالا کشیدن مچ پا', 'در بخش جلویی و بیرونی ساق پا قرار دارد.'],
+                ['extensor-hallucis-long', 'عضله بازکننده دراز شست پا', 'ماهیچه صاف‌کننده شست پا', 'Musculus Extensor Hallucis Longus', 'ناحیه میانی نازک‌نی تا بند دیستال شست پا', 'صاف کردن شست پا و کمک به بالا کشیدن کف پا', 'بین درشت‌نئی جلویی و بازکننده دراز انگشتان قرار می‌گیرد.'],
+                ['flexor-digitorum-long-foot', 'عضله خم‌کننده دراز انگشتان پا', 'ماهیچه خم‌کننده انگشتان پا در پشت ساق', 'Musculus Flexor Digitorum Longus', 'سطح خلفی درشت‌نی تا بند دیستال انگشتان ۲ تا ۵ پا', 'خم کردن انگشتان پا و کمک به خم کردن کف پا به پایین', 'تاندون آن از پشت قوزک داخلی می‌گذرد.'],
+                ['flexor-hallucis-long', 'عضله خم‌کننده دراز شست پا', 'ماهیچه خم‌کننده شست پا در پشت ساق', 'Musculus Flexor Hallucis Longus', 'بخش پایینی پشت نازک‌نی تا بند دیستال شست پا', 'خم کردن شست پا و کمک به فشار نهایی شست هنگام گام برداشتن', 'در دویدن و پریدن نقش مهمی دارد.'],
+                ['abductor-hallucis', 'عضله دورکننده شست پا', 'ماهیچه لبه داخلی کف پا', 'Musculus Abductor Hallucis', 'استخوان پاشنه تا پایه شست پا', 'دور کردن شست پا به سمت داخل و حمایت از قوس طولی کف پا', 'در لبه داخلی کف پا قرار دارد.'],
+                ['flexor-digitorum-brevis', 'عضله خم‌کننده کوتاه انگشتان پا', 'ماهیچه مرکزی کف پا', 'Musculus Flexor Digitorum Brevis', 'استخوان پاشنه تا بند میانی انگشتان ۲ تا ۵ پا', 'خم کردن بند میانی انگشتان پا و حمایت از قوس کف پا', 'در لایه مرکزی کف پا زیر نیام کف‌پایی قرار دارد.'],
+                ['lumbricals-foot', 'عضلات کرمی کف پا (۴ عدد)', 'ماهیچه‌های ظریف کف پا', 'Musculi Lumbricales Pedis', 'تاندون‌های خم‌کننده دراز انگشتان در کف پا', 'خم کردن مفاصل پایه و صاف کردن بندهای انگشتان پا', 'به تعادل انگشتان پا کمک می‌کنند.'],
+                ['interossei-foot', 'عضلات بین‌استخوانی کف پا (دورسال و پلانتار)', 'ماهیچه‌های بین استخوان‌های کف پا', 'Musculi Interossei Dorsales & Plantares Pedis', 'بین استخوان‌های کف‌پایی در پا', 'دور و نزدیک کردن انگشتان پا نسبت به محور انگشت دوم پا', 'در ثبات کف پا هنگام راه رفتن و ایستادن مؤثرند.']
+            ];
+
+            for (const side of ['l', 'r']) {
+                const sideFa = side === 'l' ? 'چپ' : 'راست';
+                const sideLat = side === 'l' ? 'Sinister' : 'Dexter';
+                for (const [slug, faName, colName, sciName, loc, fn, det] of lowerLimbMuscles) {
+                    addMuscle(
+                        `mus-${slug}-${side}`,
+                        `${faName} ${sideFa}`,
+                        `${colName} ${sideFa}`,
+                        `${sciName} ${sideLat}`,
+                        `${loc} (${sideFa}).`,
+                        `${fn} در پای ${sideFa}.`,
+                        det
+                    );
+                }
+            }
+
+            return extraMuscles;
+        }
+
+        const existingIdsSet = new Set(BASE_ANATOMY_DATA.map(item => item.id));
+        const COMPLETE_206_BONES = buildComplete206Bones(existingIdsSet);
+        const EXPANDED_MUSCLES = buildExpandedSkeletalMuscles(existingIdsSet);
+        const ANATOMY_DATA = [
+            ...BASE_ANATOMY_DATA,
+            ...COMPLETE_206_BONES,
+            ...EXPANDED_MUSCLES
+        ];
+        const ANATOMY_BY_ID = new Map(ANATOMY_DATA.map(item => [item.id, item]));
+
+        /* ==========================================================================
+           ۳. منطق تعاملی برنامه، فیلتر کشویی، جستجو، نمایش تدریجی و مودال
+           ========================================================================== */
+        const PAGE_SIZE = 48;
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let currentQuickId = 'heart';
+        let scannerActive = true;
+        let visibleLimit = PAGE_SIZE;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            try {
+                const dropdown = document.getElementById('category-dropdown');
+                const searchBox = document.getElementById('search-box');
+                const clearBtn = document.getElementById('clear-search');
+                const jumpBtn = document.getElementById('jump-to-cards');
+                const scrollTopBtn = document.getElementById('scroll-top-btn');
+                const closeModalBtn = document.getElementById('close-modal-btn');
+                const modalBackdrop = document.getElementById('detail-modal');
+                const qpOpenModalBtn = document.getElementById('qp-open-modal');
+                const toggleScannerBtn = document.getElementById('toggle-scanner-btn');
+                const loadMoreBtn = document.getElementById('load-more-btn');
+
+                // پر کردن منوی کشویی دسته‌بندی‌ها با تعداد دقیق اعضا
+                CATEGORIES.forEach(cat => {
+                    const count = cat.id === 'all'
+                        ? ANATOMY_DATA.length
+                        : ANATOMY_DATA.filter(item => item.category === cat.id).length;
+                    const option = document.createElement('option');
+                    option.value = cat.id;
+                    option.textContent = `${cat.label} (${count} مورد)`;
+                    dropdown.appendChild(option);
+                });
+
+                dropdown.addEventListener('change', function () {
+                    activeCategory = this.value;
+                    visibleLimit = PAGE_SIZE;
+                    renderCards();
+                });
+
+                searchBox.addEventListener('input', function () {
+                    searchQuery = this.value.trim();
+                    visibleLimit = PAGE_SIZE;
+                    clearBtn.classList.toggle('visible', searchQuery.length > 0);
+                    renderCards();
+                });
+
+                clearBtn.addEventListener('click', function () {
+                    searchBox.value = '';
+                    searchQuery = '';
+                    visibleLimit = PAGE_SIZE;
+                    clearBtn.classList.remove('visible');
+                    renderCards();
+                    searchBox.focus();
+                });
+
+                jumpBtn.addEventListener('click', function () {
+                    document.getElementById('cards-section').scrollIntoView({ behavior: 'smooth' });
+                });
+
+                loadMoreBtn.addEventListener('click', function () {
+                    visibleLimit += PAGE_SIZE;
+                    renderCards();
+                });
+
+                document.querySelectorAll('#layer-buttons-grid .layer-btn[data-layer]').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        const selectedLayer = this.getAttribute('data-layer');
+                        document.querySelectorAll('#layer-buttons-grid .layer-btn[data-layer]').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        applyBodyLayer(selectedLayer);
+                    });
+                });
+
+                toggleScannerBtn.addEventListener('click', function () {
+                    scannerActive = !scannerActive;
+                    const beam = document.getElementById('scanner-line');
+                    beam.classList.toggle('paused', !scannerActive);
+                    this.textContent = scannerActive ? 'اسکنر زیستی: روشن' : 'اسکنر زیستی: خاموش';
+                });
+
+                document.querySelectorAll('.hotspot-node').forEach(node => {
+                    node.addEventListener('click', function () {
+                        const itemId = this.getAttribute('data-id');
+                        updateQuickPreview(itemId);
+                    });
+                });
+
+                qpOpenModalBtn.addEventListener('click', function () {
+                    openDetailModal(currentQuickId);
+                });
+
+                closeModalBtn.addEventListener('click', closeDetailModal);
+                modalBackdrop.addEventListener('click', function (e) {
+                    if (e.target === modalBackdrop) closeDetailModal();
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') closeDetailModal();
+                });
+
+                window.addEventListener('scroll', function () {
+                    if (window.scrollY > 360) {
+                        scrollTopBtn.classList.add('show');
+                    } else {
+                        scrollTopBtn.classList.remove('show');
+                    }
+                }, { passive: true });
+
+                scrollTopBtn.addEventListener('click', function () {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                updateQuickPreview('heart');
+                renderCards();
+            } catch (err) {
+                const grid = document.getElementById('anatomy-cards-grid');
+                if (grid) {
+                    grid.innerHTML = `<div class="empty-state">خطایی در بارگذاری رخ داد: ${err.message}</div>`;
+                }
+            }
+        });
+
+        function applyBodyLayer(layer) {
+            const muscles = document.getElementById('layer-muscles');
+            const skeleton = document.getElementById('layer-skeleton');
+            const organs = document.getElementById('layer-organs');
+            const nervous = document.getElementById('layer-nervous');
+
+            if (layer === 'all') {
+                muscles.style.opacity = '0.78';
+                skeleton.style.opacity = '0.88';
+                organs.style.opacity = '0.96';
+                nervous.style.opacity = '0.88';
+            } else {
+                muscles.style.opacity = layer === 'muscles' ? '1' : '0.12';
+                skeleton.style.opacity = layer === 'skeleton' ? '1' : '0.12';
+                organs.style.opacity = layer === 'organs' ? '1' : '0.12';
+                nervous.style.opacity = layer === 'nervous' ? '1' : '0.12';
+            }
+        }
+
+        function updateQuickPreview(id) {
+            const item = ANATOMY_BY_ID.get(id);
+            if (!item) return;
+            currentQuickId = id;
+            const catObj = CATEGORIES.find(c => c.id === item.category);
+
+            document.getElementById('qp-category').textContent = catObj ? catObj.label : '';
+            document.getElementById('qp-name').textContent = `${item.name} (محاوره‌ای: ${item.colloquial})`;
+            document.getElementById('qp-sci').textContent = item.scientific;
+            document.getElementById('qp-desc').innerHTML = `
+                <strong>محل قرارگیری:</strong> ${item.location}<br>
+                <strong>وظیفه:</strong> ${item.func}
+            `;
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('anatomy-cards-grid');
+            const heading = document.getElementById('active-category-heading');
+            const counter = document.getElementById('results-counter');
+            const badgeBtnText = document.getElementById('badge-count-text');
+            const loadMoreContainer = document.getElementById('load-more-container');
+            const loadMoreMeta = document.getElementById('load-more-meta');
+            const loadMoreBtn = document.getElementById('load-more-btn');
+
+            const catObj = CATEGORIES.find(c => c.id === activeCategory);
+            heading.textContent = activeCategory === 'all'
+                ? 'همه ساختارهای آناتومی بدن انسان'
+                : `دسته‌بندی: ${catObj.label}`;
+
+            const q = searchQuery.toLowerCase();
+            const filtered = ANATOMY_DATA.filter(item => {
+                const matchCat = activeCategory === 'all' || item.category === activeCategory;
+                if (!matchCat) return false;
+                if (!q) return true;
+                return (
+                    item.name.toLowerCase().includes(q) ||
+                    item.colloquial.toLowerCase().includes(q) ||
+                    item.scientific.toLowerCase().includes(q) ||
+                    item.location.toLowerCase().includes(q) ||
+                    item.func.toLowerCase().includes(q)
+                );
+            });
+
+            counter.textContent = `${filtered.length} ساختار`;
+            badgeBtnText.textContent = `مشاهده ${filtered.length} مورد`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div style="font-size: 1.1rem; font-weight: 800; color: #0f172a; margin-bottom: 6px;">موردی با این عبارت یافت نشد</div>
+                        <p style="font-size: 0.88rem;">عبارت جستجو را تغییر دهید یا دسته‌بندی را روی «همه ساختارها» قرار دهید.</p>
+                    </div>
+                `;
+                loadMoreContainer.style.display = 'none';
+                return;
+            }
+
+            const sliceToRender = filtered.slice(0, visibleLimit);
+
+            grid.innerHTML = sliceToRender.map(item => {
+                const cInfo = CATEGORIES.find(c => c.id === item.category) || { label: '', badgeClass: '' };
+                return `
+                    <article class="anatomy-card" onclick="openDetailModal('${item.id}')">
+                        <div class="card-visual-box">
+                            <span class="card-cat-tag ${cInfo.badgeClass}">${cInfo.label}</span>
+                            ${getAnatomyIllustration(item.visual)}
+                            <span class="card-sci-tag">${item.scientific}</span>
+                        </div>
+                        <div class="card-title-row">
+                            <h3 class="card-main-name">${item.name}</h3>
+                            <div class="card-colloquial">نام محاوره‌ای: ${item.colloquial}</div>
+                        </div>
+                        <div class="card-info-block">
+                            <div class="info-line"><strong>📍 محل قرارگیری:</strong> ${item.location}</div>
+                            <div class="info-line"><strong>⚙️ وظیفه:</strong> ${item.func}</div>
+                        </div>
+                        <div class="card-footer-action">
+                            <span>مطالعه کامل و بافت‌شناسی</span>
+                            <span>←</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            if (sliceToRender.length < filtered.length) {
+                const remaining = filtered.length - sliceToRender.length;
+                const nextBatch = Math.min(PAGE_SIZE, remaining);
+                loadMoreContainer.style.display = 'flex';
+                loadMoreMeta.textContent = `نمایش ${sliceToRender.length} مورد از ${filtered.length} ساختار (${remaining} مورد باقی‌مانده)`;
+                loadMoreBtn.textContent = `نمایش موارد بیشتر (+${nextBatch} مورد)`;
+            } else {
+                loadMoreContainer.style.display = 'none';
+            }
+        }
+
+        function openDetailModal(id) {
+            const item = ANATOMY_BY_ID.get(id);
+            if (!item) return;
+            const cInfo = CATEGORIES.find(c => c.id === item.category) || { label: '' };
+
+            document.getElementById('modal-cat-badge').textContent = cInfo.label;
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-latin').textContent = item.scientific;
+            document.getElementById('modal-svg-container').innerHTML = getAnatomyIllustration(item.visual);
+            document.getElementById('modal-colloquial').textContent = item.colloquial;
+            document.getElementById('modal-scientific').textContent = item.scientific;
+            document.getElementById('modal-location').textContent = item.location;
+            document.getElementById('modal-function').textContent = item.func;
+            document.getElementById('modal-details').textContent = item.details;
+
+            document.getElementById('detail-modal').classList.add('open');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.remove('open');
+        }
+    </script>
+</body>
+</html>
+```
