@@ -392,17 +392,22 @@
             50% { top: 92%; opacity: 0.95; }
         }
 
-        #human-anatomy-3d {
-            display: block;
-            width: 100%;
-            height: 100%;
-            min-height: 480px;
-            max-width: 760px;
-            z-index: 2;
-            background: transparent;
-            --poster-color: transparent;
-            --progress-bar-color: #0284c7;
-            --progress-bar-height: 3px;
+        #anatomy-three-canvas {
+            position:relative;
+            display:block;
+            width:100%;
+            height:100%;
+            min-height:440px;
+            max-width:760px;
+            z-index:2;
+            background:transparent;
+            touch-action:pan-y;
+        }
+        #anatomy-three-canvas canvas { display:block;width:100%;height:100%;outline:none; }
+        .model-loading-note {
+            position:absolute;inset:0;display:grid;place-items:center;
+            color:#475569;font-size:13px;font-weight:700;
+            pointer-events:none;
         }
         .model-progress {
             width: 180px;
@@ -433,7 +438,7 @@
             color:white;background:linear-gradient(135deg,#0284c7,#2563eb);
         }
         @media(max-width:640px) {
-            #human-anatomy-3d { min-height:440px; }
+            #anatomy-three-canvas { min-height:440px; }
             .model-view-controls { top:48px;left:8px;gap:5px; }
             .model-view-controls button { padding:7px 9px;font-size:11px; }
         }
@@ -1124,24 +1129,10 @@ button:active{transform:scale(.97)}
                     <button type="button" id="view-spin-3d">چرخش خودکار</button>
                 </div>
 
-                <!-- مدل واقعی سه‌بعدی عضلات و اسکلت بدن -->
-                <model-viewer
-                    id="human-anatomy-3d"
-                    src="https://cdn.jsdelivr.net/gh/tiralonghipol/free-muscles@main/public/anatomy.glb"
-                    alt="مدل سه‌بعدی آناتومی عضلات و اسکلت بدن انسان"
-                    camera-controls
-                    touch-action="pan-y"
-                    interaction-prompt="auto"
-                    shadow-intensity="1.1"
-                    exposure="1.05"
-                    environment-image="neutral"
-                    camera-orbit="0deg 75deg 2.55m"
-                    field-of-view="30deg"
-                    min-camera-orbit="-180deg 15deg 1.8m"
-                    max-camera-orbit="180deg 165deg 4m"
-                    style="width:100%;height:100%;background:transparent;--poster-color:transparent;">
-                    <div slot="progress-bar" class="model-progress"><span></span></div>
-                </model-viewer>
+                <!-- مدل سه‌بعدی چندسیستمی با رنگ‌بندی طبیعی -->
+                <div id="anatomy-three-canvas" role="img" aria-label="مدل سه‌بعدی رنگی آناتومی بدن انسان">
+                    <div class="model-loading-note">در حال بارگذاری مدل کامل آناتومی…</div>
+                </div>
 
                 <div class="hud-badge hud-bottom">برای چرخاندن مدل، انگشت را روی بدن بکشید؛ با دو انگشت بزرگ‌نمایی کنید</div>
             </div>
@@ -1158,12 +1149,12 @@ button:active{transform:scale(.97)}
                 </div>
 
                 <div id="layer-buttons-grid" class="layer-grid">
-                    <button type="button" class="layer-btn active" id="view-front-panel">نمای روبه‌رو</button>
-                    <button type="button" class="layer-btn" id="view-back-panel">نمای پشت</button>
-                    <button type="button" class="layer-btn" id="view-rotate-panel">چرخش ۳۶۰ درجه</button>
-                    <button type="button" class="layer-btn" id="toggle-scanner-btn">اسکن نوری: روشن</button>
+                    <button type="button" class="layer-btn active" data-layer="all">نمایش همه لایه‌ها</button>
+                    <button type="button" class="layer-btn" data-layer="muscles">فقط عضلات</button>
+                    <button type="button" class="layer-btn" data-layer="bones">فقط استخوان‌ها</button>
+                    <button type="button" class="layer-btn" data-layer="nerves">فقط رشته‌های عصبی</button>
                 </div>
-                <p class="model-credit">مدل سه‌بعدی عضلات و اسکلت: Z‑Anatomy / Free Muscle • مجوز CC BY‑SA 4.0</p>
+                <p class="model-credit">رنگ‌بندی طبیعی: عضلات قرمز، استخوان‌ها عاجی، اعصاب زرد، اندام‌های داخلی و رگ‌ها با رنگ اختصاصی • مدل Open Anatomy 3D، مجوز CC BY 4.0</p>
 
                 <div class="quick-preview-card" id="quick-preview-card">
                     <div class="qp-header">
@@ -2557,7 +2548,7 @@ button:active{transform:scale(.97)}
         });
 
         function applyBodyLayer(layer) {
-            // لایه‌بندی SVG قدیمی حذف شده و نمایش اصلی اکنون مدل سه‌بعدی واقعی است.
+            if (window.__setAnatomyLayer) window.__setAnatomyLayer(layer);
         }
 
 
@@ -2678,41 +2669,157 @@ button:active{transform:scale(.97)}
             document.getElementById('detail-modal').classList.remove('open');
         }
     </script>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-<script>
-        (function () {
-            const viewer = document.getElementById('human-anatomy-3d');
-            if (!viewer) return;
-            const front = document.getElementById('view-front-3d');
-            const back = document.getElementById('view-back-3d');
-            const spin = document.getElementById('view-spin-3d');
-            const frontPanel = document.getElementById('view-front-panel');
-            const backPanel = document.getElementById('view-back-panel');
-            const spinPanel = document.getElementById('view-rotate-panel');
+<script type="module">
+        import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+        import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
+        import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/controls/OrbitControls.js';
+        import { MeshoptDecoder } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/meshopt_decoder.module.js';
+
+        (() => {
+            const host = document.getElementById('anatomy-three-canvas');
+            if (!host) return;
+            const scene = new THREE.Scene();
+            scene.background = null;
+            const camera = new THREE.PerspectiveCamera(34, 1, 0.01, 100);
+            const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.12;
+            host.appendChild(renderer.domElement);
+
+            scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa9bd, 2.0));
+            const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+            keyLight.position.set(3, 5, 5); scene.add(keyLight);
+            const fillLight = new THREE.DirectionalLight(0xc8e6ff, 1.15);
+            fillLight.position.set(-4, 2, -3); scene.add(fillLight);
+            const rimLight = new THREE.DirectionalLight(0xffffff, 1.0);
+            rimLight.position.set(0, 3, -5); scene.add(rimLight);
+
+            const controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.065;
+            controls.enablePan = false;
+            controls.minDistance = 1.8;
+            controls.maxDistance = 7.5;
+            controls.minPolarAngle = 0.08;
+            controls.maxPolarAngle = Math.PI - 0.08;
+            controls.target.set(0, 0.9, 0);
+
+            let anatomyRoot = null;
+            let fitDistance = 3.65;
+            let spinEnabled = false;
+            let activeView = 'front';
+            const layerGroups = {};
+            const systemNames = ['skin','skeleton','muscles','organs','vessels','nerves','joints'];
+
+            function resize() {
+                const w = Math.max(1, host.clientWidth);
+                const h = Math.max(1, host.clientHeight);
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            }
+            new ResizeObserver(resize).observe(host);
+            resize();
+
             function setView(which) {
-                const isBack = which === 'back';
-                viewer.setAttribute('camera-orbit', (isBack ? '180deg' : '0deg') + ' 75deg 2.55m');
-                [front,frontPanel].forEach(b => b && b.classList.toggle('active',!isBack));
-                [back,backPanel].forEach(b => b && b.classList.toggle('active',isBack));
+                activeView = which;
+                const sign = which === 'back' ? -1 : 1;
+                camera.position.set(0, 0.9, sign * fitDistance);
+                controls.target.set(0, 0.9, 0);
+                controls.update();
+                document.getElementById('view-front-3d')?.classList.toggle('active', which === 'front');
+                document.getElementById('view-back-3d')?.classList.toggle('active', which === 'back');
             }
-            function toggleSpin() {
-                const enabled = !viewer.hasAttribute('auto-rotate');
-                [spin,spinPanel].forEach(b => b && b.classList.toggle('active',enabled));
-                if (enabled) viewer.setAttribute('auto-rotate','');
-                else viewer.removeAttribute('auto-rotate');
-            }
-            [front,frontPanel].forEach(b => b && b.addEventListener('click',() => setView('front')));
-            [back,backPanel].forEach(b => b && b.addEventListener('click',() => setView('back')));
-            [spin,spinPanel].forEach(b => b && b.addEventListener('click',toggleSpin));
-            viewer.addEventListener('error', () => {
-                const stage = viewer.closest('.body-stage');
-                if (stage && !stage.querySelector('.model-load-error')) {
-                    const note = document.createElement('div');
-                    note.className = 'model-load-error';
-                    note.textContent = 'بارگذاری مدل سه‌بعدی انجام نشد؛ اتصال اینترنت را بررسی کنید.';
-                    stage.appendChild(note);
-                }
+            document.getElementById('view-front-3d')?.addEventListener('click', () => setView('front'));
+            document.getElementById('view-back-3d')?.addEventListener('click', () => setView('back'));
+            document.getElementById('view-spin-3d')?.addEventListener('click', () => {
+                spinEnabled = !spinEnabled;
+                document.getElementById('view-spin-3d')?.classList.toggle('active', spinEnabled);
             });
+
+            window.__setAnatomyLayer = (layer) => {
+                if (!anatomyRoot) return;
+                const visibility = {
+                    all:      { muscles:true, skeleton:true, organs:true, vessels:true, nerves:true, joints:true, skin:false },
+                    muscles:  { muscles:true },
+                    bones:    { skeleton:true },
+                    nerves:   { nerves:true }
+                }[layer] || { muscles:true, skeleton:true, organs:true, vessels:true, nerves:true, joints:true };
+                systemNames.forEach(name => {
+                    if (layerGroups[name]) layerGroups[name].visible = !!visibility[name];
+                });
+            };
+
+            async function applyNaturalColors(root) {
+                try {
+                    const response = await fetch('https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json');
+                    if (!response.ok) return;
+                    const catalog = await response.json();
+                    const colors = new Map(catalog.map(item => [item.key, item.color]));
+                    root.traverse(obj => {
+                        if (!obj.isMesh) return;
+                        const hex = colors.get(obj.name);
+                        if (!hex) return;
+                        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                        const tinted = mats.map(material => {
+                            const copy = material.clone();
+                            copy.color = new THREE.Color(hex);
+                            copy.vertexColors = false;
+                            copy.roughness = 0.72;
+                            copy.metalness = 0.02;
+                            return copy;
+                        });
+                        obj.material = Array.isArray(obj.material) ? tinted : tinted[0];
+                    });
+                } catch (e) {
+                    console.warn('Anatomy color catalog unavailable; original model materials retained.', e);
+                }
+            }
+
+            const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+            loader.load(
+                'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb',
+                async (gltf) => {
+                    anatomyRoot = gltf.scene;
+                    scene.add(anatomyRoot);
+                    anatomyRoot.traverse(obj => {
+                        if (systemNames.includes(obj.name)) layerGroups[obj.name] = obj;
+                    });
+                    await applyNaturalColors(anatomyRoot);
+                    const box = new THREE.Box3().setFromObject(anatomyRoot);
+                    const center = box.getCenter(new THREE.Vector3());
+                    const size = box.getSize(new THREE.Vector3());
+                    controls.target.copy(center);
+                    const sphere = box.getBoundingSphere(new THREE.Sphere());
+                    fitDistance = Math.max(3.35, sphere.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.10);
+                    controls.maxDistance = fitDistance * 2.1;
+                    setView('front');
+                    window.__setAnatomyLayer('all');
+                    host.querySelector('.model-loading-note')?.remove();
+                },
+                (progress) => {
+                    const note = host.querySelector('.model-loading-note');
+                    if (note && progress.total) note.textContent = 'در حال بارگذاری مدل سه‌بعدی… ' + Math.round(progress.loaded / progress.total * 100) + '٪';
+                },
+                (error) => {
+                    const note = host.querySelector('.model-loading-note');
+                    if (note) note.textContent = 'بارگذاری مدل انجام نشد؛ اتصال اینترنت را بررسی کنید.';
+                    console.error('Anatomy model load failed', error);
+                }
+            );
+
+            function animate() {
+                requestAnimationFrame(animate);
+                if (spinEnabled && anatomyRoot) anatomyRoot.rotation.y += 0.0025;
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+            window.addEventListener('pagehide', () => {
+                renderer.dispose();
+            }, { once:true });
         })();
     </script>
 </body>
