@@ -2742,9 +2742,6 @@ button:active{transform:scale(.97)}
                 document.getElementById('view-front-3d')?.classList.toggle('active', which === 'front');
                 document.getElementById('view-back-3d')?.classList.toggle('active', which === 'back');
             }
-            document.getElementById('view-front-3d')?.classList.toggle('active', which === 'front');
-                document.getElementById('view-back-3d')?.classList.toggle('active', which === 'back');
-            }
             document.getElementById('view-front-3d')?.addEventListener('click', () => setView('front'));
             document.getElementById('view-back-3d')?.addEventListener('click', () => setView('back'));
             document.getElementById('view-spin-3d')?.addEventListener('click', () => {
