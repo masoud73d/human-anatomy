@@ -1112,6 +1112,51 @@
                         </g>
                     </g>
 
+
+                        <!-- پرداخت حرفه‌ای عضلات قدامی: سایه‌روشن، حجم و فیبرهای جهت‌دار -->
+                        <defs>
+                          <linearGradient id="atlasFlesh" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#f4b39b"/><stop offset=".34" stop-color="#c96e5c"/>
+                            <stop offset=".72" stop-color="#9d4844"/><stop offset="1" stop-color="#71363a"/>
+                          </linearGradient>
+                          <linearGradient id="atlasHighlight" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#ffe0cc" stop-opacity=".9"/><stop offset="1" stop-color="#e99a83" stop-opacity=".08"/>
+                          </linearGradient>
+                          <pattern id="fiberTexture" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+                            <path d="M0 0V7" stroke="#ffe0cc" stroke-width="1" opacity=".22"/>
+                          </pattern>
+                        </defs>
+                        <g stroke="#873e3d" stroke-width="1.25" stroke-linejoin="round">
+                          <!-- سینه‌ای بزرگ و مرز جناغ -->
+                          <path d="M126 145 Q148 132 176 151 Q178 171 169 188 Q146 194 126 176 Q116 160 126 145Z" fill="url(#atlasFlesh)"/>
+                          <path d="M234 145 Q212 132 184 151 Q182 171 191 188 Q214 194 234 176 Q244 160 234 145Z" fill="url(#atlasFlesh)"/>
+                          <path d="M132 149 Q151 143 171 157 M228 149 Q209 143 189 157" fill="none" stroke="#ffd0b8" stroke-width="2" opacity=".75"/>
+                          <!-- دلتوئید و بازو -->
+                          <path d="M91 158 Q110 142 125 158 Q132 179 116 203 Q98 210 86 190Z M269 158 Q250 142 235 158 Q228 179 244 203 Q262 210 274 190Z" fill="url(#atlasFlesh)"/>
+                          <path d="M88 202 Q106 196 113 216 L103 276 Q92 292 78 281 L76 238Z M272 202 Q254 196 247 216 L257 276 Q268 292 282 281 L284 238Z" fill="url(#atlasFlesh)"/>
+                          <!-- عضلات راست شکمی -->
+                          <path d="M159 194 Q171 190 178 198 L176 280 Q166 290 158 280Z M201 194 Q189 190 182 198 L184 280 Q194 290 202 280Z" fill="url(#atlasFlesh)"/>
+                          <!-- مایل خارجی شکم -->
+                          <path d="M124 190 Q143 190 155 211 L151 266 Q137 278 122 254 Q116 222 124 190Z M236 190 Q217 190 205 211 L209 266 Q223 278 238 254 Q244 222 236 190Z" fill="url(#atlasFlesh)"/>
+                          <!-- چهارسر ران -->
+                          <path d="M130 363 Q150 351 172 372 L167 455 Q159 478 145 487 Q128 468 126 429Z M230 363 Q210 351 188 372 L193 455 Q201 478 215 487 Q232 468 234 429Z" fill="url(#atlasFlesh)"/>
+                          <path d="M150 382 Q159 401 153 448 M170 379 Q176 407 164 464 M210 382 Q201 401 207 448 M190 379 Q184 407 196 464" fill="none" stroke="#f6c1a8" stroke-width="2" opacity=".7"/>
+                          <!-- عضلات ساق -->
+                          <path d="M130 493 Q146 484 157 504 L153 566 Q145 584 135 576 Q125 546 130 493Z M230 493 Q214 484 203 504 L207 566 Q215 584 225 576 Q235 546 230 493Z" fill="url(#atlasFlesh)"/>
+                        </g>
+                        <g fill="none" stroke="#ffd7c3" stroke-width="1.15" opacity=".66" stroke-linecap="round">
+                          <path d="M128 155 Q145 166 165 181 M132 162 Q149 174 166 187 M232 155 Q215 166 195 181 M228 162 Q211 174 194 187"/>
+                          <path d="M164 202 L164 274 M170 204 L170 278 M196 204 L196 278 M190 202 L190 274"/>
+                          <path d="M126 204 Q139 224 148 248 M132 214 Q142 236 150 258 M234 204 Q221 224 212 248 M228 214 Q218 236 210 258"/>
+                          <path d="M134 390 Q145 410 146 454 M142 386 Q153 414 154 466 M226 390 Q215 410 214 454 M218 386 Q207 414 206 466"/>
+                        </g>
+                        <g fill="url(#fiberTexture)" opacity=".55">
+                          <path d="M126 145 Q148 132 176 151 L169 188 Q146 194 126 176Z"/>
+                          <path d="M234 145 Q212 132 184 151 L191 188 Q214 194 234 176Z"/>
+                          <path d="M130 363 Q150 351 172 372 L167 455 Q159 478 145 487 Q128 468 126 429Z"/>
+                          <path d="M230 363 Q210 351 188 372 L193 455 Q201 478 215 487 Q232 468 234 429Z"/>
+                        </g>
+
                     <!-- لایه ۲: سیستم اسکلتی نمای قدامی -->
                     <g id="layer-skeleton" class="svg-layer" style="opacity: 0.88;">
                         <ellipse cx="180" cy="62" rx="27" ry="30" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.6"/>
@@ -1238,6 +1283,20 @@
                         <g fill="none" stroke="#f4c0a5" stroke-width="1.4" opacity=".8">
                           <path d="M106 174 Q120 190 130 204 M254 174 Q240 190 230 204 M132 400 Q146 420 150 448 M228 400 Q214 420 210 448 M130 430 L148 468 M230 430 L212 468"/>
                         </g>
+
+                        <!-- جزئیات تکمیلی نمای خلفی: تفکیک عضلات و فیبرهای طبیعی -->
+                        <g fill="none" stroke="#f8c9b2" stroke-width="1.35" opacity=".76" stroke-linecap="round">
+                          <path d="M110 166 Q126 174 143 190 M116 174 Q132 184 148 199 M250 166 Q234 174 217 190 M244 174 Q228 184 212 199"/>
+                          <path d="M121 205 Q140 226 159 250 M117 222 Q137 244 159 267 M239 205 Q220 226 201 250 M243 222 Q223 244 201 267"/>
+                          <path d="M132 335 Q151 345 170 362 M228 335 Q209 345 190 362"/>
+                          <path d="M132 397 Q146 418 151 450 M139 393 Q153 420 157 463 M228 397 Q214 418 209 450 M221 393 Q207 420 203 463"/>
+                          <path d="M132 520 Q146 540 148 568 M228 520 Q214 540 212 568"/>
+                        </g>
+                        <g fill="none" stroke="#6f3536" stroke-width="1" opacity=".42">
+                          <path d="M180 158 L180 322 M174 160 Q168 220 174 292 M186 160 Q192 220 186 292"/>
+                          <path d="M128 324 Q153 314 178 330 M232 324 Q207 314 182 330"/>
+                        </g>
+
                         <text x="180" y="18" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700" letter-spacing="2">POSTERIOR VIEW</text>
                     </g>
 
