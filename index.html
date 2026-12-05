@@ -2708,10 +2708,12 @@ button:active{transform:scale(.97)}
             controls.enableDamping = true;
             controls.dampingFactor = 0.065;
             controls.enablePan = false;
+            controls.enableRotate = true;
             controls.minDistance = 1.8;
             controls.maxDistance = 7.5;
-            controls.minPolarAngle = 0.08;
-            controls.maxPolarAngle = Math.PI - 0.08;
+            // قفل زاویه عمودی: مدل فقط حول محور Y و به چپ و راست می‌چرخد.
+            controls.minPolarAngle = Math.PI / 2;
+            controls.maxPolarAngle = Math.PI / 2;
             controls.target.set(0, 0.9, 0);
 
             let anatomyRoot = null;
@@ -2761,6 +2763,13 @@ button:active{transform:scale(.97)}
                     bones: new Set(['skeleton']),
                     nerves: new Set(['nerves'])
                 }[layer] || new Set(['muscles','skeleton','organs','vessels','nerves','joints']);
+
+                // ابتدا تمام مش‌ها را خاموش می‌کنیم تا هیچ بافتِ باقی‌مانده‌ای
+                // از لایه قبلی در نمای انتخاب‌شده دیده نشود.
+                anatomyRoot.traverse(obj => {
+                    if (obj.isMesh) obj.visible = false;
+                });
+
                 anatomyRoot.traverse(obj => {
                     if (excludedMeshes.has(obj)) {
                         obj.visible = false;
@@ -2877,6 +2886,39 @@ button:active{transform:scale(.97)}
                         if (systemNames.includes(obj.name)) layerGroups[obj.name] = obj;
                     });
                     await applyNaturalColors(anatomyRoot);
+
+                    // حذف قطعی اجزای تناسلی از کل صحنه، حتی اگر در مدل به‌صورت
+                    // گروه والد و چند مش فرزند تعریف شده باشند.
+                    const reproductivePattern = /genital|reproductive|penis|testis|testes|scrot|spermatic|prostate|seminal|vas.?deferens|ovary|uterus|vagina|vulva|clitoris/i;
+                    const reproductiveRoots = [];
+                    anatomyRoot.traverse(obj => {
+                        const name = String(obj.name || '');
+                        if (reproductivePattern.test(name)) {
+                            reproductiveRoots.push(obj);
+                        }
+                    });
+                    reproductiveRoots.forEach(root => {
+                        root.traverse(child => {
+                            excludedMeshes.add(child);
+                            child.visible = false;
+                        });
+                        root.visible = false;
+                    });
+
+                    // نگاشت صریح کل شاخه عصبی به لایه nerves؛ این کار باعث می‌شود
+                    // رشته‌ها و اجزای زیرمجموعه همگی با انتخاب این لایه نمایش داده شوند.
+                    anatomyRoot.traverse(obj => {
+                        const name = String(obj.name || '').trim().toLowerCase();
+                        if (name === 'nerves' || name === 'nervous_system' ||
+                            name === 'cranial_nerves' || name === 'spinal_cord' ||
+                            nerveNamePattern.test(name)) {
+                            obj.traverse(child => {
+                                meshSystems.set(child, 'nerves');
+                            });
+                            meshSystems.set(obj, 'nerves');
+                        }
+                    });
+
                     const box = new THREE.Box3().setFromObject(anatomyRoot);
                     modelCenter = box.getCenter(new THREE.Vector3());
                     const size = box.getSize(new THREE.Vector3());
