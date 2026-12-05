@@ -2831,17 +2831,36 @@ button:active{transform:scale(.97)}
                 root.traverse(obj => {
                     const objectName = String(obj.name || '');
                     const normalizedName = objectName.trim().toLowerCase();
-                    const metadata = catalogEntries.get(objectName) ||
-                        [...catalogEntries.entries()].find(([key]) => key.toLowerCase() === normalizedName)?.[1];
-                    let parent = obj;
-                    let system = metadata?.system || (explicitNerveKeys.has(normalizedName) ? 'nerves' : '');
-                    let excluded = excludedReproductiveKeys.has(normalizedName) ||
-                        metadata?.category === 'Reproductive' || excludedReproductivePattern.test(objectName);
 
+                    // The GLB stores each anatomical structure as a catalog-key
+                    // owner group with one or more mesh children. Resolve the
+                    // nearest catalog owner, not just metadata on the mesh.
+                    let owner = obj;
+                    let ownerInfo = null;
+                    while (owner && !ownerInfo) {
+                        const ownerName = String(owner.name || '').trim().toLowerCase();
+                        ownerInfo = catalogEntries.get(owner.name) ||
+                            [...catalogEntries.entries()].find(([key]) => key.toLowerCase() === ownerName)?.[1] || null;
+                        if (!ownerInfo) owner = owner.parent;
+                    }
+
+                    let parent = obj;
+                    let system = ownerInfo?.system ||
+                        (explicitNerveKeys.has(normalizedName) ? 'nerves' : '');
+                    let excluded = excludedReproductiveKeys.has(normalizedName) ||
+                        ownerInfo?.category === 'Reproductive' ||
+                        catalogEntries.get(objectName)?.category === 'Reproductive' ||
+                        excludedReproductivePattern.test(objectName);
+
+                    // Check every ancestor for a reproductive catalog owner.
                     while (parent) {
                         const name = String(parent.name || '');
                         const lowerName = name.trim().toLowerCase();
-                        if (excludedReproductiveKeys.has(lowerName) || excludedReproductivePattern.test(name)) excluded = true;
+                        const parentInfo = catalogEntries.get(parent.name) ||
+                            [...catalogEntries.entries()].find(([key]) => key.toLowerCase() === lowerName)?.[1];
+                        if (excludedReproductiveKeys.has(lowerName) ||
+                            parentInfo?.category === 'Reproductive' ||
+                            excludedReproductivePattern.test(name)) excluded = true;
                         if (!system && explicitNerveKeys.has(lowerName)) system = 'nerves';
                         if (!system && systemNames.includes(lowerName)) system = lowerName;
                         if (!system && nerveNamePattern.test(name)) system = 'nerves';
@@ -2856,9 +2875,16 @@ button:active{transform:scale(.97)}
                         obj.visible = false;
                         return;
                     }
+
+                    // Register the owning catalog system on each mesh. This is
+                    // essential for structures split into nested GLB primitives.
+                    if (obj.isMesh && ownerInfo?.system) {
+                        system = ownerInfo.system;
+                        meshSystems.set(obj, system);
+                    }
                     if (!obj.isMesh || !system) return;
 
-                    const catalogColor = catalogColors.get(objectName);
+                    const catalogColor = ownerInfo?.color || catalogColors.get(objectName);
                     let color = system === 'nerves' ? systemPalette.nerves : (catalogColor || systemPalette[system]);
                     if (system === 'organs' && !catalogColor) color = organPalette[hashColorIndex(objectName || 'organ')];
 
@@ -2887,37 +2913,19 @@ button:active{transform:scale(.97)}
                     });
                     await applyNaturalColors(anatomyRoot);
 
-                    // حذف قطعی اجزای تناسلی از کل صحنه، حتی اگر در مدل به‌صورت
-                    // گروه والد و چند مش فرزند تعریف شده باشند.
-                    const reproductivePattern = /genital|reproductive|penis|testis|testes|scrot|spermatic|prostate|seminal|vas.?deferens|ovary|uterus|vagina|vulva|clitoris/i;
-                    const reproductiveRoots = [];
+                    // اطمینان نهایی: هر مشی که در مرحله تشخیص ساختار تناسلی
+                    // علامت‌گذاری شده، در تمام لایه‌ها مخفی باقی بماند.
                     anatomyRoot.traverse(obj => {
-                        const name = String(obj.name || '');
-                        if (reproductivePattern.test(name)) {
-                            reproductiveRoots.push(obj);
-                        }
-                    });
-                    reproductiveRoots.forEach(root => {
-                        root.traverse(child => {
-                            excludedMeshes.add(child);
-                            child.visible = false;
-                        });
-                        root.visible = false;
+                        if (excludedMeshes.has(obj)) obj.visible = false;
                     });
 
-                    // نگاشت صریح کل شاخه عصبی به لایه nerves؛ این کار باعث می‌شود
-                    // رشته‌ها و اجزای زیرمجموعه همگی با انتخاب این لایه نمایش داده شوند.
+                    // شمارش مش‌های عصبی واقعی که از catalog به دست آمده‌اند.
+                    let nerveMeshCount = 0;
                     anatomyRoot.traverse(obj => {
-                        const name = String(obj.name || '').trim().toLowerCase();
-                        if (name === 'nerves' || name === 'nervous_system' ||
-                            name === 'cranial_nerves' || name === 'spinal_cord' ||
-                            nerveNamePattern.test(name)) {
-                            obj.traverse(child => {
-                                meshSystems.set(child, 'nerves');
-                            });
-                            meshSystems.set(obj, 'nerves');
-                        }
+                        if (obj.isMesh && meshSystems.get(obj) === 'nerves' &&
+                            !excludedMeshes.has(obj)) nerveMeshCount++;
                     });
+                    console.info('Anatomy nerve meshes registered:', nerveMeshCount);
 
                     const box = new THREE.Box3().setFromObject(anatomyRoot);
                     modelCenter = box.getCenter(new THREE.Vector3());
