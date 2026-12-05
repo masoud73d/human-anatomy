@@ -2499,7 +2499,7 @@ button:active{transform:scale(.97)}
                     });
                 });
 
-                toggleScannerBtn.addEventListener('click', function () {
+                if (toggleScannerBtn) toggleScannerBtn.addEventListener('click', function () {
                     scannerActive = !scannerActive;
                     const beam = document.getElementById('scanner-line');
                     beam.classList.toggle('paused', !scannerActive);
@@ -2669,6 +2669,14 @@ button:active{transform:scale(.97)}
             document.getElementById('detail-modal').classList.remove('open');
         }
     </script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
 <script type="module">
         import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
         import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js';
@@ -2824,4 +2832,3 @@ button:active{transform:scale(.97)}
     </script>
 </body>
 </html>
-```
