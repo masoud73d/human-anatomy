@@ -2720,6 +2720,10 @@ button:active{transform:scale(.97)}
             let activeView = 'front';
             const layerGroups = {};
             const systemNames = ['skin','skeleton','muscles','organs','vessels','nerves','joints'];
+            const nerveNamePattern = /nerve|nerv|neuro|gangli|plexus/i;
+            const excludedReproductivePattern = /genital|reproductive|penis|testis|testes|scrot|spermatic|prostate|seminal|vas.?deferens|ovary|uterus|vagina|vulva|clitoris/i;
+            const meshSystems = new WeakMap();
+            const excludedMeshes = new WeakSet();
 
             function resize() {
                 const w = Math.max(1, host.clientWidth);
@@ -2751,14 +2755,15 @@ button:active{transform:scale(.97)}
 
             window.__setAnatomyLayer = (layer) => {
                 if (!anatomyRoot) return;
-                const visibility = {
-                    all:      { muscles:true, skeleton:true, organs:true, vessels:true, nerves:true, joints:true, skin:false },
-                    muscles:  { muscles:true },
-                    bones:    { skeleton:true },
-                    nerves:   { nerves:true }
-                }[layer] || { muscles:true, skeleton:true, organs:true, vessels:true, nerves:true, joints:true };
-                systemNames.forEach(name => {
-                    if (layerGroups[name]) layerGroups[name].visible = !!visibility[name];
+                const allowed = {
+                    all: new Set(['muscles','skeleton','organs','vessels','nerves','joints']),
+                    muscles: new Set(['muscles']),
+                    bones: new Set(['skeleton']),
+                    nerves: new Set(['nerves'])
+                }[layer] || new Set(['muscles','skeleton','organs','vessels','nerves','joints']);
+                anatomyRoot.traverse(obj => {
+                    if (!obj.isMesh) return;
+                    obj.visible = !excludedMeshes.has(obj) && allowed.has(meshSystems.get(obj));
                 });
             };
 
@@ -2768,7 +2773,7 @@ button:active{transform:scale(.97)}
                     skeleton: '#e8d8b8',
                     organs: '#c86b55',
                     vessels: '#bd3445',
-                    nerves: '#e2bd43',
+                    nerves: '#6841a5',
                     joints: '#d8b78f',
                     skin: '#d9a58f'
                 };
@@ -2798,30 +2803,41 @@ button:active{transform:scale(.97)}
                 };
 
                 root.traverse(obj => {
-                    if (!obj.isMesh) return;
+                    const objectName = String(obj.name || '');
                     let parent = obj;
                     let system = '';
-                    while (parent && !system) {
-                        if (systemNames.includes(parent.name)) system = parent.name;
+                    let excluded = false;
+                    while (parent) {
+                        const name = String(parent.name || '');
+                        if (excludedReproductivePattern.test(name)) excluded = true;
+                        const lowerName = name.toLowerCase();
+                        if (!system && systemNames.includes(lowerName)) system = lowerName;
+                        if (!system && nerveNamePattern.test(name)) system = 'nerves';
                         parent = parent.parent;
                     }
+                    if (!system && nerveNamePattern.test(objectName)) system = 'nerves';
+                    if (obj.isMesh) {
+                        meshSystems.set(obj, system);
+                        if (excluded) excludedMeshes.add(obj);
+                        if (excluded) obj.visible = false;
+                    }
+                    if (!obj.isMesh || !system) return;
 
                     const catalogColor = catalogColors.get(obj.name);
-                    let color = catalogColor || systemPalette[system];
+                    let color = system === 'nerves' ? systemPalette.nerves : (catalogColor || systemPalette[system]);
                     if (system === 'organs' && !catalogColor) color = organPalette[hashColorIndex(obj.name || 'organ')];
-                    if (!color) return;
 
                     const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
                     const tinted = mats.map(material => {
                         const copy = material.clone();
-                        copy.color.set(color);
+                        if (color) copy.color.set(color);
                         copy.vertexColors = false;
                         copy.roughness = 0.78;
                         copy.metalness = 0.0;
                         return copy;
                     });
                     obj.material = Array.isArray(obj.material) ? tinted : tinted[0];
-                });
+                });;
             }
 
             const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
