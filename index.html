@@ -2724,12 +2724,34 @@ button:active{transform:scale(.97)}
             document.getElementById('modal-function').textContent = item.func;
             document.getElementById('modal-details').textContent = item.details;
 
-            document.getElementById('detail-modal').classList.add('open');
+            const detailModal = document.getElementById('detail-modal');
+            detailModal.classList.add('open');
+            if (!detailModal.__backEntry) {
+                try {
+                    history.pushState({ __anatomyDetail: true }, '', location.href);
+                    detailModal.__backEntry = true;
+                } catch (error) {}
+            }
         }
 
-        function closeDetailModal() {
-            document.getElementById('detail-modal').classList.remove('open');
+        function closeDetailModal(fromPopState = false) {
+            const detailModal = document.getElementById('detail-modal');
+            if (!detailModal.classList.contains('open')) return;
+            detailModal.classList.remove('open');
+            if (detailModal.__backEntry) {
+                detailModal.__backEntry = false;
+                if (!fromPopState) {
+                    try { history.back(); } catch (error) {}
+                }
+            }
         }
+
+        window.addEventListener('popstate', function () {
+            const detailModal = document.getElementById('detail-modal');
+            if (detailModal && detailModal.classList.contains('open')) {
+                closeDetailModal(true);
+            }
+        });
     </script>
 <script type="importmap">
 {
