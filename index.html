@@ -3009,63 +3009,72 @@ button:active{transform:scale(.97)}
         })();
     </script>
 
-    <div id="page-scrollbar" aria-label="پیمایش صفحه" role="scrollbar"
-         aria-controls="page-content" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div id="page-scrollbar-thumb"></div>
-    </div>
     <script>
     (() => {
+        // روان‌سازی اسکرول‌بار سفارشی: فقط یک فریم به‌روزرسانی در هر فریم نمایشگر
         const rail = document.getElementById('page-scrollbar');
         const thumb = document.getElementById('page-scrollbar-thumb');
         if (!rail || !thumb) return;
         let dragging = false;
-        let startY = 0;
-        let startTop = 0;
-        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
-        function metrics() {
-            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        let pointerStart = 0;
+        let scrollStart = 0;
+        let rafPending = false;
+        const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+        const getMetrics = () => {
+            const doc = document.documentElement;
+            const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
             const railHeight = rail.clientHeight;
-            const thumbHeight = maxScroll === 0 ? railHeight : Math.max(48, railHeight * window.innerHeight / document.documentElement.scrollHeight);
-            return { maxScroll, railHeight, thumbHeight, maxTop: Math.max(0, railHeight - thumbHeight) };
-        }
-        function refresh() {
-            const m = metrics();
+            const thumbHeight = Math.min(railHeight, Math.max(52, railHeight * window.innerHeight / Math.max(doc.scrollHeight, 1)));
+            return { doc, maxScroll, railHeight, thumbHeight, maxTop: Math.max(0, railHeight - thumbHeight) };
+        };
+        function update() {
+            rafPending = false;
+            const m = getMetrics();
             rail.hidden = m.maxScroll <= 2;
             if (rail.hidden) return;
-            const top = m.maxScroll ? (window.scrollY / m.maxScroll) * m.maxTop : 0;
+            const top = m.maxScroll ? (m.doc.scrollTop / m.maxScroll) * m.maxTop : 0;
             thumb.style.height = m.thumbHeight + 'px';
-            thumb.style.transform = 'translateY(' + top + 'px)';
-            rail.setAttribute('aria-valuenow', String(Math.round(m.maxScroll ? window.scrollY / m.maxScroll * 100 : 0)));
+            thumb.style.transform = 'translate3d(0,' + top + 'px,0)';
+            rail.setAttribute('aria-valuenow', String(Math.round(m.maxScroll ? m.doc.scrollTop / m.maxScroll * 100 : 0)));
         }
-        function scrollFromTop(top) {
-            const m = metrics();
-            window.scrollTo({ top: m.maxTop ? clamp(top, 0, m.maxTop) / m.maxTop * m.maxScroll : 0, behavior: 'auto' });
+        function scheduleUpdate() {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(update);
+        }
+        function setScrollFromPointer(clientY) {
+            const m = getMetrics();
+            if (!m.maxTop) return;
+            const delta = clientY - pointerStart;
+            m.doc.scrollTop = clamp(scrollStart + delta / m.maxTop * m.maxScroll, 0, m.maxScroll);
+            scheduleUpdate();
         }
         thumb.addEventListener('pointerdown', e => {
+            const m = getMetrics();
             dragging = true;
-            startY = e.clientY;
-            startTop = (window.scrollY / Math.max(1, metrics().maxScroll)) * metrics().maxTop;
+            pointerStart = e.clientY;
+            scrollStart = m.doc.scrollTop;
             thumb.setPointerCapture(e.pointerId);
             e.preventDefault();
         });
         thumb.addEventListener('pointermove', e => {
-            if (!dragging) return;
-            scrollFromTop(startTop + e.clientY - startY);
+            if (dragging) setScrollFromPointer(e.clientY);
         });
-        const stopDrag = () => { dragging = false; };
-        thumb.addEventListener('pointerup', stopDrag);
-        thumb.addEventListener('pointercancel', stopDrag);
+        const stop = () => { dragging = false; };
+        thumb.addEventListener('pointerup', stop);
+        thumb.addEventListener('pointercancel', stop);
         rail.addEventListener('pointerdown', e => {
             if (e.target === thumb) return;
             const rect = rail.getBoundingClientRect();
-            const m = metrics();
-            scrollFromTop(e.clientY - rect.top - m.thumbHeight / 2);
+            const m = getMetrics();
+            const thumbCenter = e.clientY - rect.top;
+            m.doc.scrollTop = clamp((thumbCenter - m.thumbHeight / 2) / Math.max(1,m.maxTop), 0, 1) * m.maxScroll;
+            scheduleUpdate();
         });
-        window.addEventListener('scroll', refresh, { passive: true });
-        window.addEventListener('resize', refresh);
-        if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(document.body);
-        window.addEventListener('load', refresh, { once: true });
-        refresh();
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate, { passive: true });
+        if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.body);
+        scheduleUpdate();
     })();
     </script>
 
