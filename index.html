@@ -393,6 +393,52 @@
             50% { top: 92%; opacity: 0.95; }
         }
 
+        #human-anatomy-3d {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 480px;
+            max-width: 760px;
+            z-index: 2;
+            background: transparent;
+            --poster-color: transparent;
+            --progress-bar-color: #0284c7;
+            --progress-bar-height: 3px;
+        }
+        .model-progress {
+            width: 180px;
+            height: 4px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(2,132,199,.16);
+        }
+        .model-progress span {
+            display:block;width:40%;height:100%;
+            background:linear-gradient(90deg,#0284c7,#7c3aed);
+            animation:modelLoading 1.1s ease-in-out infinite alternate;
+        }
+        @keyframes modelLoading { from { transform:translateX(-20%); } to { transform:translateX(160%); } }
+        .model-view-controls {
+            position:absolute;z-index:5;top:52px;left:12px;
+            display:flex;gap:7px;flex-wrap:wrap;
+        }
+        .model-view-controls button {
+            border:1px solid rgba(2,132,199,.3);
+            border-radius:12px;padding:8px 12px;
+            background:rgba(255,255,255,.9);color:#075985;
+            font:700 12px inherit;cursor:pointer;
+            box-shadow:0 4px 12px rgba(15,23,42,.08);
+            backdrop-filter:blur(10px);
+        }
+        .model-view-controls button.active {
+            color:white;background:linear-gradient(135deg,#0284c7,#2563eb);
+        }
+        @media(max-width:640px) {
+            #human-anatomy-3d { min-height:440px; }
+            .model-view-controls { top:48px;left:8px;gap:5px; }
+            .model-view-controls button { padding:7px 9px;font-size:11px; }
+        }
+
         #human-anatomy-svg {
             width: 100%;
             height: 92%;
@@ -428,6 +474,11 @@
         }
 
         /* کنترلرهای لایه‌ها و کارت پیش‌نمایش عضو انتخاب‌شده */
+
+        .model-credit {
+            margin-top:10px;font-size:11px;line-height:1.6;
+            color:#64748b;text-align:center;
+        }
         .viewer-controls-box {
             display: flex;
             flex-direction: column;
@@ -1030,314 +1081,32 @@
                 <div class="hud-badge hud-top-right">ANATOMY // FRONT + BACK</div>
                 <div class="hud-badge hud-top-left">REALISTIC MUSCLE ATLAS</div>
                 <div id="scanner-line" class="scanner-beam"></div>
+                <div class="model-view-controls" aria-label="زاویه دید مدل سه‌بعدی">
+                    <button type="button" id="view-front-3d" class="active">نمای جلو</button>
+                    <button type="button" id="view-back-3d">نمای پشت</button>
+                    <button type="button" id="view-spin-3d">چرخش خودکار</button>
+                </div>
 
-                <!-- تصویر برداری سایه‌روشن چندلایه از بدن انسان -->
-                <svg id="human-anatomy-svg" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مدل چندلایه بافت بدن انسان شامل عضلات، استخوان‌ها، اندام‌های داخلی و شبکه عصبی">
-                    <defs>
-                        <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#f3c6a5" stop-opacity="0.88"/>
-                            <stop offset="50%" stop-color="#fad7be" stop-opacity="0.72"/>
-                            <stop offset="100%" stop-color="#e3ad88" stop-opacity="0.9"/>
-                        </linearGradient>
-                        <linearGradient id="muscleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#f43f5e"/>
-                            <stop offset="55%" stop-color="#e11d48"/>
-                            <stop offset="100%" stop-color="#9f1239"/>
-                        </linearGradient>
-                        <linearGradient id="boneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#f8fafc"/>
-                            <stop offset="65%" stop-color="#e2e8f0"/>
-                            <stop offset="100%" stop-color="#94a3b8"/>
-                        </linearGradient>
-                        <radialGradient id="heartGrad" cx="40%" cy="35%" r="65%">
-                            <stop offset="0%" stop-color="#fb7185"/>
-                            <stop offset="65%" stop-color="#e11d48"/>
-                            <stop offset="100%" stop-color="#881337"/>
-                        </radialGradient>
-                        <linearGradient id="lungGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#f9a8d4"/>
-                            <stop offset="100%" stop-color="#db2777"/>
-                        </linearGradient>
-                        <linearGradient id="liverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#c2410c"/>
-                            <stop offset="100%" stop-color="#7c2d12"/>
-                        </linearGradient>
-                        <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#f472b6"/>
-                            <stop offset="100%" stop-color="#9333ea"/>
-                        </linearGradient>
-                    </defs>
+                <!-- مدل واقعی سه‌بعدی عضلات و اسکلت بدن -->
+                <model-viewer
+                    id="human-anatomy-3d"
+                    src="https://cdn.jsdelivr.net/gh/tiralonghipol/free-muscles@main/public/anatomy.glb"
+                    alt="مدل سه‌بعدی آناتومی عضلات و اسکلت بدن انسان"
+                    camera-controls
+                    touch-action="pan-y"
+                    interaction-prompt="auto"
+                    shadow-intensity="1.1"
+                    exposure="1.05"
+                    environment-image="neutral"
+                    camera-orbit="0deg 75deg 2.55m"
+                    field-of-view="30deg"
+                    min-camera-orbit="-180deg 15deg 1.8m"
+                    max-camera-orbit="180deg 165deg 4m"
+                    style="width:100%;height:100%;background:transparent;--poster-color:transparent;">
+                    <div slot="progress-bar" class="model-progress"><span></span></div>
+                </model-viewer>
 
-                    <!-- لایه ۱: نمای قدامی بدن و بافت عضلانی -->
-                    <g id="layer-muscles" class="svg-layer" style="opacity: 0.78;">
-                        <path d="M180,24 C205,24 222,42 222,68 C222,86 212,100 202,108 L204,126 C236,134 264,146 276,168 C290,194 302,248 314,306 C318,324 304,334 292,324 C278,282 266,232 254,196 L246,320 C242,344 236,360 234,376 L242,494 L236,612 C236,622 214,624 210,612 L202,496 L186,396 L174,396 L158,496 L150,612 C146,624 124,622 124,612 L118,494 L126,376 C124,360 118,344 114,320 L106,196 C94,232 82,282 68,324 C56,334 42,324 46,306 C58,248 70,194 84,168 C96,146 124,134 156,126 L158,108 C148,100 138,86 138,68 C138,42 155,24 180,24 Z"
-                              fill="url(#skinGrad)" stroke="#9a6b4c" stroke-width="2"/>
-
-                        <!-- فیبرهای عضلانی سینه، شکم، بازوها و پاها -->
-                        <path d="M126,146 C146,140 166,144 177,154 L175,186 C154,190 132,184 122,168 Z" fill="url(#muscleGrad)" opacity="0.72"/>
-                        <path d="M234,146 C214,140 194,144 183,154 L185,186 C206,190 228,184 238,168 Z" fill="url(#muscleGrad)" opacity="0.72"/>
-                        <rect x="161" y="196" width="16" height="24" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
-                        <rect x="183" y="196" width="16" height="24" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
-                        <rect x="162" y="226" width="15" height="24" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
-                        <rect x="183" y="226" width="15" height="24" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
-                        <rect x="163" y="256" width="14" height="22" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
-                        <rect x="183" y="256" width="14" height="22" rx="6" fill="url(#muscleGrad)" opacity="0.65"/>
-                        <path d="M84,172 C104,158 118,176 112,208 L92,204 C86,192 82,182 84,172 Z" fill="url(#muscleGrad)" opacity="0.75"/>
-                        <path d="M276,172 C256,158 242,176 248,208 L268,204 C274,192 278,182 276,172 Z" fill="url(#muscleGrad)" opacity="0.75"/>
-                        <ellipse cx="144" cy="436" rx="16" ry="48" fill="url(#muscleGrad)" opacity="0.68"/>
-                        <ellipse cx="216" cy="436" rx="16" ry="48" fill="url(#muscleGrad)" opacity="0.68"/>
-                        <ellipse cx="138" cy="544" rx="13" ry="42" fill="url(#muscleGrad)" opacity="0.65"/>
-                        <ellipse cx="222" cy="544" rx="13" ry="42" fill="url(#muscleGrad)" opacity="0.65"/>
-
-                        <!-- جزئیات فیبرهای عضلانی قدامی -->
-                        <g fill="none" stroke="#ffd0b5" stroke-linecap="round" opacity=".82">
-                            <g stroke-width="1.5">
-                                <path d="M126 151 Q145 158 171 178 M128 158 Q148 166 171 183 M132 166 Q151 174 172 187"/>
-                                <path d="M234 151 Q215 158 189 178 M232 158 Q212 166 189 183 M228 166 Q209 174 188 187"/>
-                                <path d="M88 177 Q101 185 108 203 M91 184 Q102 194 108 213 M272 177 Q259 185 252 203 M269 184 Q258 194 252 213"/>
-                                <path d="M130 395 Q145 415 149 447 M136 392 Q151 416 154 448 M230 395 Q215 415 211 447 M224 392 Q209 416 206 448"/>
-                                <path d="M128 424 Q142 445 144 470 M232 424 Q218 445 216 470"/>
-                                <path d="M132 520 Q142 538 140 566 M228 520 Q218 538 220 566"/>
-                            </g>
-                            <g stroke="#7e2634" stroke-width="1.2" opacity=".55">
-                                <path d="M161 198 L176 218 M183 198 L198 218 M162 226 L177 248 M183 226 L198 248 M163 256 L177 278 M183 256 L197 278"/>
-                                <path d="M116 220 Q126 240 130 260 M244 220 Q234 240 230 260"/>
-                            </g>
-                        </g>
-                        <!-- لبه‌های روشن برای حجم طبیعی عضلات -->
-                        <g fill="none" stroke="#ffe0ca" stroke-width="2.4" stroke-linecap="round" opacity=".7">
-                            <path d="M120 145 Q145 132 170 148 M190 148 Q215 132 240 145"/>
-                            <path d="M126 378 Q144 366 160 382 M200 382 Q216 366 234 378"/>
-                            <path d="M124 492 Q139 484 151 496 M209 496 Q221 484 236 492"/>
-                        </g>
-                    </g>
-
-
-                        <!-- پرداخت حرفه‌ای عضلات قدامی: سایه‌روشن، حجم و فیبرهای جهت‌دار -->
-                        <defs>
-                          <linearGradient id="atlasFlesh" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#f4b39b"/><stop offset=".34" stop-color="#c96e5c"/>
-                            <stop offset=".72" stop-color="#9d4844"/><stop offset="1" stop-color="#71363a"/>
-                          </linearGradient>
-                          <linearGradient id="atlasHighlight" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#ffe0cc" stop-opacity=".9"/><stop offset="1" stop-color="#e99a83" stop-opacity=".08"/>
-                          </linearGradient>
-                          <pattern id="fiberTexture" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
-                            <path d="M0 0V7" stroke="#ffe0cc" stroke-width="1" opacity=".22"/>
-                          </pattern>
-                        </defs>
-                        <g stroke="#873e3d" stroke-width="1.25" stroke-linejoin="round">
-                          <!-- سینه‌ای بزرگ و مرز جناغ -->
-                          <path d="M126 145 Q148 132 176 151 Q178 171 169 188 Q146 194 126 176 Q116 160 126 145Z" fill="url(#atlasFlesh)"/>
-                          <path d="M234 145 Q212 132 184 151 Q182 171 191 188 Q214 194 234 176 Q244 160 234 145Z" fill="url(#atlasFlesh)"/>
-                          <path d="M132 149 Q151 143 171 157 M228 149 Q209 143 189 157" fill="none" stroke="#ffd0b8" stroke-width="2" opacity=".75"/>
-                          <!-- دلتوئید و بازو -->
-                          <path d="M91 158 Q110 142 125 158 Q132 179 116 203 Q98 210 86 190Z M269 158 Q250 142 235 158 Q228 179 244 203 Q262 210 274 190Z" fill="url(#atlasFlesh)"/>
-                          <path d="M88 202 Q106 196 113 216 L103 276 Q92 292 78 281 L76 238Z M272 202 Q254 196 247 216 L257 276 Q268 292 282 281 L284 238Z" fill="url(#atlasFlesh)"/>
-                          <!-- عضلات راست شکمی -->
-                          <path d="M159 194 Q171 190 178 198 L176 280 Q166 290 158 280Z M201 194 Q189 190 182 198 L184 280 Q194 290 202 280Z" fill="url(#atlasFlesh)"/>
-                          <!-- مایل خارجی شکم -->
-                          <path d="M124 190 Q143 190 155 211 L151 266 Q137 278 122 254 Q116 222 124 190Z M236 190 Q217 190 205 211 L209 266 Q223 278 238 254 Q244 222 236 190Z" fill="url(#atlasFlesh)"/>
-                          <!-- چهارسر ران -->
-                          <path d="M130 363 Q150 351 172 372 L167 455 Q159 478 145 487 Q128 468 126 429Z M230 363 Q210 351 188 372 L193 455 Q201 478 215 487 Q232 468 234 429Z" fill="url(#atlasFlesh)"/>
-                          <path d="M150 382 Q159 401 153 448 M170 379 Q176 407 164 464 M210 382 Q201 401 207 448 M190 379 Q184 407 196 464" fill="none" stroke="#f6c1a8" stroke-width="2" opacity=".7"/>
-                          <!-- عضلات ساق -->
-                          <path d="M130 493 Q146 484 157 504 L153 566 Q145 584 135 576 Q125 546 130 493Z M230 493 Q214 484 203 504 L207 566 Q215 584 225 576 Q235 546 230 493Z" fill="url(#atlasFlesh)"/>
-                        </g>
-                        <g fill="none" stroke="#ffd7c3" stroke-width="1.15" opacity=".66" stroke-linecap="round">
-                          <path d="M128 155 Q145 166 165 181 M132 162 Q149 174 166 187 M232 155 Q215 166 195 181 M228 162 Q211 174 194 187"/>
-                          <path d="M164 202 L164 274 M170 204 L170 278 M196 204 L196 278 M190 202 L190 274"/>
-                          <path d="M126 204 Q139 224 148 248 M132 214 Q142 236 150 258 M234 204 Q221 224 212 248 M228 214 Q218 236 210 258"/>
-                          <path d="M134 390 Q145 410 146 454 M142 386 Q153 414 154 466 M226 390 Q215 410 214 454 M218 386 Q207 414 206 466"/>
-                        </g>
-                        <g fill="url(#fiberTexture)" opacity=".55">
-                          <path d="M126 145 Q148 132 176 151 L169 188 Q146 194 126 176Z"/>
-                          <path d="M234 145 Q212 132 184 151 L191 188 Q214 194 234 176Z"/>
-                          <path d="M130 363 Q150 351 172 372 L167 455 Q159 478 145 487 Q128 468 126 429Z"/>
-                          <path d="M230 363 Q210 351 188 372 L193 455 Q201 478 215 487 Q232 468 234 429Z"/>
-                        </g>
-
-                    <!-- لایه ۲: سیستم اسکلتی نمای قدامی -->
-                    <g id="layer-skeleton" class="svg-layer" style="opacity: 0.88;">
-                        <ellipse cx="180" cy="62" rx="27" ry="30" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.6"/>
-                        <circle cx="169" cy="60" r="5" fill="#1e293b"/>
-                        <circle cx="191" cy="60" r="5" fill="#1e293b"/>
-                        <path d="M170,82 Q180,92 190,82 L186,95 L174,95 Z" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.4"/>
-
-                        <!-- ستون فقرات و قفسه سینه -->
-                        <line x1="180" y1="96" x2="180" y2="318" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
-                        <line x1="180" y1="128" x2="180" y2="218" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
-                        <path d="M180,136 C154,134 134,146 134,160 C134,168 154,164 180,160" fill="none" stroke="#64748b" stroke-width="4.2" stroke-linecap="round"/>
-                        <path d="M180,136 C206,134 226,146 226,160 C226,168 206,164 180,160" fill="none" stroke="#64748b" stroke-width="4.2" stroke-linecap="round"/>
-                        <path d="M180,154 C150,152 130,166 130,180 C130,188 152,182 180,178" fill="none" stroke="#64748b" stroke-width="4.2" stroke-linecap="round"/>
-                        <path d="M180,154 C210,152 230,166 230,180 C230,188 208,182 180,178" fill="none" stroke="#64748b" stroke-width="4.2" stroke-linecap="round"/>
-                        <path d="M180,172 C152,172 134,186 136,200 C138,208 156,200 180,196" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M180,172 C208,172 226,186 224,200 C222,208 204,200 180,196" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M180,192 C158,194 144,206 148,216" fill="none" stroke="#64748b" stroke-width="3.4" stroke-linecap="round"/>
-                        <path d="M180,192 C202,194 216,206 212,216" fill="none" stroke="#64748b" stroke-width="3.4" stroke-linecap="round"/>
-
-                        <!-- کمربند لگنی -->
-                        <path d="M132,300 C142,286 164,294 180,312 C196,294 218,286 228,300 C236,316 222,340 202,346 L180,362 L158,346 C138,340 124,316 132,300 Z"
-                              fill="url(#boneGrad)" stroke="#64748b" stroke-width="2"/>
-
-                        <!-- استخوان‌های بازو، ساعد، ران و ساق -->
-                        <line x1="94" y1="184" x2="74" y2="252" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/>
-                        <line x1="74" y1="256" x2="58" y2="314" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
-                        <line x1="266" y1="184" x2="286" y2="252" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/>
-                        <line x1="286" y1="256" x2="302" y2="314" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
-                        <line x1="150" y1="352" x2="140" y2="486" stroke="#64748b" stroke-width="7.5" stroke-linecap="round"/>
-                        <line x1="138" y1="494" x2="134" y2="604" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
-                        <line x1="210" y1="352" x2="220" y2="486" stroke="#64748b" stroke-width="7.5" stroke-linecap="round"/>
-                        <line x1="222" y1="494" x2="226" y2="604" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
-                    </g>
-
-                    <!-- لایه ۳: اندام‌های داخلی نمای قدامی -->
-                    <g id="layer-organs" class="svg-layer" style="opacity: 0.96;">
-                        <path d="M160,54 C158,40 170,34 180,36 C190,34 202,40 200,54 C204,64 196,74 180,74 C164,74 156,64 160,54 Z"
-                              fill="url(#brainGrad)" stroke="#fbcfe8" stroke-width="1.2"/>
-                        <path d="M174,142 C154,138 140,154 140,180 C140,194 154,198 172,192 Z"
-                              fill="url(#lungGrad)" stroke="#fbcfe8" stroke-width="1.2"/>
-                        <path d="M186,142 C206,138 220,154 220,180 C220,194 206,198 188,192 Z"
-                              fill="url(#lungGrad)" stroke="#fbcfe8" stroke-width="1.2"/>
-                        <path d="M185,162 C193,156 203,162 201,174 C199,184 185,192 185,192 C185,192 172,184 171,174 C170,162 178,156 185,162 Z"
-                              fill="url(#heartGrad)" stroke="#ffe4e6" stroke-width="1.3"/>
-                        <path d="M144,204 C164,198 186,202 192,212 C182,222 154,224 142,216 Z"
-                              fill="url(#liverGrad)" stroke="#fed7aa" stroke-width="1.1"/>
-                        <path d="M190,210 C208,208 216,220 210,232 C202,240 186,234 184,222 Z"
-                              fill="#fb923c" stroke="#ffedd5" stroke-width="1.1"/>
-                        <ellipse cx="154" cy="242" rx="8" ry="13" fill="#be123c" stroke="#fecdd3" stroke-width="1"/>
-                        <ellipse cx="206" cy="242" rx="8" ry="13" fill="#be123c" stroke="#fecdd3" stroke-width="1"/>
-                        <rect x="152" y="244" width="56" height="44" rx="14" fill="#f59e0b" fill-opacity="0.72" stroke="#fef3c7" stroke-width="1.2"/>
-                        <path d="M158,254 L202,254 M158,265 L202,265 M158,276 L202,276" stroke="#fffbeb" stroke-width="2.5" stroke-linecap="round"/>
-                    </g>
-
-                    <!-- لایه ۴: شبکه عصبی نمای قدامی -->
-                    <g id="layer-nervous" class="svg-layer" style="opacity: 0.88;">
-                        <line x1="180" y1="74" x2="180" y2="306" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="4 2"/>
-                        <path d="M180,150 L118,186 L82,252 L64,312" fill="none" stroke="#0369a1" stroke-width="1.5" opacity="0.8"/>
-                        <path d="M180,150 L242,186 L278,252 L296,312" fill="none" stroke="#0369a1" stroke-width="1.5" opacity="0.8"/>
-                        <path d="M180,296 L150,356 L142,486 L136,600" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.82"/>
-                        <path d="M180,296 L210,356 L218,486 L224,600" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.82"/>
-                    </g>
-
-                    
-                    <!-- نمای پشتی بدن: اطلس عضلانی با جزئیات سطحی و عمقی -->
-                    <g id="layer-back-muscles" class="svg-layer" transform="translate(360 0)">
-                        <defs>
-                            <linearGradient id="backSkin" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0" stop-color="#b96f55"/><stop offset=".24" stop-color="#e7a487"/>
-                                <stop offset=".52" stop-color="#f3c1a4"/><stop offset=".78" stop-color="#d88e70"/><stop offset="1" stop-color="#a95e49"/>
-                            </linearGradient>
-                            <linearGradient id="backMuscle" x1="0" y1="0" x2="0.8" y2="1">
-                                <stop offset="0" stop-color="#f0ad91"/><stop offset=".38" stop-color="#c96e58"/><stop offset=".78" stop-color="#a94d43"/><stop offset="1" stop-color="#773b37"/>
-                            </linearGradient>
-                            <linearGradient id="tendon" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0" stop-color="#f7e6d5"/><stop offset=".5" stop-color="#fff5e9"/><stop offset="1" stop-color="#d8bba6"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- silhouette -->
-                        <path d="M180 24 C205 24 222 42 222 68 C222 86 212 100 202 108 L204 126
-                          C236 134 264 146 276 168 C290 194 302 248 314 306 C318 324 304 334 292 324
-                          C278 282 266 232 254 196 L246 320 C242 344 236 360 234 376 L242 494 L236 612
-                          C236 622 214 624 210 612 L202 496 L186 396 L174 396 L158 496 L150 612
-                          C146 624 124 622 124 612 L118 494 L126 376 C124 360 118 344 114 320
-                          L106 196 C94 232 82 282 68 324 C56 334 42 324 46 306 C58 248 70 194 84 168
-                          C96 146 124 134 156 126 L158 108 C148 100 138 86 138 68 C138 42 155 24 180 24Z"
-                          fill="url(#backSkin)" stroke="#9e6554" stroke-width="1.8"/>
-                        <!-- neck and trapezius -->
-                        <path d="M157 104 Q180 116 203 104 L210 139 Q180 158 150 139Z" fill="url(#backMuscle)" stroke="#9e5a4b" stroke-width="1"/>
-                        <path d="M157 126 Q132 130 105 158 Q122 178 148 190 L180 158Z" fill="url(#backMuscle)" stroke="#9e5a4b"/>
-                        <path d="M203 126 Q228 130 255 158 Q238 178 212 190 L180 158Z" fill="url(#backMuscle)" stroke="#9e5a4b"/>
-                        <!-- scapulae and posterior deltoids -->
-                        <path d="M104 158 Q125 138 151 151 Q164 169 151 202 Q128 218 105 194 Q94 177 104 158Z" fill="#b85e4d" stroke="#f0b49a" stroke-width="2"/>
-                        <path d="M256 158 Q235 138 209 151 Q196 169 209 202 Q232 218 255 194 Q266 177 256 158Z" fill="#b85e4d" stroke="#f0b49a" stroke-width="2"/>
-                        <!-- latissimus dorsi -->
-                        <path d="M145 174 Q160 166 176 178 L176 286 Q158 318 130 306 Q112 280 116 222 Q122 190 145 174Z" fill="url(#backMuscle)" stroke="#9b5146" stroke-width="1.5"/>
-                        <path d="M215 174 Q200 166 184 178 L184 286 Q202 318 230 306 Q248 280 244 222 Q238 190 215 174Z" fill="url(#backMuscle)" stroke="#9b5146" stroke-width="1.5"/>
-                        <!-- spinal erectors -->
-                        <path d="M174 145 Q166 190 170 280 Q172 314 180 326 Q188 314 190 280 Q194 190 186 145Z" fill="url(#tendon)" opacity=".92"/>
-                        <path d="M174 154 Q166 205 174 294 M186 154 Q194 205 186 294" fill="none" stroke="#a85b4e" stroke-width="4" stroke-linecap="round"/>
-                        <!-- fine muscle fibers -->
-                        <g fill="none" stroke="#f6c2a8" stroke-width="1.6" opacity=".8">
-                          <path d="M116 180 Q138 204 160 228 M112 198 Q136 222 160 246 M112 220 Q136 244 162 268 M120 250 Q142 270 164 288"/>
-                          <path d="M244 180 Q222 204 200 228 M248 198 Q224 222 200 246 M248 220 Q224 244 198 268 M240 250 Q218 270 196 288"/>
-                          <path d="M111 164 Q128 174 145 185 M249 164 Q232 174 215 185"/>
-                        </g>
-                        <!-- posterior arms: triceps and forearms -->
-                        <path d="M88 176 Q108 168 111 195 L92 278 Q83 302 70 310 Q67 286 74 250Z" fill="url(#backMuscle)" stroke="#9b5146"/>
-                        <path d="M272 176 Q252 168 249 195 L268 278 Q277 302 290 310 Q293 286 286 250Z" fill="url(#backMuscle)" stroke="#9b5146"/>
-                        <path d="M74 254 Q88 264 91 286 L72 322 Q61 326 58 314Z M286 254 Q272 264 269 286 L288 322 Q299 326 302 314Z" fill="#c77b62" stroke="#f0b49a"/>
-                        <!-- gluteal muscles -->
-                        <path d="M128 324 Q151 308 178 328 L176 376 Q155 397 130 376 Q115 352 128 324Z" fill="url(#backMuscle)" stroke="#914b42" stroke-width="1.5"/>
-                        <path d="M232 324 Q209 308 182 328 L184 376 Q205 397 230 376 Q245 352 232 324Z" fill="url(#backMuscle)" stroke="#914b42" stroke-width="1.5"/>
-                        <!-- hamstrings -->
-                        <path d="M128 382 Q150 370 171 396 L158 492 Q151 515 139 530 Q123 510 123 476Z" fill="url(#backMuscle)" stroke="#914b42"/>
-                        <path d="M232 382 Q210 370 189 396 L202 492 Q209 515 221 530 Q237 510 237 476Z" fill="url(#backMuscle)" stroke="#914b42"/>
-                        <!-- calf gastrocnemius and soleus -->
-                        <path d="M132 500 Q148 492 160 514 Q168 544 158 576 L151 606 Q132 616 126 600 L124 548Z" fill="url(#backMuscle)" stroke="#914b42"/>
-                        <path d="M228 500 Q212 492 200 514 Q192 544 202 576 L209 606 Q228 616 234 600 L236 548Z" fill="url(#backMuscle)" stroke="#914b42"/>
-                        <path d="M139 510 Q148 530 145 572 M221 510 Q212 530 215 572" fill="none" stroke="#f4c2a8" stroke-width="2.2"/>
-                        <!-- tendons -->
-                        <path d="M144 570 L140 615 L157 622 M216 570 L220 615 L203 622" fill="none" stroke="url(#tendon)" stroke-width="7" stroke-linecap="round"/>
-                        <!-- fiber accents across shoulder and thighs -->
-                        <g fill="none" stroke="#f4c0a5" stroke-width="1.4" opacity=".8">
-                          <path d="M106 174 Q120 190 130 204 M254 174 Q240 190 230 204 M132 400 Q146 420 150 448 M228 400 Q214 420 210 448 M130 430 L148 468 M230 430 L212 468"/>
-                        </g>
-
-                        <!-- جزئیات تکمیلی نمای خلفی: تفکیک عضلات و فیبرهای طبیعی -->
-                        <g fill="none" stroke="#f8c9b2" stroke-width="1.35" opacity=".76" stroke-linecap="round">
-                          <path d="M110 166 Q126 174 143 190 M116 174 Q132 184 148 199 M250 166 Q234 174 217 190 M244 174 Q228 184 212 199"/>
-                          <path d="M121 205 Q140 226 159 250 M117 222 Q137 244 159 267 M239 205 Q220 226 201 250 M243 222 Q223 244 201 267"/>
-                          <path d="M132 335 Q151 345 170 362 M228 335 Q209 345 190 362"/>
-                          <path d="M132 397 Q146 418 151 450 M139 393 Q153 420 157 463 M228 397 Q214 418 209 450 M221 393 Q207 420 203 463"/>
-                          <path d="M132 520 Q146 540 148 568 M228 520 Q214 540 212 568"/>
-                        </g>
-                        <g fill="none" stroke="#6f3536" stroke-width="1" opacity=".42">
-                          <path d="M180 158 L180 322 M174 160 Q168 220 174 292 M186 160 Q192 220 186 292"/>
-                          <path d="M128 324 Q153 314 178 330 M232 324 Q207 314 182 330"/>
-                        </g>
-
-                        <text x="180" y="18" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700" letter-spacing="2">POSTERIOR VIEW</text>
-                    </g>
-
-                    <!-- نقاط تعاملی درخشان روی اندام‌های اصلی بدن -->
-                    <g class="hotspot-node" data-id="brain" transform="translate(180, 54)">
-                        <circle class="hotspot-ring" r="10" fill="none" stroke="#7c3aed" stroke-width="2"/>
-                        <circle r="5.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.8"/>
-                    </g>
-
-                    <g class="hotspot-node" data-id="lungs" transform="translate(154, 166)">
-                        <circle class="hotspot-ring" r="10" fill="none" stroke="#db2777" stroke-width="2"/>
-                        <circle r="5.5" fill="#db2777" stroke="#ffffff" stroke-width="1.8"/>
-                    </g>
-
-                    <g class="hotspot-node" data-id="heart" transform="translate(186, 174)">
-                        <circle class="hotspot-ring" r="11" fill="none" stroke="#e11d48" stroke-width="2.2"/>
-                        <circle r="6" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
-                    </g>
-
-                    <g class="hotspot-node" data-id="liver" transform="translate(162, 212)">
-                        <circle class="hotspot-ring" r="10" fill="none" stroke="#c2410c" stroke-width="2"/>
-                        <circle r="5.5" fill="#c2410c" stroke="#ffffff" stroke-width="1.8"/>
-                    </g>
-
-                    <g class="hotspot-node" data-id="stomach" transform="translate(200, 222)">
-                        <circle class="hotspot-ring" r="10" fill="none" stroke="#d97706" stroke-width="2"/>
-                        <circle r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
-                    </g>
-
-                    <g class="hotspot-node" data-id="kidneys" transform="translate(154, 244)">
-                        <circle class="hotspot-ring" r="10" fill="none" stroke="#be123c" stroke-width="2"/>
-                        <circle r="5.5" fill="#be123c" stroke="#ffffff" stroke-width="1.8"/>
-                    </g>
-
-                    <g class="hotspot-node" data-id="small-intestine" transform="translate(180, 266)">
-                        <circle class="hotspot-ring" r="10" fill="none" stroke="#059669" stroke-width="2"/>
-                        <circle r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.8"/>
-                    </g>
-                </svg>
-
-                <div class="hud-badge hud-bottom">نمای جلو و پشت بدن • روی نقاط رنگی نمای جلو کلیک کنید</div>
+                <div class="hud-badge hud-bottom">برای چرخاندن مدل، انگشت را روی بدن بکشید؛ با دو انگشت بزرگ‌نمایی کنید</div>
             </div>
 
             <!-- کنترلر لایه‌ها و پیش‌نمایش سریع عضو انتخاب‌شده -->
@@ -1352,13 +1121,11 @@
                 </div>
 
                 <div id="layer-buttons-grid" class="layer-grid">
-                    <button type="button" class="layer-btn active" data-layer="all">نمای کامل (همه)</button>
-                    <button type="button" class="layer-btn" data-layer="muscles">بافت عضلانی</button>
-                    <button type="button" class="layer-btn" data-layer="skeleton">سیستم اسکلتی</button>
-                    <button type="button" class="layer-btn" data-layer="organs">اندام‌های داخلی</button>
-                    <button type="button" class="layer-btn" data-layer="nervous">شبکه عصبی</button>
-                    <button type="button" class="layer-btn" id="toggle-scanner-btn">اسکنر زیستی: روشن</button>
+                    <button type="button" class="layer-btn active" id="view-front-panel">نمای روبه‌رو</button>
+                    <button type="button" class="layer-btn" id="view-back-panel">نمای پشت</button>
+                    <button type="button" class="layer-btn" id="view-rotate-panel">چرخش ۳۶۰ درجه</button>
                 </div>
+                <p class="model-credit">مدل سه‌بعدی عضلات و اسکلت: Z‑Anatomy / Free Muscle • مجوز CC BY‑SA 4.0</p>
 
                 <div class="quick-preview-card" id="quick-preview-card">
                     <div class="qp-header">
@@ -2752,26 +2519,9 @@
         });
 
         function applyBodyLayer(layer) {
-            const muscles = document.getElementById('layer-muscles');
-            const backMuscles = document.getElementById('layer-back-muscles');
-            const skeleton = document.getElementById('layer-skeleton');
-            const organs = document.getElementById('layer-organs');
-            const nervous = document.getElementById('layer-nervous');
-
-            if (layer === 'all') {
-                muscles.style.opacity = '0.78';
-                backMuscles.style.opacity = '0.96';
-                skeleton.style.opacity = '0.88';
-                organs.style.opacity = '0.96';
-                nervous.style.opacity = '0.88';
-            } else {
-                muscles.style.opacity = layer === 'muscles' ? '1' : '0.12';
-                backMuscles.style.opacity = layer === 'muscles' ? '1' : '0.12';
-                skeleton.style.opacity = layer === 'skeleton' ? '1' : '0.12';
-                organs.style.opacity = layer === 'organs' ? '1' : '0.12';
-                nervous.style.opacity = layer === 'nervous' ? '1' : '0.12';
-            }
+            // لایه‌بندی SVG قدیمی حذف شده و نمایش اصلی اکنون مدل سه‌بعدی واقعی است.
         }
+
 
         function updateQuickPreview(id) {
             const item = ANATOMY_BY_ID.get(id);
@@ -2889,6 +2639,43 @@
         function closeDetailModal() {
             document.getElementById('detail-modal').classList.remove('open');
         }
+    </script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script>
+        (function () {
+            const viewer = document.getElementById('human-anatomy-3d');
+            if (!viewer) return;
+            const front = document.getElementById('view-front-3d');
+            const back = document.getElementById('view-back-3d');
+            const spin = document.getElementById('view-spin-3d');
+            const frontPanel = document.getElementById('view-front-panel');
+            const backPanel = document.getElementById('view-back-panel');
+            const spinPanel = document.getElementById('view-rotate-panel');
+            function setView(which) {
+                const isBack = which === 'back';
+                viewer.cameraOrbit = (isBack ? '180deg' : '0deg') + ' 75deg 2.55m';
+                [front,frontPanel].forEach(b => b && b.classList.toggle('active',!isBack));
+                [back,backPanel].forEach(b => b && b.classList.toggle('active',isBack));
+            }
+            function toggleSpin() {
+                viewer.autoRotate = !viewer.autoRotate;
+                [spin,spinPanel].forEach(b => b && b.classList.toggle('active',viewer.autoRotate));
+                if (viewer.autoRotate) viewer.setAttribute('auto-rotate','');
+                else viewer.removeAttribute('auto-rotate');
+            }
+            [front,frontPanel].forEach(b => b && b.addEventListener('click',() => setView('front')));
+            [back,backPanel].forEach(b => b && b.addEventListener('click',() => setView('back')));
+            [spin,spinPanel].forEach(b => b && b.addEventListener('click',toggleSpin));
+            viewer.addEventListener('error', () => {
+                const stage = viewer.closest('.body-stage');
+                if (stage && !stage.querySelector('.model-load-error')) {
+                    const note = document.createElement('div');
+                    note.className = 'model-load-error';
+                    note.textContent = 'بارگذاری مدل سه‌بعدی انجام نشد؛ اتصال اینترنت را بررسی کنید.';
+                    stage.appendChild(note);
+                }
+            });
+        })();
     </script>
 </body>
 </html>
