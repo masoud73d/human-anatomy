@@ -50,11 +50,11 @@
             top: 16%;
             right: 3px;
             bottom: 16%;
-            width: 9px;
+            width: 11px;
             border-radius: 999px;
-            background: linear-gradient(180deg, rgba(125, 211, 252, .62), rgba(56, 189, 248, .48));
-            border: 1px solid rgba(2, 132, 199, .62);
-            box-shadow: inset 0 0 5px rgba(255,255,255,.45), 0 0 9px rgba(14,165,233,.32);
+            background: linear-gradient(180deg, rgba(14, 165, 233, .48), rgba(2, 132, 199, .38));
+            border: 1px solid rgba(3, 105, 161, .72);
+            box-shadow: inset 0 0 4px rgba(255,255,255,.28), 0 0 12px rgba(2,132,199,.42);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             touch-action: none;
@@ -69,9 +69,9 @@
             width: 100%;
             min-height: 48px;
             border-radius: inherit;
-            background: linear-gradient(180deg, rgba(186, 230, 253, .96), rgba(56, 189, 248, .88) 52%, rgba(14, 165, 233, .82));
-            border: 1px solid rgba(2, 132, 199, .62);
-            box-shadow: 0 0 10px rgba(14,165,233,.42), inset 0 1px 2px rgba(255,255,255,.52);
+            background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 48%, #0284c7 100%);
+            border: 1px solid rgba(3, 105, 161, .88);
+            box-shadow: 0 0 13px rgba(2,132,199,.62), inset 0 1px 2px rgba(255,255,255,.48);
             touch-action: none;
             cursor: grab;
         }
@@ -80,20 +80,18 @@
             #page-scrollbar { right: 7px; width: 8px; }
         }
 
-        /* Native scrollbar fallback: keep the same pale glass-blue appearance. */
-        * {
-            scrollbar-width: thin;
-            scrollbar-color: rgba(56, 189, 248, .72) rgba(125, 211, 252, .18);
+        /* Hide browser-native scrollbar completely; the custom blue glass rail is the only one shown. */
+        html, body, * {
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
         }
-        *::-webkit-scrollbar { width: 9px; height: 9px; }
-        *::-webkit-scrollbar-track {
-            background: rgba(125, 211, 252, .18);
-            border-radius: 999px;
-        }
-        *::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, rgba(186, 230, 253, .92), rgba(56, 189, 248, .78));
-            border: 1px solid rgba(14, 165, 233, .48);
-            border-radius: 999px;
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        *::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            background: transparent !important;
         }
 
         body {
