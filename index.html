@@ -315,10 +315,8 @@
             height: 515px;
             border-radius: 20px;
             background:
-                radial-gradient(circle at 50% 42%, rgba(14, 165, 233, 0.16) 0%, rgba(241, 247, 255, 0.92) 64%, rgba(226, 236, 249, 0.98) 100%),
-                linear-gradient(rgba(2, 132, 199, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(2, 132, 199, 0.06) 1px, transparent 1px);
-            background-size: 100% 100%, 26px 26px, 26px 26px;
+                radial-gradient(ellipse at 25% 42%, rgba(255,255,255,.98) 0%, rgba(248,250,252,.96) 62%, rgba(241,245,249,.98) 100%),
+                radial-gradient(ellipse at 75% 42%, rgba(255,255,255,.98) 0%, rgba(248,250,252,.96) 62%, rgba(241,245,249,.98) 100%);
             border: 1px solid rgba(2, 132, 199, 0.24);
             box-shadow: inset 0 0 32px rgba(15, 23, 42, 0.07);
             display: flex;
@@ -398,7 +396,7 @@
         #human-anatomy-svg {
             width: 100%;
             height: 92%;
-            max-width: 430px;
+            max-width: 700px;
             z-index: 2;
             filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.16));
             user-select: none;
@@ -1029,12 +1027,12 @@
         <!-- بخش مدل چندلایه و واقع‌گرایانه بدن انسان -->
         <section class="glass-panel viewer-section" aria-label="مدل چندلایه بافت بدن انسان">
             <div class="body-stage">
-                <div class="hud-badge hud-top-right">ANATOMY // MULTI-LAYER</div>
-                <div class="hud-badge hud-top-left">3D-SHADED // GLASS-UI</div>
+                <div class="hud-badge hud-top-right">ANATOMY // FRONT + BACK</div>
+                <div class="hud-badge hud-top-left">REALISTIC MUSCLE ATLAS</div>
                 <div id="scanner-line" class="scanner-beam"></div>
 
                 <!-- تصویر برداری سایه‌روشن چندلایه از بدن انسان -->
-                <svg id="human-anatomy-svg" viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مدل چندلایه بافت بدن انسان شامل عضلات، استخوان‌ها، اندام‌های داخلی و شبکه عصبی">
+                <svg id="human-anatomy-svg" viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مدل چندلایه بافت بدن انسان شامل عضلات، استخوان‌ها، اندام‌های داخلی و شبکه عصبی">
                     <defs>
                         <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                             <stop offset="0%" stop-color="#f3c6a5" stop-opacity="0.88"/>
@@ -1070,7 +1068,7 @@
                         </linearGradient>
                     </defs>
 
-                    <!-- لایه ۱: کانتور بیرونی بدن و بافت عضلانی با سایه‌روشن حجمی -->
+                    <!-- لایه ۱: نمای قدامی بدن و بافت عضلانی -->
                     <g id="layer-muscles" class="svg-layer" style="opacity: 0.78;">
                         <path d="M180,24 C205,24 222,42 222,68 C222,86 212,100 202,108 L204,126 C236,134 264,146 276,168 C290,194 302,248 314,306 C318,324 304,334 292,324 C278,282 266,232 254,196 L246,320 C242,344 236,360 234,376 L242,494 L236,612 C236,622 214,624 210,612 L202,496 L186,396 L174,396 L158,496 L150,612 C146,624 124,622 124,612 L118,494 L126,376 C124,360 118,344 114,320 L106,196 C94,232 82,282 68,324 C56,334 42,324 46,306 C58,248 70,194 84,168 C96,146 124,134 156,126 L158,108 C148,100 138,86 138,68 C138,42 155,24 180,24 Z"
                               fill="url(#skinGrad)" stroke="#9a6b4c" stroke-width="2"/>
@@ -1092,7 +1090,7 @@
                         <ellipse cx="222" cy="544" rx="13" ry="42" fill="url(#muscleGrad)" opacity="0.65"/>
                     </g>
 
-                    <!-- لایه ۲: سیستم اسکلتی (جمجمه، ستون فقرات، دنده‌ها، لگن و استخوان‌های اندام‌ها) -->
+                    <!-- لایه ۲: سیستم اسکلتی نمای قدامی -->
                     <g id="layer-skeleton" class="svg-layer" style="opacity: 0.88;">
                         <ellipse cx="180" cy="62" rx="27" ry="30" fill="url(#boneGrad)" stroke="#64748b" stroke-width="1.6"/>
                         <circle cx="169" cy="60" r="5" fill="#1e293b"/>
@@ -1126,7 +1124,7 @@
                         <line x1="222" y1="494" x2="226" y2="604" stroke="#475569" stroke-width="6.5" stroke-linecap="round"/>
                     </g>
 
-                    <!-- لایه ۳: اندام‌های داخلی (مغز، ریه‌ها، قلب، کبد، معده، کلیه‌ها و روده‌ها) -->
+                    <!-- لایه ۳: اندام‌های داخلی نمای قدامی -->
                     <g id="layer-organs" class="svg-layer" style="opacity: 0.96;">
                         <path d="M160,54 C158,40 170,34 180,36 C190,34 202,40 200,54 C204,64 196,74 180,74 C164,74 156,64 160,54 Z"
                               fill="url(#brainGrad)" stroke="#fbcfe8" stroke-width="1.2"/>
@@ -1146,13 +1144,79 @@
                         <path d="M158,254 L202,254 M158,265 L202,265 M158,276 L202,276" stroke="#fffbeb" stroke-width="2.5" stroke-linecap="round"/>
                     </g>
 
-                    <!-- لایه ۴: شبکه عصبی (مغز، نخاع و اعصاب محیطی) -->
+                    <!-- لایه ۴: شبکه عصبی نمای قدامی -->
                     <g id="layer-nervous" class="svg-layer" style="opacity: 0.88;">
                         <line x1="180" y1="74" x2="180" y2="306" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="4 2"/>
                         <path d="M180,150 L118,186 L82,252 L64,312" fill="none" stroke="#0369a1" stroke-width="1.5" opacity="0.8"/>
                         <path d="M180,150 L242,186 L278,252 L296,312" fill="none" stroke="#0369a1" stroke-width="1.5" opacity="0.8"/>
                         <path d="M180,296 L150,356 L142,486 L136,600" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.82"/>
                         <path d="M180,296 L210,356 L218,486 L224,600" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.82"/>
+                    </g>
+
+                    
+                    <!-- نمای پشتی بدن: اطلس عضلانی با جزئیات سطحی و عمقی -->
+                    <g id="layer-back-muscles" class="svg-layer" transform="translate(360 0)">
+                        <defs>
+                            <linearGradient id="backSkin" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#b96f55"/><stop offset=".24" stop-color="#e7a487"/>
+                                <stop offset=".52" stop-color="#f3c1a4"/><stop offset=".78" stop-color="#d88e70"/><stop offset="1" stop-color="#a95e49"/>
+                            </linearGradient>
+                            <linearGradient id="backMuscle" x1="0" y1="0" x2="0.8" y2="1">
+                                <stop offset="0" stop-color="#f0ad91"/><stop offset=".38" stop-color="#c96e58"/><stop offset=".78" stop-color="#a94d43"/><stop offset="1" stop-color="#773b37"/>
+                            </linearGradient>
+                            <linearGradient id="tendon" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#f7e6d5"/><stop offset=".5" stop-color="#fff5e9"/><stop offset="1" stop-color="#d8bba6"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- silhouette -->
+                        <path d="M180 24 C205 24 222 42 222 68 C222 86 212 100 202 108 L204 126
+                          C236 134 264 146 276 168 C290 194 302 248 314 306 C318 324 304 334 292 324
+                          C278 282 266 232 254 196 L246 320 C242 344 236 360 234 376 L242 494 L236 612
+                          C236 622 214 624 210 612 L202 496 L186 396 L174 396 L158 496 L150 612
+                          C146 624 124 622 124 612 L118 494 L126 376 C124 360 118 344 114 320
+                          L106 196 C94 232 82 282 68 324 C56 334 42 324 46 306 C58 248 70 194 84 168
+                          C96 146 124 134 156 126 L158 108 C148 100 138 86 138 68 C138 42 155 24 180 24Z"
+                          fill="url(#backSkin)" stroke="#9e6554" stroke-width="1.8"/>
+                        <!-- neck and trapezius -->
+                        <path d="M157 104 Q180 116 203 104 L210 139 Q180 158 150 139Z" fill="url(#backMuscle)" stroke="#9e5a4b" stroke-width="1"/>
+                        <path d="M157 126 Q132 130 105 158 Q122 178 148 190 L180 158Z" fill="url(#backMuscle)" stroke="#9e5a4b"/>
+                        <path d="M203 126 Q228 130 255 158 Q238 178 212 190 L180 158Z" fill="url(#backMuscle)" stroke="#9e5a4b"/>
+                        <!-- scapulae and posterior deltoids -->
+                        <path d="M104 158 Q125 138 151 151 Q164 169 151 202 Q128 218 105 194 Q94 177 104 158Z" fill="#b85e4d" stroke="#f0b49a" stroke-width="2"/>
+                        <path d="M256 158 Q235 138 209 151 Q196 169 209 202 Q232 218 255 194 Q266 177 256 158Z" fill="#b85e4d" stroke="#f0b49a" stroke-width="2"/>
+                        <!-- latissimus dorsi -->
+                        <path d="M145 174 Q160 166 176 178 L176 286 Q158 318 130 306 Q112 280 116 222 Q122 190 145 174Z" fill="url(#backMuscle)" stroke="#9b5146" stroke-width="1.5"/>
+                        <path d="M215 174 Q200 166 184 178 L184 286 Q202 318 230 306 Q248 280 244 222 Q238 190 215 174Z" fill="url(#backMuscle)" stroke="#9b5146" stroke-width="1.5"/>
+                        <!-- spinal erectors -->
+                        <path d="M174 145 Q166 190 170 280 Q172 314 180 326 Q188 314 190 280 Q194 190 186 145Z" fill="url(#tendon)" opacity=".92"/>
+                        <path d="M174 154 Q166 205 174 294 M186 154 Q194 205 186 294" fill="none" stroke="#a85b4e" stroke-width="4" stroke-linecap="round"/>
+                        <!-- fine muscle fibers -->
+                        <g fill="none" stroke="#f6c2a8" stroke-width="1.6" opacity=".8">
+                          <path d="M116 180 Q138 204 160 228 M112 198 Q136 222 160 246 M112 220 Q136 244 162 268 M120 250 Q142 270 164 288"/>
+                          <path d="M244 180 Q222 204 200 228 M248 198 Q224 222 200 246 M248 220 Q224 244 198 268 M240 250 Q218 270 196 288"/>
+                          <path d="M111 164 Q128 174 145 185 M249 164 Q232 174 215 185"/>
+                        </g>
+                        <!-- posterior arms: triceps and forearms -->
+                        <path d="M88 176 Q108 168 111 195 L92 278 Q83 302 70 310 Q67 286 74 250Z" fill="url(#backMuscle)" stroke="#9b5146"/>
+                        <path d="M272 176 Q252 168 249 195 L268 278 Q277 302 290 310 Q293 286 286 250Z" fill="url(#backMuscle)" stroke="#9b5146"/>
+                        <path d="M74 254 Q88 264 91 286 L72 322 Q61 326 58 314Z M286 254 Q272 264 269 286 L288 322 Q299 326 302 314Z" fill="#c77b62" stroke="#f0b49a"/>
+                        <!-- gluteal muscles -->
+                        <path d="M128 324 Q151 308 178 328 L176 376 Q155 397 130 376 Q115 352 128 324Z" fill="url(#backMuscle)" stroke="#914b42" stroke-width="1.5"/>
+                        <path d="M232 324 Q209 308 182 328 L184 376 Q205 397 230 376 Q245 352 232 324Z" fill="url(#backMuscle)" stroke="#914b42" stroke-width="1.5"/>
+                        <!-- hamstrings -->
+                        <path d="M128 382 Q150 370 171 396 L158 492 Q151 515 139 530 Q123 510 123 476Z" fill="url(#backMuscle)" stroke="#914b42"/>
+                        <path d="M232 382 Q210 370 189 396 L202 492 Q209 515 221 530 Q237 510 237 476Z" fill="url(#backMuscle)" stroke="#914b42"/>
+                        <!-- calf gastrocnemius and soleus -->
+                        <path d="M132 500 Q148 492 160 514 Q168 544 158 576 L151 606 Q132 616 126 600 L124 548Z" fill="url(#backMuscle)" stroke="#914b42"/>
+                        <path d="M228 500 Q212 492 200 514 Q192 544 202 576 L209 606 Q228 616 234 600 L236 548Z" fill="url(#backMuscle)" stroke="#914b42"/>
+                        <path d="M139 510 Q148 530 145 572 M221 510 Q212 530 215 572" fill="none" stroke="#f4c2a8" stroke-width="2.2"/>
+                        <!-- tendons -->
+                        <path d="M144 570 L140 615 L157 622 M216 570 L220 615 L203 622" fill="none" stroke="url(#tendon)" stroke-width="7" stroke-linecap="round"/>
+                        <!-- fiber accents across shoulder and thighs -->
+                        <g fill="none" stroke="#f4c0a5" stroke-width="1.4" opacity=".8">
+                          <path d="M106 174 Q120 190 130 204 M254 174 Q240 190 230 204 M132 400 Q146 420 150 448 M228 400 Q214 420 210 448 M130 430 L148 468 M230 430 L212 468"/>
+                        </g>
+                        <text x="180" y="18" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700" letter-spacing="2">POSTERIOR VIEW</text>
                     </g>
 
                     <!-- نقاط تعاملی درخشان روی اندام‌های اصلی بدن -->
@@ -1192,7 +1256,7 @@
                     </g>
                 </svg>
 
-                <div class="hud-badge hud-bottom">روی نقاط رنگی بدن کلیک کنید تا مشخصات عضو نمایش داده شود</div>
+                <div class="hud-badge hud-bottom">نمای جلو و پشت بدن • روی نقاط رنگی نمای جلو کلیک کنید</div>
             </div>
 
             <!-- کنترلر لایه‌ها و پیش‌نمایش سریع عضو انتخاب‌شده -->
