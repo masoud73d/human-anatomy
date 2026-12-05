@@ -2785,6 +2785,14 @@ button:active{transform:scale(.97)}
                 const organPalette = ['#b94e4e', '#d17b45', '#9d5a78', '#c49a55', '#8eaa78', '#bd6a62'];
                 let catalogColors = new Map();
                 let catalogEntries = new Map();
+                // Exact GLB node keys: do not rely on catalog.json being reachable.
+                const excludedReproductiveKeys = new Set([
+                    'reproductive', 'prostate', 'seminal_vesicles', 'vas_deferens',
+                    'testis_l', 'testis_r', 'testes', 'penis', 'scrotum',
+                    'breast_l', 'breast_r', 'fallopian_tubes', 'ovary_l',
+                    'ovary_r', 'uterus', 'vagina'
+                ]);
+                const explicitNerveKeys = new Set(['cranial_nerves', 'spinal_cord']);
 
                 try {
                     const response = await fetch('https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json');
@@ -2813,15 +2821,19 @@ button:active{transform:scale(.97)}
 
                 root.traverse(obj => {
                     const objectName = String(obj.name || '');
-                    const metadata = catalogEntries.get(objectName);
+                    const normalizedName = objectName.trim().toLowerCase();
+                    const metadata = catalogEntries.get(objectName) ||
+                        [...catalogEntries.entries()].find(([key]) => key.toLowerCase() === normalizedName)?.[1];
                     let parent = obj;
-                    let system = metadata?.system || '';
-                    let excluded = metadata?.category === 'Reproductive' || excludedReproductivePattern.test(objectName);
+                    let system = metadata?.system || (explicitNerveKeys.has(normalizedName) ? 'nerves' : '');
+                    let excluded = excludedReproductiveKeys.has(normalizedName) ||
+                        metadata?.category === 'Reproductive' || excludedReproductivePattern.test(objectName);
 
                     while (parent) {
                         const name = String(parent.name || '');
-                        if (excludedReproductivePattern.test(name)) excluded = true;
-                        const lowerName = name.toLowerCase();
+                        const lowerName = name.trim().toLowerCase();
+                        if (excludedReproductiveKeys.has(lowerName) || excludedReproductivePattern.test(name)) excluded = true;
+                        if (!system && explicitNerveKeys.has(lowerName)) system = 'nerves';
                         if (!system && systemNames.includes(lowerName)) system = lowerName;
                         if (!system && nerveNamePattern.test(name)) system = 'nerves';
                         parent = parent.parent;
