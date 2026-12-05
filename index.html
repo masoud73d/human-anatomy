@@ -2762,8 +2762,13 @@ button:active{transform:scale(.97)}
                     nerves: new Set(['nerves'])
                 }[layer] || new Set(['muscles','skeleton','organs','vessels','nerves','joints']);
                 anatomyRoot.traverse(obj => {
-                    if (!obj.isMesh) return;
-                    obj.visible = !excludedMeshes.has(obj) && allowed.has(meshSystems.get(obj));
+                    if (excludedMeshes.has(obj)) {
+                        obj.visible = false;
+                        return;
+                    }
+                    const system = meshSystems.get(obj);
+                    if (system) obj.visible = allowed.has(system);
+                    else if (obj.isMesh) obj.visible = layer === 'all';
                 });
             };
 
@@ -2779,6 +2784,7 @@ button:active{transform:scale(.97)}
                 };
                 const organPalette = ['#b94e4e', '#d17b45', '#9d5a78', '#c49a55', '#8eaa78', '#bd6a62'];
                 let catalogColors = new Map();
+                let catalogEntries = new Map();
 
                 try {
                     const response = await fetch('https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/catalog.json');
@@ -2788,12 +2794,15 @@ button:active{transform:scale(.97)}
                             : Array.isArray(raw.structures) ? raw.structures
                             : Array.isArray(raw.items) ? raw.items
                             : Object.values(raw).filter(item => item && typeof item === 'object' && (item.key || item.id));
+                        catalogEntries = new Map(entries
+                            .filter(item => item && (item.key || item.id))
+                            .map(item => [item.key || item.id, item]));
                         catalogColors = new Map(entries
                             .filter(item => item && (item.key || item.id) && item.color)
                             .map(item => [item.key || item.id, item.color]));
                     }
                 } catch (e) {
-                    console.warn('Anatomy color catalog unavailable; using system palette.', e);
+                    console.warn('Anatomy catalog unavailable; using named mesh fallback.', e);
                 }
 
                 const hashColorIndex = (value) => {
@@ -2804,9 +2813,11 @@ button:active{transform:scale(.97)}
 
                 root.traverse(obj => {
                     const objectName = String(obj.name || '');
+                    const metadata = catalogEntries.get(objectName);
                     let parent = obj;
-                    let system = '';
-                    let excluded = false;
+                    let system = metadata?.system || '';
+                    let excluded = metadata?.category === 'Reproductive' || excludedReproductivePattern.test(objectName);
+
                     while (parent) {
                         const name = String(parent.name || '');
                         if (excludedReproductivePattern.test(name)) excluded = true;
@@ -2815,20 +2826,24 @@ button:active{transform:scale(.97)}
                         if (!system && nerveNamePattern.test(name)) system = 'nerves';
                         parent = parent.parent;
                     }
-                    if (!system && nerveNamePattern.test(objectName)) system = 'nerves';
-                    if (obj.isMesh) {
+
+                    if (obj.isMesh || system || excluded) {
                         meshSystems.set(obj, system);
                         if (excluded) excludedMeshes.add(obj);
-                        if (excluded) obj.visible = false;
+                    }
+                    if (excluded) {
+                        obj.visible = false;
+                        return;
                     }
                     if (!obj.isMesh || !system) return;
 
-                    const catalogColor = catalogColors.get(obj.name);
+                    const catalogColor = catalogColors.get(objectName);
                     let color = system === 'nerves' ? systemPalette.nerves : (catalogColor || systemPalette[system]);
-                    if (system === 'organs' && !catalogColor) color = organPalette[hashColorIndex(obj.name || 'organ')];
+                    if (system === 'organs' && !catalogColor) color = organPalette[hashColorIndex(objectName || 'organ')];
 
                     const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
                     const tinted = mats.map(material => {
+                        if (!material) return material;
                         const copy = material.clone();
                         if (color) copy.color.set(color);
                         copy.vertexColors = false;
@@ -2837,7 +2852,7 @@ button:active{transform:scale(.97)}
                         return copy;
                     });
                     obj.material = Array.isArray(obj.material) ? tinted : tinted[0];
-                });;
+                });
             }
 
             const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
